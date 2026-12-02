@@ -19,6 +19,18 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/novo",
+      "destination": "/novo/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/novo/",
+      "destination": "/novo/index.html",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/blog",

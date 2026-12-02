@@ -2224,12 +2224,27 @@ img {
     align-items: center;
     justify-content: center;
   }
+  .cinematic-scene-1 {
+    padding-top: 66px;
+    justify-content: flex-end;
+    padding-bottom: 68px;
+  }
   .cinematic-photo-wrap {
-    height: 52vh;
-    max-height: 420px;
+    height: 70vh;
+    height: 70dvh;
+    max-height: 580px;
+    width: 100%;
+  }
+  .cinematic-portrait {
+    max-width: 100vw;
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 82%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 82%, transparent 100%);
   }
   .cinematic-scene-1-meta {
-    bottom: 20px;
+    bottom: 18px;
   }
   .cinematic-hero-section {
     height: 100vh;

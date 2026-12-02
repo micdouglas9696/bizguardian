@@ -446,4 +446,40 @@
   } else {
     initCinematicHero();
   }
+
+  // Checkout direto Stripe para os Dossiês
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-checkout-product]').forEach((btn) => {
+      btn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        const productKey = btn.getAttribute('data-checkout-product');
+        const fallbackUrl = btn.getAttribute('href') || 'https://www.marinhoponci.com/ebook';
+        const originalText = btn.textContent;
+        btn.textContent = 'Abrindo checkout...';
+        btn.style.pointerEvents = 'none';
+
+        try {
+          const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+          const apiBase = isLocal ? 'http://localhost:3001' : 'https://api.marinhoponci.com';
+          const resp = await fetch(`${apiBase}/api/checkout/create-session`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ productKey }),
+          });
+          const data = await resp.json();
+          if (resp.ok && data && data.url) {
+            window.location.href = data.url;
+            return;
+          }
+        } catch (_) {
+          // Fallback para a página oficial de checkout em produção
+        }
+        window.location.href = fallbackUrl;
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.style.pointerEvents = '';
+        }, 3000);
+      });
+    });
+  });
 })();

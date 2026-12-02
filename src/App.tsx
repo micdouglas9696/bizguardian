@@ -1,6 +1,13 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import ScrollToTop from './components/ScrollToTop';
+
+function RedirectToStaticPreview({ target }: { target: string }) {
+  useEffect(() => {
+    window.location.replace(target);
+  }, [target]);
+  return <div className="bg-black min-h-screen" />;
+}
 
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const InternationalizationPage = lazy(() => import('./pages/InternationalizationPage'));
@@ -54,6 +61,9 @@ export default function App() {
         <Route path="/membro/login" element={<MemberLoginPage />} />
         <Route path="/membro/esqueci-senha" element={<MemberForgotPasswordPage />} />
         <Route path="/membro" element={<MemberDashboardPage />} />
+
+        {/* Preview subpages of the new Up.INTELLIG3NCE site */}
+        <Route path="/novo" element={<RedirectToStaticPreview target="/novo/index.html" />} />
 
         {/* Admin CRM Routes */}
         <Route path="/admin" element={<AdminLogin />} />
