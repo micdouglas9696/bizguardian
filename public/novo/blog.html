@@ -1,232 +1,1023 @@
-<!doctype html>
-<html lang="pt-BR">
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Blog & Artigos | Marinho Ponci</title>
-  <link rel="stylesheet" href="workshop-ds.css">
-  <script src="marinho.js" defer></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Blog &amp; Artigos | Marinho Ponci · Up.INTELLIG3NCE</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#030504',
+            deepEmerald: '#062016',
+            emeraldNeon: '#10E88A',
+            crispWhite: '#F4F7F5',
+            slateMuted: '#8E9E96',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Sanity Production Articles Dataset -->
+  <script src="blog-data.js"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #030504;
+      --deep-emerald: #062016;
+      --neon-emerald: #10E88A;
+      --crisp-white: #F4F7F5;
+      --slate-muted: #8E9E96;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-obsidian);
+      color: var(--crisp-white);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #030504;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(16, 232, 138, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(16, 232, 138, 0.75);
+    }
+
+    .ambient-emerald-glow {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 65% 45% at 78% 18%, rgba(16, 232, 138, 0.08) 0%, rgba(6, 32, 22, 0.05) 45%, transparent 75%),
+        radial-gradient(ellipse 55% 40% at 15% 75%, rgba(6, 32, 22, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .architectural-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(16, 232, 138, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 232, 138, 0.022) 1px, transparent 1px);
+      background-size: 72px 72px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .site-header {
+      background: rgba(3, 5, 4, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .site-header.is-scrolled {
+      background: rgba(3, 8, 5, 0.94);
+      border-bottom-color: rgba(16, 232, 138, 0.22);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.85);
+    }
+
+    .text-emerald-glow {
+      color: #10E88A;
+      text-shadow: 0 0 28px rgba(16, 232, 138, 0.42), 0 0 56px rgba(16, 232, 138, 0.16);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10E88A 0%, #05D67B 100%);
+      color: #030504;
+      font-weight: 800;
+      box-shadow: 0 0 24px rgba(16, 232, 138, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .btn-emerald:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 38px rgba(16, 232, 138, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-outline {
+      background: rgba(6, 18, 12, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #F4F7F5;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: all 0.25s ease;
+    }
+    .btn-outline:hover {
+      border-color: rgba(16, 232, 138, 0.65);
+      background: rgba(16, 232, 138, 0.08);
+      box-shadow: 0 0 22px rgba(16, 232, 138, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .system-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(8, 22, 15, 0.92) 0%, rgba(4, 12, 8, 0.94) 100%);
+      border: 1px solid rgba(16, 232, 138, 0.18);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      transition: transform 0.3s cubic-bezier(0.2, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+    .system-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(16, 232, 138, 0.65), transparent);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .system-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(16, 232, 138, 0.48);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85), 0 0 32px rgba(16, 232, 138, 0.14);
+    }
+
+    .system-modal-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(6, 22, 15, 0.95) 0%, rgba(4, 11, 8, 0.96) 100%);
+      border: 1px solid rgba(16, 232, 138, 0.42);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 0 48px rgba(16, 232, 138, 0.18), 0 25px 70px rgba(0, 0, 0, 0.88);
+    }
+    .system-modal-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, #10E88A, transparent);
+      pointer-events: none;
+    }
+
+    .nav-pill {
+      color: #8E9E96;
+      transition: all 0.25s ease;
+    }
+    .nav-pill:hover {
+      color: #F4F7F5;
+    }
+    .nav-pill.active {
+      background: rgba(16, 232, 138, 0.14);
+      color: #10E88A;
+      box-shadow: inset 0 0 0 1px rgba(16, 232, 138, 0.28), 0 0 18px rgba(16, 232, 138, 0.16);
+    }
+
+    .filter-pill {
+      background: rgba(6, 18, 12, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #A6B6AE;
+      transition: all 0.22s ease;
+    }
+    .filter-pill:hover {
+      border-color: rgba(16, 232, 138, 0.45);
+      color: #F4F7F5;
+    }
+    .filter-pill.is-active {
+      background: rgba(16, 232, 138, 0.14);
+      border-color: rgba(16, 232, 138, 0.55);
+      color: #10E88A;
+      box-shadow: 0 0 20px rgba(16, 232, 138, 0.16);
+    }
+
+    /* Inline Article Typography */
+    .article-prose {
+      color: #C9D4CE;
+      font-size: 1.0625rem;
+      line-height: 1.8;
+    }
+    @media (max-width: 640px) {
+      .article-prose {
+        font-size: 1rem;
+        line-height: 1.72;
+      }
+    }
+    .article-prose p {
+      margin: 0 0 1.35rem;
+    }
+    .article-prose h2 {
+      color: #F4F7F5;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      margin: 2.5rem 0 1rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .article-prose h3 {
+      color: #10E88A;
+      font-size: clamp(1.1rem, 2vw, 1.3rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      margin: 1.85rem 0 0.75rem;
+    }
+    .article-prose strong {
+      color: #F4F7F5;
+      font-weight: 700;
+    }
+    .article-prose blockquote {
+      position: relative;
+      margin: 1.75rem 0;
+      padding: 1.1rem 1.35rem 1.1rem 1.5rem;
+      background: rgba(6, 24, 15, 0.75);
+      border-left: 3px solid #10E88A;
+      border-radius: 0 1rem 1rem 0;
+      color: #F4F7F5;
+      font-weight: 500;
+      font-size: 1.05em;
+    }
+    .article-prose ul {
+      margin: 0 0 1.4rem;
+      padding-left: 1.35rem;
+      list-style: none;
+    }
+    .article-prose ul li {
+      position: relative;
+      padding-left: 1.25rem;
+      margin-bottom: 0.65rem;
+    }
+    .article-prose ul li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #10E88A;
+      box-shadow: 0 0 8px rgba(16, 232, 138, 0.7);
+    }
+    .article-prose a {
+      color: #10E88A;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(16, 232, 138, 0.45);
+    }
+    .article-prose a:hover {
+      color: #6EFFC2;
+      text-decoration-color: #6EFFC2;
+    }
+
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    #category-filters {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    #category-filters::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
 </head>
-<body>
-  <div class="ws-notice">ESTUDO DE REDESIGN · DESIGN SYSTEM MARINHO PONCI & UP.INTELLIG3NCE</div>
+<body class="bg-obsidian text-crispWhite antialiased selection:bg-emeraldNeon/30 selection:text-emeraldNeon">
+  <!-- Subtle Atmospheric Lighting & Architectural Grid -->
+  <div class="ambient-emerald-glow"></div>
+  <div class="architectural-grid"></div>
 
-  <!-- 01. BARRA DE NAVEGAÇÃO FIXA (MARINHO PONCI) -->
-  <header class="cinematic-header">
-    <a class="cinematic-brand" href="index.html" aria-label="Marinho Ponci — início">
-      <img src="/marinho-signature-header.png" alt="Marinho Ponci">
-    </a>
+  <!-- ===================================================================== -->
+  <!-- 01. BARRA DE NAVEGAÇÃO FIXA (IDENTIDADE OBSIDIAN-EMERALD)             -->
+  <!-- ===================================================================== -->
+  <header id="site-header" class="site-header fixed top-0 left-0 right-0 z-50 h-[72px] lg:h-[84px]">
+    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-10 flex items-center justify-between relative">
+      <a href="index.html" class="group flex items-center shrink-0 z-10 focus:outline-none" aria-label="Marinho Ponci — início">
+        <img
+          src="/marinho-signature-header.png"
+          alt="Marinho Ponci"
+          class="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          onerror="this.onerror=null; this.src='/marinho-signature.png';"
+        />
+      </a>
 
-    <nav class="cinematic-nav-pill" aria-label="Navegação principal">
-      <a href="index.html" class="cinematic-nav-item">Início</a>
-      <a href="up-intelligence.html" class="cinematic-nav-item">Up.intellig3nce</a>
-      <a href="organize.html" class="cinematic-nav-item">Org4nize.up</a>
-      <a href="scale.html" class="cinematic-nav-item">Sc4le.up</a>
-      <a href="dossies.html" class="cinematic-nav-item">Dossiês</a>
-      <a href="blog.html" class="cinematic-nav-item is-active">Blog</a>
-    </nav>
+      <nav
+        aria-label="Navegação principal"
+        class="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-full bg-[#070C0A]/90 border border-white/[0.09] backdrop-blur-xl shadow-[0_12px_36px_rgba(0,0,0,0.65)] lg:absolute lg:left-1/2 lg:-translate-x-1/2 z-10 whitespace-nowrap"
+      >
+        <a href="index.html" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide">Início</a>
+        <a href="up-intelligence.html" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide">Up.intellig3nce</a>
+        <a href="organize.html" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide">Org4nize.up</a>
+        <a href="scale.html" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide">Sc4le.up</a>
+        <a href="dossies.html" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide">Dossiês</a>
+        <a href="blog.html" class="nav-pill active px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide">Blog</a>
+      </nav>
 
-    <div class="cinematic-header-right">
-      <a class="cinematic-cta-pill" href="index.html#contato">Vamos conversar</a>
-      <button class="ws-menu-toggle-btn ws-mobile-toggle" type="button" aria-label="Abrir Menu Lateral">
-        <span class="ws-toggle-icon">
-          <span class="ws-toggle-bar"></span>
-          <span class="ws-toggle-bar"></span>
-        </span>
-      </button>
+      <div class="flex items-center gap-2.5 sm:gap-3 z-10 shrink-0">
+        <a
+          href="index.html#contato"
+          class="btn-emerald px-4 sm:px-6 min-h-[42px] sm:min-h-[44px] rounded-full text-xs sm:text-sm font-extrabold tracking-tight cursor-pointer inline-flex items-center justify-center whitespace-nowrap"
+        >
+          Vamos conversar
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Abrir Menu Lateral"
+          aria-expanded="false"
+          class="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#070C0A]/90 border border-white/15 text-crispWhite hover:border-emeraldNeon/60 transition-colors"
+        >
+          <svg id="ham-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="x-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="lg:hidden hidden mx-4 mt-2 rounded-3xl system-modal-card p-4 shadow-2xl">
+      <div class="flex flex-col gap-1">
+        <a href="index.html" class="mobile-link min-h-[44px] flex items-center px-4 py-2.5 rounded-2xl text-sm font-semibold text-crispWhite/80 hover:text-crispWhite hover:bg-white/5">Início</a>
+        <a href="up-intelligence.html" class="mobile-link min-h-[44px] flex items-center px-4 py-2.5 rounded-2xl text-sm font-semibold text-crispWhite/80 hover:text-crispWhite hover:bg-white/5">Up.intellig3nce</a>
+        <a href="organize.html" class="mobile-link min-h-[44px] flex items-center px-4 py-2.5 rounded-2xl text-sm font-semibold text-crispWhite/80 hover:text-crispWhite hover:bg-white/5">Org4nize.up</a>
+        <a href="scale.html" class="mobile-link min-h-[44px] flex items-center px-4 py-2.5 rounded-2xl text-sm font-semibold text-crispWhite/80 hover:text-crispWhite hover:bg-white/5">Sc4le.up</a>
+        <a href="dossies.html" class="mobile-link min-h-[44px] flex items-center px-4 py-2.5 rounded-2xl text-sm font-semibold text-crispWhite/80 hover:text-crispWhite hover:bg-white/5">Dossiês</a>
+        <a href="blog.html" class="mobile-link min-h-[44px] flex items-center px-4 py-2.5 rounded-2xl text-sm font-semibold text-emeraldNeon bg-emeraldNeon/10 border border-emeraldNeon/25">Blog</a>
+      </div>
     </div>
   </header>
 
-  <main>
-    <!-- HERO DO BLOG -->
-    <section class="ws-hero">
-      <div class="cinematic-aura" aria-hidden="true"></div>
-      <div class="wrap reveal">
-        <div class="ws-hero-center">
-          <div class="ws-badge">
-            <span class="ws-badge-dot"></span>
-            <span>INTELIGÊNCIA ESTRATÉGICA · CONTEÚDO AUTORAL</span>
+  <main class="relative z-10 pt-[84px] lg:pt-[100px] pb-14 sm:pb-20">
+    <!-- =================================================================== -->
+    <!-- VIEW 1: LISTA COMPLETA DE ARTIGOS                                   -->
+    <!-- =================================================================== -->
+    <div id="blog-list-view">
+      <!-- HERO COMPACTO -->
+      <section class="px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto pt-8 pb-8 sm:pt-12 sm:pb-10">
+        <div class="max-w-3xl mx-auto text-center">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emeraldNeon/[0.08] border border-emeraldNeon/25 mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-emeraldNeon shadow-[0_0_10px_#10E88A]"></span>
+            <span class="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase text-emeraldNeon">
+              ARTIGOS &amp; ANÁLISES · MARINHO PONCI
+            </span>
           </div>
-          <span class="ws-eyebrow">IDEIAS PARA QUEM EMPREENDE</span>
-          <h1 class="ws-title">
-            REFLEXÕES ESTRATÉGICAS <br>
-            <span class="ws-title-green">PARA CONSTRUIR GRANDES NEGÓCIOS</span>
+
+          <h1 class="text-3xl sm:text-5xl xl:text-6xl font-extrabold tracking-[-0.035em] leading-[1.08] text-crispWhite mb-4">
+            Conhecimento que antecede <span class="text-emerald-glow block sm:inline">boas decisões.</span>
           </h1>
-          <p class="ws-lead">
-            Artigos, análises de bastidores e visões práticas sobre gestão, liderança, franquias e decisões que sustentam a longevidade empresarial.
+
+          <p class="text-sm sm:text-lg text-slateMuted leading-relaxed max-w-2xl mx-auto">
+            Reflexões práticas e sem rodeios sobre gestão empresarial, finanças, governança e o mercado real de franquias no Brasil.
           </p>
-          <div class="ws-actions" style="justify-content: center;">
-            <a class="ws-btn-primary" href="#artigos">Explorar Artigos</a>
-            <a class="ws-btn-secondary" href="https://marinhoponci.com/blog" target="_blank" rel="noopener">Acessar Blog Oficial</a>
+        </div>
+
+        <!-- FILTROS E BUSCA -->
+        <div class="mt-8 sm:mt-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 border-y border-white/[0.08] py-4">
+          <div id="category-filters" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrar artigos por categoria">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="relative w-full md:w-72 shrink-0">
+            <svg class="w-4 h-4 text-slateMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="blog-search"
+              type="search"
+              placeholder="Buscar artigo..."
+              aria-label="Buscar artigo por título ou assunto"
+              class="w-full min-h-[44px] pl-10 pr-4 rounded-full bg-[#06120C] border border-white/15 text-sm text-crispWhite placeholder:text-slateMuted/80 focus:outline-none focus:border-emeraldNeon/60 transition-colors"
+            />
           </div>
         </div>
+      </section>
+
+      <!-- ARTIGO EM DESTAQUE -->
+      <section id="featured-section" class="px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto mb-8 sm:mb-12">
+        <!-- Populated by JS -->
+      </section>
+
+      <!-- GRADE DE TODOS OS ARTIGOS -->
+      <section class="px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
+        <div class="flex items-center justify-between gap-3 mb-5 sm:mb-6">
+          <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight text-crispWhite">
+            Publicações recentes
+          </h2>
+          <span id="posts-count-label" class="font-mono text-xs text-slateMuted uppercase tracking-wider">
+            7 artigos
+          </span>
+        </div>
+
+        <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="empty-state" class="hidden system-card rounded-3xl p-8 sm:p-12 text-center my-6">
+          <p class="text-base sm:text-lg font-bold text-crispWhite mb-2">Nenhum artigo encontrado para este filtro.</p>
+          <p class="text-sm text-slateMuted mb-6">Limpe a busca ou selecione outra categoria para ver todas as publicações.</p>
+          <button type="button" id="reset-filters-btn" class="btn-outline min-h-[44px] px-6 py-2.5 rounded-full text-xs font-bold cursor-pointer">
+            Mostrar todos os artigos
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: LEITOR COMPLETO DO ARTIGO (INLINE NO BLOG)                  -->
+    <!-- =================================================================== -->
+    <article id="blog-article-view" class="hidden px-4 sm:px-6 lg:px-10 max-w-4xl mx-auto pt-6 sm:pt-10">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <button
+          id="back-to-blog-btn"
+          type="button"
+          class="btn-outline min-h-[44px] px-5 py-2 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
+          <span>Voltar para todos os artigos</span>
+        </button>
+
+        <span id="reader-meta-pill" class="font-mono text-[11px] uppercase tracking-[0.16em] text-emeraldNeon border border-emeraldNeon/30 bg-emeraldNeon/10 px-3.5 py-1.5 rounded-full">
+          Franquias
+        </span>
       </div>
-    </section>
 
-    <!-- ARTIGOS EM DESTAQUE -->
-    <section class="ws-section" id="artigos">
-      <div class="wrap reveal">
-        <!-- Artigo Destaque Principal -->
-        <article class="ws-feature-card">
-          <div style="padding: clamp(24px, 4vw, 44px);">
-            <div class="ws-badge" style="margin-bottom: 14px;">
-              <span class="ws-badge-dot"></span>
-              <span>GESTÃO EMPRESARIAL · ARTIGO DESTAQUE</span>
-            </div>
-            <h2 style="font-size: clamp(24px, 3.2vw, 36px); font-weight: 800; color: #FFF; line-height: 1.2; margin: 0 0 16px;">
-              Da Operação à Liderança Estratégica: Como Deixar de Ser o Bombeiro da Sua Empresa
-            </h2>
-            <p style="font-size: 15px; color: #A1A1AA; line-height: 1.6; margin: 0 0 24px;">
-              Saiba como estruturar processos, delegar com governança e conquistar a autonomia necessária para focar no crescimento e na visão de futuro da sua marca.
-            </p>
-            <a class="ws-btn-primary" href="https://marinhoponci.com/blog/como-sair-do-operacional-estruturar-empresa" target="_blank" rel="noopener">
-              Ler Artigo Completo
-            </a>
-          </div>
-          <div style="height: 100%; min-height: 320px; overflow: hidden;">
-            <img src="/banner%20final%2002.webp" alt="Da Operação à Liderança Estratégica" style="width: 100%; height: 100%; object-fit: cover;">
-          </div>
-        </article>
+      <header class="mb-7 sm:mb-9">
+        <h1 id="reader-title" class="text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-[-0.03em] leading-[1.12] text-crispWhite mb-4"></h1>
+        <p id="reader-excerpt" class="text-base sm:text-lg text-slateMuted leading-relaxed mb-6"></p>
 
-        <!-- Grid de Artigos -->
-        <div class="ws-blog-grid">
-          <!-- Card 1 -->
-          <article class="ws-module-card">
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10">
+          <div class="flex items-center gap-3">
+            <img src="/sobre.webp" alt="Marinho Ponci" class="w-10 h-10 rounded-full object-cover object-top border border-emeraldNeon/40 bg-[#07180E]" />
             <div>
-              <div class="ws-badge" style="margin-bottom: 12px;">
-                <span class="ws-badge-dot"></span>
-                <span>ESTRATÉGIA</span>
-              </div>
-              <h3 style="font-size: 20px; font-weight: 800; color: #FFF; margin: 0 0 12px; line-height: 1.3;">
-                Por que Toda Empresa Precisa de Direção Antes de Precisar de Velocidade
-              </h3>
-              <p style="font-size: 14px; color: #A1A1AA; line-height: 1.6; margin: 0 0 20px;">
-                Acelerar uma empresa sem alinhamento e estrutura sólida apenas multiplica os gargalos e desperdiça caixa. Aprenda os fundamentos da clareza prévia.
-              </p>
+              <div class="text-sm font-bold text-crispWhite">Marinho Ponci</div>
+              <div class="text-[11px] font-mono text-slateMuted">Business Architecture · +38 anos de mercado</div>
             </div>
-            <div style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 16px;">
-              <a class="ws-btn-secondary" style="width: 100%; box-sizing: border-box; text-align: center;" href="https://marinhoponci.com/blog/direcao-antes-de-velocidade-na-gestao-empresarial" target="_blank" rel="noopener">
-                Ler no Blog Oficial
-              </a>
-            </div>
-          </article>
+          </div>
+          <div id="reader-date-time" class="font-mono text-xs text-slateMuted"></div>
+        </div>
+      </header>
 
-          <!-- Card 2 -->
-          <article class="ws-module-card">
-            <div>
-              <div class="ws-badge" style="margin-bottom: 12px;">
-                <span class="ws-badge-dot"></span>
-                <span>FRANCHISING</span>
-              </div>
-              <h3 style="font-size: 20px; font-weight: 800; color: #FFF; margin: 0 0 12px; line-height: 1.3;">
-                Melhores Franquias para Investir: Critérios Reais para Não Cair em Ilusões
-              </h3>
-              <p style="font-size: 14px; color: #A1A1AA; line-height: 1.6; margin: 0 0 20px;">
-                O que avaliar a fundo na COF, no histórico do franqueador e nos números da operação antes de colocar o patrimônio de uma vida em risco.
-              </p>
-            </div>
-            <div style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 16px;">
-              <a class="ws-btn-secondary" style="width: 100%; box-sizing: border-box; text-align: center;" href="https://marinhoponci.com/blog/melhores-franquias-para-investir-em-2026" target="_blank" rel="noopener">
-                Ler no Blog Oficial
-              </a>
-            </div>
-          </article>
-        </div>
+      <div id="reader-cover-wrap" class="mb-8 sm:mb-10 rounded-2xl overflow-hidden border border-white/10 bg-[#06120C] shadow-[0_24px_60px_rgba(0,0,0,0.8)]">
+        <img id="reader-cover" src="" alt="" class="w-full max-h-[440px] object-cover" />
       </div>
-    </section>
 
-    <!-- BANNER DE TRANSIÇÃO PARA DOSSIÊS -->
-    <section class="ws-section" style="border-top: 1px solid #1E281F; background: #040805;">
-      <div class="wrap reveal" style="text-align: center; max-width: 760px; margin: 0 auto;">
-        <div class="ws-badge" style="margin-bottom: 14px;">
-          <span class="ws-badge-dot"></span>
-          <span>ESTUDO PROFUNDO & PRÁTICO</span>
-        </div>
-        <h2 style="font-size: clamp(28px, 4.2vw, 44px); font-weight: 900; color: #FFF; margin: 0 0 16px;">
-          O Próximo Passo Começa com uma <span style="color: var(--ws-green);">Decisão Segura.</span>
-        </h2>
-        <p style="font-size: 16px; color: #A1A1AA; line-height: 1.6; margin: 0 0 28px;">
-          Conheça os Dossiês Estratégicos de Marinho Ponci para quem deseja investir em uma franquia ou franquear a própria marca com critério e proteção de capital.
-        </p>
-        <div class="ws-actions" style="justify-content: center;">
-          <a class="ws-btn-primary" href="dossies.html">Conhecer os Dossiês</a>
-          <a class="ws-btn-secondary" href="index.html#contato">Falar com Marinho</a>
-        </div>
+      <div id="reader-body" class="article-prose"></div>
+
+      <!-- CTA CONTEXTUAL AO FINAL DA LEITURA -->
+      <div id="reader-cta-box" class="mt-10 sm:mt-12 rounded-3xl system-modal-card p-6 sm:p-9">
+        <!-- Populated dynamically by category -->
       </div>
-    </section>
+
+      <!-- ARTIGOS RELACIONADOS -->
+      <div class="mt-12 pt-10 border-t border-white/10">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="text-lg sm:text-xl font-extrabold text-crispWhite">Continue lendo</h2>
+          <button type="button" id="view-all-bottom-btn" class="text-xs font-mono uppercase tracking-wider text-emeraldNeon hover:underline cursor-pointer">
+            Ver todos →
+          </button>
+        </div>
+        <div id="related-posts-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+      </div>
+    </article>
   </main>
 
-  <!-- RODAPÉ UNIFICADO -->
-  <footer class="ws-footer">
-    <div class="wrap ws-footer-inner">
-      <div class="ws-footer-brand">
-        <a href="index.html">
-          <img src="/marinho-signature-header.png" alt="Marinho Ponci" style="height: 48px; width: auto;">
-        </a>
-        <p style="font-size: 13px; color: #71717A; max-width: 380px; margin-top: 14px; line-height: 1.5;">
-          Business Architecture e inteligência estratégica para apoiar empresários na tomada de decisões seguras de gestão e expansão.
-        </p>
+  <!-- ===================================================================== -->
+  <!-- UNIFIED FOOTER (CLEAN OBSIDIAN-EMERALD)                               -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-white/[0.08] py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto relative z-10">
+    <div class="flex flex-col lg:flex-row items-center justify-between gap-5 lg:gap-6 text-center lg:text-left">
+      <div class="flex items-center justify-center lg:justify-start gap-2.5 shrink-0">
+        <span class="w-2 h-2 rounded-full bg-emeraldNeon shadow-[0_0_10px_#10E88A] shrink-0"></span>
+        <span class="font-mono text-[11px] tracking-[0.16em] uppercase text-crispWhite/90 font-semibold whitespace-nowrap">
+          MARINHO PONCI · UP.INTELLIG3NCE
+        </span>
       </div>
-      <div class="ws-footer-nav">
-        <div class="ws-footer-col">
-          <span class="ws-footer-title">Navegação</span>
-          <a href="index.html">Início</a>
-          <a href="up-intelligence.html">Up.INTELLIG3NCE</a>
-          <a href="organize.html">ORG4NIZE.Up</a>
-          <a href="scale.html">SC4LE.Up</a>
-          <a href="dossies.html">Dossiês</a>
-        </div>
-        <div class="ws-footer-col">
-          <span class="ws-footer-title">Ecossistema</span>
-          <a href="dossie-franqueado.html">Dossiê do Franqueado</a>
-          <a href="dossie-franqueador.html">Dossiê do Franqueador</a>
-          <a href="blog.html">Blog & Artigos</a>
-          <a href="index.html#contato">Contato Direto</a>
-        </div>
-      </div>
-    </div>
-    <div class="wrap ws-footer-bottom">
-      <p>© 2026 Marinho Ponci · Up.INTELLIG3NCE. Todos os direitos reservados.</p>
+
+      <nav class="flex flex-wrap lg:flex-nowrap items-center justify-center gap-x-2.5 sm:gap-x-3 gap-y-2 text-xs font-medium text-slateMuted" aria-label="Rodapé">
+        <a href="index.html" class="hover:text-emeraldNeon transition-colors whitespace-nowrap">Início</a>
+        <span class="text-white/20">·</span>
+        <a href="up-intelligence.html" class="hover:text-emeraldNeon transition-colors whitespace-nowrap">Up.intellig3nce</a>
+        <span class="text-white/20">·</span>
+        <a href="organize.html" class="hover:text-emeraldNeon transition-colors whitespace-nowrap">Org4nize.up</a>
+        <span class="text-white/20">·</span>
+        <a href="scale.html" class="hover:text-emeraldNeon transition-colors whitespace-nowrap">Sc4le.up</a>
+        <span class="text-white/20">·</span>
+        <a href="dossies.html" class="hover:text-emeraldNeon transition-colors whitespace-nowrap">Dossiês</a>
+        <span class="text-white/20">·</span>
+        <a href="blog.html" class="text-emeraldNeon font-semibold whitespace-nowrap">Blog</a>
+      </nav>
+
+      <p class="text-[11px] sm:text-xs text-slateMuted lg:whitespace-nowrap leading-relaxed max-w-full">
+        &copy; 2026 Marinho Ponci &amp; UP.INTELLIG3NCE. Todos os direitos reservados.
+      </p>
     </div>
   </footer>
 
-  <!-- MENU LATERAL ANIMADO (OFF-CANVAS) -->
-  <div class="ws-side-backdrop" aria-hidden="true"></div>
-  <aside class="ws-side-drawer" aria-label="Navegação Lateral">
-    <div class="ws-drawer-header">
-      <img src="/marinho-signature-header.png" alt="Marinho Ponci" style="height: 38px; width: auto;">
-      <button class="ws-drawer-close" type="button" aria-label="Fechar menu">✕</button>
-    </div>
-    <nav class="ws-drawer-nav">
-      <a class="ws-drawer-link" href="index.html">
-        <span><span class="ws-link-index">01</span>Início</span>
-        <span style="color:var(--ws-green)">●</span>
-      </a>
-      <a class="ws-drawer-link" href="up-intelligence.html">
-        <span><span class="ws-link-index">02</span>Up.INTELLIG3NCE Hub</span>
-        <span style="color:var(--ws-green)">●</span>
-      </a>
-      <a class="ws-drawer-link" href="organize.html">
-        <span><span class="ws-link-index">03</span>ORG4NIZE.Up (PMEs)</span>
-        <span style="color:var(--ws-green)">●</span>
-      </a>
-      <a class="ws-drawer-link" href="scale.html">
-        <span><span class="ws-link-index">04</span>SC4LE.Up (Expansão & IA)</span>
-        <span style="color:var(--ws-green)">●</span>
-      </a>
-      <a class="ws-drawer-link" href="dossies.html">
-        <span><span class="ws-link-index">05</span>Dossiês de Franquias</span>
-        <span style="color:var(--ws-green)">●</span>
-      </a>
-      <a class="ws-drawer-link" href="blog.html">
-        <span><span class="ws-link-index">06</span>Blog & Artigos</span>
-        <span style="color:var(--ws-green)">●</span>
-      </a>
-    </nav>
-    <div class="ws-drawer-footer">
-      <a class="ws-btn-primary" style="width:100%;text-align:center;" href="index.html#contato">Vamos Conversar</a>
-      <p style="font-size:11px;color:#71717A;margin-top:14px;text-align:center;">© 2026 Marinho Ponci · Up.INTELLIG3NCE</p>
-    </div>
-  </aside>
+  <!-- ===================================================================== -->
+  <!-- BLOG LOGIC: RENDERING, FILTERING, INLINE PORTABLE TEXT & SANITY SYNC  -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      // 1. Header Scroll & Mobile Menu
+      const header = document.getElementById('site-header');
+      if (header) {
+        const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const hamIcon = document.getElementById('ham-icon');
+      const xIcon = document.getElementById('x-icon');
+      if (menuBtn && mobileMenu) {
+        const setMenuOpen = (open) => {
+          mobileMenu.classList.toggle('hidden', !open);
+          hamIcon.classList.toggle('hidden', open);
+          xIcon.classList.toggle('hidden', !open);
+          menuBtn.setAttribute('aria-expanded', String(open));
+        };
+        menuBtn.addEventListener('click', () => setMenuOpen(mobileMenu.classList.contains('hidden')));
+        document.querySelectorAll('.mobile-link').forEach((link) => {
+          link.addEventListener('click', () => setMenuOpen(false));
+        });
+      }
+
+      // 2. State & DOM refs
+      let allPosts = Array.isArray(window.MARINHO_BLOG_POSTS) ? window.MARINHO_BLOG_POSTS.slice() : [];
+      let activeCategory = 'Todos';
+      let searchQuery = '';
+
+      const listView = document.getElementById('blog-list-view');
+      const articleView = document.getElementById('blog-article-view');
+      const filtersWrap = document.getElementById('category-filters');
+      const searchInput = document.getElementById('blog-search');
+      const featuredSection = document.getElementById('featured-section');
+      const postsGrid = document.getElementById('posts-grid');
+      const postsCountLabel = document.getElementById('posts-count-label');
+      const emptyState = document.getElementById('empty-state');
+      const resetFiltersBtn = document.getElementById('reset-filters-btn');
+
+      // Reader refs
+      const backBtn = document.getElementById('back-to-blog-btn');
+      const viewAllBottomBtn = document.getElementById('view-all-bottom-btn');
+      const readerMetaPill = document.getElementById('reader-meta-pill');
+      const readerTitle = document.getElementById('reader-title');
+      const readerExcerpt = document.getElementById('reader-excerpt');
+      const readerDateTime = document.getElementById('reader-date-time');
+      const readerCoverWrap = document.getElementById('reader-cover-wrap');
+      const readerCover = document.getElementById('reader-cover');
+      const readerBody = document.getElementById('reader-body');
+      const readerCtaBox = document.getElementById('reader-cta-box');
+      const relatedGrid = document.getElementById('related-posts-grid');
+
+      // 3. Helpers
+      const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+      function formatDate(iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return '';
+        return `${String(d.getDate()).padStart(2, '0')} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function resolveLinkHref(href) {
+        if (!href) return '#';
+        if (href.includes('marinhoponci.com/empresarial')) return 'organize.html';
+        if (href.includes('marinhoponci.com/blog/')) {
+          const slug = href.split('/blog/')[1].replace(/\/$/, '').trim();
+          return `#artigo=${encodeURIComponent(slug)}`;
+        }
+        return href;
+      }
+
+      function renderSpans(children, markDefs) {
+        const defsMap = {};
+        (markDefs || []).forEach((d) => { if (d && d._key) defsMap[d._key] = d; });
+
+        return (children || []).map((child) => {
+          let html = escapeHtml(child.text || '');
+          const marks = child.marks || [];
+          marks.forEach((mark) => {
+            if (mark === 'strong') {
+              html = `<strong>${html}</strong>`;
+            } else if (mark === 'em') {
+              html = `<em>${html}</em>`;
+            } else if (defsMap[mark] && defsMap[mark]._type === 'link') {
+              const targetHref = resolveLinkHref(defsMap[mark].href);
+              const isInternal = targetHref.startsWith('#') || targetHref.endsWith('.html');
+              const extraAttrs = isInternal ? '' : ' target="_blank" rel="noopener noreferrer"';
+              html = `<a href="${escapeHtml(targetHref)}"${extraAttrs}>${html}</a>`;
+            }
+          });
+          return html;
+        }).join('');
+      }
+
+      function renderPortableText(blocks) {
+        if (!Array.isArray(blocks) || blocks.length === 0) {
+          return '<p>Conteúdo completo disponível em breve.</p>';
+        }
+        let html = '';
+        let inBulletList = false;
+
+        blocks.forEach((block) => {
+          if (!block || block._type === 'image') return;
+          const inner = renderSpans(block.children, block.markDefs);
+          const isEmpty = !(block.children || []).some((c) => (c.text || '').trim());
+          if (isEmpty) return;
+
+          if (block.listItem === 'bullet') {
+            if (!inBulletList) {
+              html += '<ul>';
+              inBulletList = true;
+            }
+            html += `<li>${inner}</li>`;
+            return;
+          }
+
+          if (inBulletList) {
+            html += '</ul>';
+            inBulletList = false;
+          }
+
+          const style = block.style || 'normal';
+          if (style === 'h2') {
+            html += `<h2>${inner}</h2>`;
+          } else if (style === 'h3') {
+            html += `<h3>${inner}</h3>`;
+          } else if (style === 'blockquote') {
+            html += `<blockquote>${inner}</blockquote>`;
+          } else {
+            html += `<p>${inner}</p>`;
+          }
+        });
+
+        if (inBulletList) html += '</ul>';
+        return html;
+      }
+
+      // 4. Category filter bar
+      function renderFilters() {
+        const categories = ['Todos'];
+        allPosts.forEach((p) => {
+          if (p.category && !categories.includes(p.category)) categories.push(p.category);
+        });
+
+        filtersWrap.innerHTML = categories.map((cat) => {
+          const count = cat === 'Todos'
+            ? allPosts.length
+            : allPosts.filter((p) => p.category === cat).length;
+          const activeClass = activeCategory === cat ? 'is-active' : '';
+          return `
+            <button
+              type="button"
+              data-category="${escapeHtml(cat)}"
+              role="tab"
+              aria-selected="${activeCategory === cat}"
+              class="filter-pill ${activeClass} min-h-[42px] px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer shrink-0"
+            >
+              ${escapeHtml(cat)} <span class="opacity-65 ml-1">(${count})</span>
+            </button>
+          `;
+        }).join('');
+
+        filtersWrap.querySelectorAll('button[data-category]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.getAttribute('data-category');
+            renderList();
+          });
+        });
+      }
+
+      // 5. Article Card builder
+      function buildArticleCard(post) {
+        const dateStr = formatDate(post.publishedAt);
+        const minStr = post.readingTime ? `${post.readingTime} min de leitura` : 'Artigo completo';
+        const imgBlock = post.imageUrl
+          ? `<img src="${escapeHtml(post.imageUrl)}" alt="${escapeHtml(post.title)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />`
+          : `<div class="w-full h-full bg-gradient-to-br from-[#0B2518] to-[#040B07]"></div>`;
+
+        return `
+          <a
+            href="#artigo=${encodeURIComponent(post.slug)}"
+            data-open-slug="${escapeHtml(post.slug)}"
+            class="group system-card rounded-2xl flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldNeon"
+          >
+            <div>
+              <div class="aspect-[16/9] w-full overflow-hidden bg-[#06120C] border-b border-white/10">
+                ${imgBlock}
+              </div>
+              <div class="p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-emeraldNeon bg-emeraldNeon/10 border border-emeraldNeon/25 px-2.5 py-1 rounded-full">
+                    ${escapeHtml(post.category || 'Artigo')}
+                  </span>
+                  <span class="font-mono text-[11px] text-slateMuted">
+                    ${escapeHtml(dateStr)}${dateStr ? ' · ' : ''}${escapeHtml(minStr)}
+                  </span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold tracking-tight text-crispWhite group-hover:text-emeraldNeon transition-colors leading-snug mb-2.5">
+                  ${escapeHtml(post.title)}
+                </h3>
+                <p class="text-sm text-slateMuted leading-relaxed line-clamp-3">
+                  ${escapeHtml(post.excerpt)}
+                </p>
+              </div>
+            </div>
+            <div class="px-5 sm:px-6 pb-5 pt-2 flex items-center justify-between text-xs font-bold text-emeraldNeon border-t border-white/[0.06] mt-auto">
+              <span>Ler artigo completo</span>
+              <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </div>
+          </a>
+        `;
+      }
+
+      // 6. Render Index List
+      function renderList() {
+        renderFilters();
+
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = allPosts.filter((p) => {
+          const matchesCat = activeCategory === 'Todos' || p.category === activeCategory;
+          const matchesQ = !q ||
+            (p.title || '').toLowerCase().includes(q) ||
+            (p.excerpt || '').toLowerCase().includes(q) ||
+            (p.category || '').toLowerCase().includes(q);
+          return matchesCat && matchesQ;
+        });
+
+        postsCountLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'artigo' : 'artigos'}`;
+
+        if (filtered.length === 0) {
+          featuredSection.classList.add('hidden');
+          postsGrid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+
+        // Show featured lead banner when browsing "Todos" without search, otherwise show uniform grid
+        const showFeatured = activeCategory === 'Todos' && !q;
+        let gridItems = filtered;
+
+        if (showFeatured && filtered.length > 0) {
+          const lead = filtered[0];
+          gridItems = filtered.slice(1);
+          const leadDate = formatDate(lead.publishedAt);
+          const leadMin = lead.readingTime ? `${lead.readingTime} min de leitura` : 'Leitura essencial';
+
+          featuredSection.classList.remove('hidden');
+          featuredSection.innerHTML = `
+            <a
+              href="#artigo=${encodeURIComponent(lead.slug)}"
+              data-open-slug="${escapeHtml(lead.slug)}"
+              class="group block system-modal-card rounded-3xl overflow-hidden transition-transform duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldNeon"
+            >
+              <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                <div class="lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:min-h-[340px] bg-[#06120C] overflow-hidden">
+                  <img
+                    src="${escapeHtml(lead.imageUrl)}"
+                    alt="${escapeHtml(lead.title)}"
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div class="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+                  <div class="flex flex-wrap items-center gap-2.5 mb-3.5">
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#030504] bg-emeraldNeon px-2.5 py-1 rounded-full">
+                      DESTAQUE RECENTE
+                    </span>
+                    <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-emeraldNeon">
+                      ${escapeHtml(lead.category)}
+                    </span>
+                  </div>
+                  <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-crispWhite group-hover:text-emeraldNeon transition-colors leading-tight mb-3">
+                    ${escapeHtml(lead.title)}
+                  </h2>
+                  <p class="text-sm sm:text-base text-slateMuted leading-relaxed mb-6">
+                    ${escapeHtml(lead.excerpt)}
+                  </p>
+                  <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
+                    <span class="font-mono text-xs text-slateMuted">
+                      ${escapeHtml(leadDate)} · ${escapeHtml(leadMin)}
+                    </span>
+                    <span class="inline-flex items-center gap-2 text-sm font-extrabold text-emeraldNeon">
+                      <span>Ler artigo completo</span>
+                      <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          `;
+        } else {
+          featuredSection.classList.add('hidden');
+        }
+
+        postsGrid.innerHTML = gridItems.map(buildArticleCard).join('');
+      }
+
+      // 7. Open Article Inline View
+      function openArticle(slug, pushHash = true) {
+        const post = allPosts.find((p) => p.slug === slug);
+        if (!post) {
+          closeArticle(false);
+          return;
+        }
+
+        if (pushHash) {
+          const targetHash = `#artigo=${encodeURIComponent(post.slug)}`;
+          if (window.location.hash !== targetHash) {
+            history.pushState({ slug: post.slug }, '', targetHash);
+          }
+        }
+
+        document.title = `${post.title} | Blog · Marinho Ponci`;
+        readerMetaPill.textContent = post.category || 'Artigo';
+        readerTitle.textContent = post.title;
+        readerExcerpt.textContent = post.excerpt || '';
+
+        const dateStr = formatDate(post.publishedAt);
+        const minStr = post.readingTime ? `${post.readingTime} min de leitura` : 'Artigo completo';
+        readerDateTime.textContent = `${dateStr}${dateStr ? ' · ' : ''}${minStr}`;
+
+        if (post.imageUrl) {
+          readerCover.src = post.imageUrl;
+          readerCover.alt = post.title;
+          readerCoverWrap.classList.remove('hidden');
+        } else {
+          readerCoverWrap.classList.add('hidden');
+        }
+
+        readerBody.innerHTML = renderPortableText(post.body);
+
+        // Category-aware CTA
+        const isFranquia = (post.category || '').toLowerCase().includes('franq');
+        readerCtaBox.innerHTML = isFranquia
+          ? `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-emeraldNeon block mb-2">PRÓXIMO PASSO EM FRANCHISING</span>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-crispWhite mb-2">Quer analisar uma franquia ou estruturar a sua marca com critério?</h3>
+                <p class="text-sm text-slateMuted leading-relaxed">Acesse os Dossiês completos de Marinho Ponci com checklists de auditoria, videoaulas e planilhas práticas.</p>
+              </div>
+              <a href="dossies.html" class="btn-emerald min-h-[48px] px-7 py-3.5 rounded-full text-sm font-extrabold whitespace-nowrap inline-flex items-center justify-center shrink-0">
+                Conhecer os Dossiês →
+              </a>
+            </div>
+          `
+          : `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-emeraldNeon block mb-2">UP.INTELLIG3NCE · ORG4NIZE.Up</span>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-crispWhite mb-2">Pronto para organizar finanças, processos e governança na sua empresa?</h3>
+                <p class="text-sm text-slateMuted leading-relaxed">Conheça como Marinho Ponci e a Up.INTELLIG3NCE estruturam negócios para crescer sem depender do improviso.</p>
+              </div>
+              <a href="organize.html" class="btn-emerald min-h-[48px] px-7 py-3.5 rounded-full text-sm font-extrabold whitespace-nowrap inline-flex items-center justify-center shrink-0">
+                Conhecer ORG4NIZE.Up →
+              </a>
+            </div>
+          `;
+
+        const related = allPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
+        relatedGrid.innerHTML = related.map(buildArticleCard).join('');
+
+        listView.classList.add('hidden');
+        articleView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function closeArticle(pushHash = true) {
+        if (pushHash && window.location.hash) {
+          history.pushState({}, '', window.location.pathname);
+        }
+        document.title = 'Blog & Artigos | Marinho Ponci · Up.INTELLIG3NCE';
+        articleView.classList.add('hidden');
+        listView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // 8. Navigation & Event Delegation
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-open-slug]');
+        if (trigger) {
+          e.preventDefault();
+          openArticle(trigger.getAttribute('data-open-slug'), true);
+        }
+      });
+
+      if (backBtn) backBtn.addEventListener('click', () => closeArticle(true));
+      if (viewAllBottomBtn) viewAllBottomBtn.addEventListener('click', () => closeArticle(true));
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value || '';
+          renderList();
+        });
+      }
+
+      if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener('click', () => {
+          activeCategory = 'Todos';
+          searchQuery = '';
+          if (searchInput) searchInput.value = '';
+          renderList();
+        });
+      }
+
+      function syncFromHash() {
+        const hash = window.location.hash || '';
+        const match = hash.match(/^#artigo=(.+)$/);
+        if (match && match[1]) {
+          openArticle(decodeURIComponent(match[1]), false);
+        } else {
+          articleView.classList.add('hidden');
+          listView.classList.remove('hidden');
+        }
+      }
+
+      window.addEventListener('hashchange', syncFromHash);
+      window.addEventListener('popstate', syncFromHash);
+
+      // Initial render using embedded verified Sanity posts
+      renderList();
+      syncFromHash();
+
+      // Background live Sanity CMS sync on production hosts (embedded blog-data.js already serves localhost cleanly without CORS noise)
+      const isLocalHost = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+      if (!isLocalHost) {
+        const sanityQuery = '*[_type == "post"] | order(publishedAt desc) { title, "slug": slug.current, publishedAt, excerpt, readingTime, "imageUrl": featuredImage.asset->url, "category": categories[0]->title, tags, body }';
+        fetch(`https://a8os5nxr.api.sanity.io/v2024-01-01/data/query/production?query=${encodeURIComponent(sanityQuery)}`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((payload) => {
+            if (payload && Array.isArray(payload.result) && payload.result.length > 0) {
+              allPosts = payload.result.map((p) => ({
+                slug: p.slug,
+                title: p.title,
+                category: p.category || 'Artigo',
+                publishedAt: p.publishedAt,
+                readingTime: p.readingTime || 8,
+                excerpt: p.excerpt || '',
+                imageUrl: p.imageUrl || '',
+                tags: Array.isArray(p.tags) ? p.tags : [],
+                body: Array.isArray(p.body) ? p.body : []
+              }));
+              renderList();
+              syncFromHash();
+            }
+          })
+          .catch(() => { /* Keep embedded Sanity dataset offline/CORS-safe */ });
+      }
+    })();
+  </script>
 </body>
 </html>

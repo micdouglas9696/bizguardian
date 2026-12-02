@@ -335,8 +335,15 @@
           end: '+=100%',
           pin: true,
           scrub: 0.6,
-          anticipatePin: 1
+          anticipatePin: 1,
+          invalidateOnRefresh: true
         }
+      });
+
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => ScrollTrigger.refresh(), 160);
       });
 
       // 1. Transição da Cena 1: Fotografia escala suavemente em profundidade e sai de cena
