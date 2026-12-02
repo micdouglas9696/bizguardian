@@ -2299,6 +2299,20 @@ img {
   gap: clamp(32px, 5vw, 64px);
 }
 
+.ws-dossie-hero-title {
+  text-align: left;
+  margin: 16px 0;
+}
+
+.ws-dossie-hero-lead {
+  text-align: left;
+  margin: 0 0 24px;
+}
+
+.ws-dossie-actions {
+  justify-content: flex-start;
+}
+
 .ws-dossie-cover-wrap {
   display: flex;
   align-items: center;
@@ -2307,16 +2321,59 @@ img {
 }
 
 .ws-dossie-cover-wrap img {
-  max-height: 480px;
+  max-height: 460px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
+  border-radius: 14px;
   filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 35px rgba(2, 233, 155, 0.18));
   transition: transform 0.4s ease;
 }
 
 .ws-dossie-cover-wrap:hover img {
   transform: scale(1.03) rotate(-1deg);
+}
+
+/* Seção Autoridade Dossiês + Quebra responsiva */
+.ws-desktop-br {
+  display: inline;
+}
+
+.ws-author-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.ws-author-photo {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  position: relative;
+}
+
+.ws-author-photo img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  mask-image: radial-gradient(ellipse 76% 74% at 50% 46%, #000 50%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 76% 74% at 50% 46%, #000 50%, transparent 98%);
+}
+
+.ws-author-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ws-author-stat-divider {
+  border-left: 1px solid #1E281F;
+  padding-left: 24px;
 }
 
 /* Identificação & Epifania */
@@ -2664,8 +2721,45 @@ img {
     gap: 28px;
   }
 
+  .ws-dossie-hero-title,
+  .ws-dossie-hero-lead {
+    text-align: center !important;
+  }
+
+  .ws-dossie-actions {
+    justify-content: center !important;
+  }
+
   .ws-dossie-cover-wrap img {
-    max-height: 300px;
+    max-height: 340px;
+  }
+
+  .ws-book-cover-stage {
+    height: 280px;
+  }
+
+  .ws-desktop-br {
+    display: none;
+  }
+
+  .ws-author-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    text-align: center;
+  }
+
+  .ws-author-photo img {
+    max-width: 300px;
+  }
+
+  .ws-author-stats {
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .ws-author-stat-divider {
+    border-left: none;
+    padding-left: 0;
   }
 
   .ws-modules-grid {
