@@ -378,11 +378,11 @@
   <!-- ===================================================================== -->
   <!-- FIXED TOP NAVIGATION BAR (SAME ITEMS AS HOME / UP.INTELLIG3NCE LOGO)  -->
   <!-- ===================================================================== -->
-  <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-10 py-4">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+  <header class="fixed top-0 left-0 right-0 z-50 h-[72px] lg:h-[84px] bg-[#030504]/80 backdrop-blur-xl border-b border-white/[0.06] transition-all duration-300">
+    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-10 flex items-center justify-between relative">
       <!-- Left: Official Vector SVG Logo "Up.INTELLIG3NCE" -->
-      <a href="up-intelligence.html" class="group flex items-center gap-2 focus:outline-none" aria-label="Up.INTELLIG3NCE — Início">
-        <svg class="h-8 sm:h-9 w-auto drop-shadow-[0_0_16px_rgba(0,229,139,0.22)]" viewBox="0 0 368 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <a href="up-intelligence.html" class="group flex items-center gap-2 shrink-0 z-10 focus:outline-none" aria-label="Up.INTELLIG3NCE — Início">
+        <svg class="h-6 sm:h-9 w-auto drop-shadow-[0_0_16px_rgba(0,229,139,0.22)]" viewBox="0 0 368 62" fill="none" xmlns="http://www.w3.org/2000/svg">
           <!-- Official "Up" Icon in Vibrant Emerald (#00E58B) -->
           <g fill="#00E58B">
             <path d="M4 17H14.5V37.5C14.5 43.2 18.4 47.2 24.2 47.2C30 47.2 33.9 43.2 33.9 37.5V32.4L44.4 26.6V37.5C44.4 49.4 36.1 57.5 24.2 57.5C12.3 57.5 4 49.4 4 37.5V17Z" />
@@ -404,10 +404,10 @@
         </svg>
       </a>
 
-      <!-- Center: Floating Pill Navigation (Same Layout & Items as Home) -->
+      <!-- Center: Floating Pill Navigation (Mathematically Centered) -->
       <nav
         aria-label="Navegação Principal"
-        class="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-full bg-[#070C0A]/85 border border-white/[0.09] backdrop-blur-xl shadow-[0_12px_36px_rgba(0,0,0,0.65)]"
+        class="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-full bg-[#070C0A]/90 border border-white/[0.09] backdrop-blur-xl shadow-[0_12px_36px_rgba(0,0,0,0.65)] lg:absolute lg:left-1/2 lg:-translate-x-1/2 z-10 whitespace-nowrap"
       >
         <a href="index.html" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide">Início</a>
         <a href="up-intelligence.html" class="nav-pill active px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide">Up.INTELLIG3NCE</a>
@@ -418,11 +418,11 @@
       </nav>
 
       <!-- Right: Glowing Emerald CTA + Mobile Toggle -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 z-10 shrink-0">
         <button
           type="button"
           onclick="openContactModal('Diagnóstico Completo')"
-          class="btn-emerald px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-extrabold tracking-tight cursor-pointer"
+          class="btn-emerald px-3.5 sm:px-6 py-2 sm:py-2.5 min-h-[40px] sm:min-h-[44px] rounded-full text-[11px] sm:text-sm font-extrabold tracking-tight cursor-pointer whitespace-nowrap"
         >
           Vamos conversar
         </button>
@@ -506,9 +506,9 @@
   </aside>
 
   <!-- ===================================================================== -->
-  <!-- BOTTOM-RIGHT "EXPLORAR 3D" ORBIT TOGGLE                               -->
+  <!-- BOTTOM-RIGHT "EXPLORAR 3D" ORBIT TOGGLE (DESKTOP ONLY)                -->
   <!-- ===================================================================== -->
-  <div class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5">
+  <div class="hidden lg:flex fixed bottom-5 right-5 z-50 items-center gap-2.5">
     <div
       id="orbit-hint"
       class="hidden items-center gap-2 px-3.5 py-2 rounded-full safe-surface border-emeraldNeon/40 text-xs font-mono text-emeraldNeon"
@@ -590,18 +590,18 @@
           </div>
 
           <!-- Compact Metrics Strip -->
-          <div class="clip-reveal delay-4 grid grid-cols-3 gap-3 pt-6 border-t border-white/10">
-            <div>
-              <div class="text-lg sm:text-xl font-extrabold text-crispWhite tracking-tight">+38 Anos</div>
-              <div class="text-[11px] font-mono text-slateMuted mt-0.5">Experiência de mercado</div>
+          <div class="clip-reveal delay-4 grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-3 pt-6 border-t border-white/10">
+            <div class="flex sm:block items-center justify-between">
+              <div class="text-base sm:text-xl font-extrabold text-crispWhite tracking-tight">+38 Anos</div>
+              <div class="text-[11px] font-mono text-slateMuted sm:mt-0.5">Experiência de mercado</div>
             </div>
-            <div class="border-l border-white/10 pl-3">
-              <div class="text-lg sm:text-xl font-extrabold text-emeraldNeon tracking-tight">Informação</div>
-              <div class="text-[11px] font-mono text-slateMuted mt-0.5">Base para decidir</div>
+            <div class="flex sm:block items-center justify-between pt-2.5 sm:pt-0 border-t sm:border-t-0 sm:border-l border-white/10 sm:pl-3">
+              <div class="text-base sm:text-xl font-extrabold text-emeraldNeon tracking-tight">Informação</div>
+              <div class="text-[11px] font-mono text-slateMuted sm:mt-0.5">Base para decidir</div>
             </div>
-            <div class="border-l border-white/10 pl-3">
-              <div class="text-lg sm:text-xl font-extrabold text-crispWhite tracking-tight">100% Critério</div>
-              <div class="text-[11px] font-mono text-slateMuted mt-0.5">Foco na decisão</div>
+            <div class="flex sm:block items-center justify-between pt-2.5 sm:pt-0 border-t sm:border-t-0 sm:border-l border-white/10 sm:pl-3">
+              <div class="text-base sm:text-xl font-extrabold text-crispWhite tracking-tight">100% Critério</div>
+              <div class="text-[11px] font-mono text-slateMuted sm:mt-0.5">Foco na decisão</div>
             </div>
           </div>
         </div>
@@ -874,47 +874,16 @@
       class="min-h-screen flex items-center py-24 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto"
     >
       <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <!-- LEFT (5 Cols): Minimalist Obsidian-Emerald Architectural Frame with Marinho Ponci Photo -->
-        <div class="lg:col-span-5">
-          <div class="blur-focus relative rounded-[2rem] overflow-hidden border border-emeraldNeon/30 shadow-[0_0_55px_rgba(16,232,138,0.16)] bg-[#040907]/60 backdrop-blur-sm aspect-[4/5] max-w-[420px] mx-auto lg:mx-0">
-            <!-- Marinho Ponci authentic portrait with fallback -->
+        <!-- LEFT (5 Cols): Clean Unboxed Portrait of Marinho Ponci -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-start">
+          <div class="blur-focus relative w-full max-w-[440px] flex items-end justify-center">
             <img
               src="/sobre.webp"
               alt="Marinho Ponci — Fundador Up.INTELLIG3NCE"
               onerror="this.src='https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80'"
-              class="absolute inset-0 w-full h-full object-cover duotone-editorial opacity-65"
+              class="w-full h-auto max-h-[540px] object-contain object-bottom"
+              style="mask-image: radial-gradient(ellipse 76% 74% at 50% 46%, #000 50%, transparent 98%); -webkit-mask-image: radial-gradient(ellipse 76% 74% at 50% 46%, #000 50%, transparent 98%);"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#030504] via-transparent to-[#030504]/60"></div>
-            <div class="absolute inset-0 shadow-[inset_0_0_50px_rgba(16,232,138,0.18)] pointer-events-none"></div>
-
-            <!-- Subtle Technical Frame Reticle -->
-            <svg class="absolute inset-0 w-full h-full opacity-40 pointer-events-none" viewBox="0 0 400 500" fill="none">
-              <circle cx="200" cy="235" r="130" stroke="#10E88A" stroke-opacity="0.22" stroke-width="1" />
-              <line x1="36" y1="235" x2="364" y2="235" stroke="#10E88A" stroke-opacity="0.16" />
-              <line x1="200" y1="60" x2="200" y2="410" stroke="#10E88A" stroke-opacity="0.16" />
-            </svg>
-
-            <!-- Editorial Caption Overlay -->
-            <div class="relative z-10 h-full flex flex-col justify-between p-7">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] tracking-[0.24em] uppercase text-emeraldNeon bg-[#030504]/75 px-3 py-1 rounded-full border border-emeraldNeon/30">
-                  BUSINESS ARCHITECTURE · +38 ANOS DE CAMPO
-                </span>
-                <span class="w-2 h-2 rounded-full bg-emeraldNeon shadow-[0_0_10px_#10E88A]"></span>
-              </div>
-
-              <div>
-                <div class="font-mono text-[11px] tracking-[0.28em] uppercase text-crispWhite/50 mb-2">
-                  +38 ANOS DE CAMPO
-                </div>
-                <div class="text-xl font-extrabold tracking-tight text-crispWhite">
-                  Marinho Ponci
-                </div>
-                <div class="text-xs font-mono text-emeraldNeon tracking-[0.2em] uppercase mt-1">
-                  FUNDADOR · UP.INTELLIG3NCE
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -1539,71 +1508,81 @@
             base.haloOpacity = 0.24;
             break;
 
-          case 1: // Origem: 3D "Up" slides LEFT — Architectural Exploded View
-            base.gx = -2.65; base.gy = 0.05; base.gz = 0.1; base.scale = 0.96;
-            base.rotX = 0.14; base.rotY = 0.42 + Math.sin(t * 0.45) * 0.08;
-            base.uPos = [-0.14, -0.06, -0.38];
-            base.arrowPos = [0.0, 0.28, 0.55];
-            base.pPos = [0.22, -0.04, 0.16];
-            base.wireOpacity = 0.58;
-            base.wireOffsetZ = -0.58;
+          case 1: // Origem ("O ponto de partida é quem vive negócios"): smaller & discreet LEFT
+            base.gx = -2.65; base.gy = 0.12; base.gz = -1.35; base.scale = 0.56;
+            base.rotX = 0.12; base.rotY = 0.36 + Math.sin(t * 0.45) * 0.08;
+            base.uPos = [-0.08, -0.04, -0.22];
+            base.arrowPos = [0.0, 0.18, 0.32];
+            base.pPos = [0.14, -0.02, 0.1];
+            base.uEmissive = 0.26; base.arrowEmissive = 0.32; base.pEmissive = 0.26;
+            base.wireOpacity = 0.32;
+            base.wireOffsetZ = -0.35;
             base.haloOpacity = 0.08;
             break;
 
           case 2: // Soluções: Discreet upper-right periphery outside cards + Interactive Hover
-            base.gx = 3.05; base.gy = 2.05; base.gz = -2.1; base.scale = 0.58;
+            base.gx = 3.25; base.gy = 2.15; base.gz = -2.45; base.scale = 0.44;
             base.rotX = 0.1; base.rotY = -0.28;
-            base.haloOpacity = 0.12;
+            base.uEmissive = 0.28; base.arrowEmissive = 0.32; base.pEmissive = 0.28;
+            base.haloOpacity = 0.08;
             if (appState.solutionHover === 'organize') {
               base.rotX = 0.02; base.rotY = -0.08;
               base.uPos = [0.04, 0, 0];
               base.arrowPos = [0, -0.04, 0];
               base.pPos = [-0.04, 0, 0];
-              base.uEmissive = 0.72; base.arrowEmissive = 0.55; base.pEmissive = 0.72;
+              base.uEmissive = 0.55; base.arrowEmissive = 0.45; base.pEmissive = 0.55;
             } else if (appState.solutionHover === 'scale') {
               base.rotY = -0.22;
-              base.arrowPos = [0, 0.52 + Math.sin(t * 5) * 0.08, 0.25];
-              base.arrowEmissive = 1.65;
-              base.uEmissive = 0.3; base.pEmissive = 0.3;
+              base.arrowPos = [0, 0.42 + Math.sin(t * 5) * 0.06, 0.2];
+              base.arrowEmissive = 1.25;
+              base.uEmissive = 0.22; base.pEmissive = 0.22;
             }
             break;
 
-          case 3: // Visão: Dramatic rim-lit profile inside LEFT editorial frame
-            base.gx = -2.55; base.gy = 0.12; base.gz = -0.35; base.scale = 0.82;
-            base.rotX = 0.06; base.rotY = 0.82 + Math.sin(t * 0.4) * 0.08;
-            base.uEmissive = 0.35; base.arrowEmissive = 0.65; base.pEmissive = 0.35;
-            base.haloOpacity = 0.26;
+          case 3: // Visão: Tuck 3D smoothly away so Marinho's portrait and quote stay 100% clean
+            base.gx = 0; base.gy = 4.6; base.gz = -5.5; base.scale = 0.001;
+            base.uEmissive = 0.05; base.arrowEmissive = 0.05; base.pEmissive = 0.05;
+            base.haloOpacity = 0.0;
             break;
 
-          case 4: // Método: Timeline LEFT, 3D "Up" RIGHT — highlights U, p, or Arrow
-            base.gx = 2.75; base.gy = 0.05; base.gz = 0.2; base.scale = 1.0;
+          case 4: // Método: Timeline LEFT, discreet 3D "Up" RIGHT — highlights U, p, or Arrow
+            base.gx = 2.75; base.gy = 0.08; base.gz = -1.15; base.scale = 0.6;
             base.rotX = 0.1; base.rotY = -0.34 + Math.sin(t * 0.45) * 0.07;
-            base.haloOpacity = 0.14;
+            base.haloOpacity = 0.08;
             if (appState.activeMethodLayer === 0) {
-              base.uPos = [0, 0.06, 0.38];
-              base.uEmissive = 1.45; base.arrowEmissive = 0.18; base.pEmissive = 0.18;
+              base.uPos = [0, 0.04, 0.24];
+              base.uEmissive = 0.95; base.arrowEmissive = 0.16; base.pEmissive = 0.16;
             } else if (appState.activeMethodLayer === 1) {
-              base.pPos = [0.12, 0.05, 0.42];
-              base.uEmissive = 0.18; base.arrowEmissive = 0.18; base.pEmissive = 1.45;
+              base.pPos = [0.08, 0.04, 0.28];
+              base.uEmissive = 0.16; base.arrowEmissive = 0.16; base.pEmissive = 0.95;
             } else {
-              base.arrowPos = [0, 0.42 + Math.sin(t * 3.5) * 0.06, 0.46];
-              base.uEmissive = 0.22; base.arrowEmissive = 1.65; base.pEmissive = 0.22;
+              base.arrowPos = [0, 0.3 + Math.sin(t * 3.5) * 0.05, 0.32];
+              base.uEmissive = 0.18; base.arrowEmissive = 1.1; base.pEmissive = 0.18;
             }
             break;
 
-          case 5: // Próximo Passo: Pulls back into upper-center peripheral halo
-            base.gx = 0; base.gy = 2.45; base.gz = -2.8; base.scale = 0.72;
-            base.rotX = 0.16; base.rotY = Math.sin(t * 0.45) * 0.28;
-            base.haloOpacity = 0.3;
+          case 5: // Próximo Passo: Discreet upper-center peripheral halo
+            base.gx = 0; base.gy = 2.35; base.gz = -2.9; base.scale = 0.46;
+            base.rotX = 0.16; base.rotY = Math.sin(t * 0.45) * 0.22;
+            base.uEmissive = 0.24; base.arrowEmissive = 0.3; base.pEmissive = 0.24;
+            base.haloOpacity = 0.14;
             break;
         }
       } else {
-        // Mobile/Tablet
-        base.gx = 0; base.gy = 0.1; base.gz = -1.2; base.scale = 0.68;
+        // Mobile/Tablet: compact hero, extra discreet & smaller from 2nd scroll onwards
+        base.gx = 0; base.gy = 0.12; base.gz = sec === 0 ? -1.2 : -2.2;
+        base.scale = sec === 0 ? 0.68 : 0.42;
         base.rotY = Math.sin(t * 0.45) * 0.35;
+        base.uEmissive = sec === 0 ? 0.42 : 0.22;
+        base.arrowEmissive = sec === 0 ? 0.45 : 0.25;
+        base.pEmissive = sec === 0 ? 0.42 : 0.22;
+        base.haloOpacity = sec === 0 ? 0.18 : 0.06;
         if (sec === 1) {
-          base.uPos = [-0.1, 0, -0.3]; base.arrowPos = [0, 0.25, 0.45]; base.pPos = [0.16, 0, 0.14];
-          base.wireOpacity = 0.45; base.wireOffsetZ = -0.45;
+          base.uPos = [-0.06, 0, -0.2]; base.arrowPos = [0, 0.16, 0.28]; base.pPos = [0.1, 0, 0.08];
+          base.wireOpacity = 0.28; base.wireOffsetZ = -0.3;
+        } else if (sec === 3) {
+          base.gy = 4.5; base.gz = -5.5; base.scale = 0.001;
+          base.haloOpacity = 0.0;
         }
       }
 
