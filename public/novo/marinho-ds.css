@@ -20,9 +20,9 @@
   --mp-line-strong: rgba(255, 255, 255, 0.26);
 
   --mp-font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --mp-font-serif: Georgia, 'Times New Roman', serif;
+  --mp-font-serif: 'Instrument Serif', Georgia, serif;
   --mp-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --mp-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --mp-font-mono: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --mp-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --mp-wrap: min(1320px, calc(100% - 64px));
@@ -198,13 +198,19 @@ button:focus-visible {
   font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
-  transition: background 0.25s var(--mp-ease), color 0.25s var(--mp-ease), border-color 0.25s var(--mp-ease);
+  transition: background 0.28s var(--mp-ease), color 0.28s var(--mp-ease), border-color 0.28s var(--mp-ease), transform 0.28s var(--mp-ease), box-shadow 0.28s var(--mp-ease);
 }
 
 .mp-header-pill:hover {
   background: var(--mp-accent);
   border-color: var(--mp-accent);
   color: #050505;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(28, 242, 139, 0.28);
+}
+
+.mp-header-pill:active {
+  transform: translateY(0) scale(0.97);
 }
 
 .mp-nav-mobile-link {
@@ -527,10 +533,10 @@ button:focus-visible {
 .mp-section-head h2 em,
 .mp-serif-accent {
   font-family: var(--mp-font-serif);
-  font-style: italic;
-  font-weight: 700;
+  font-style: normal;
+  font-weight: 400;
   color: var(--mp-accent);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 .mp-section-head p {
@@ -617,12 +623,17 @@ button:focus-visible {
   background: var(--mp-accent);
   color: #050505;
   cursor: pointer;
-  transition: background 0.25s var(--mp-ease), color 0.25s var(--mp-ease), transform 0.25s var(--mp-ease);
+  transition: background 0.28s var(--mp-ease), color 0.28s var(--mp-ease), transform 0.28s var(--mp-ease), box-shadow 0.28s var(--mp-ease);
 }
 
 .mp-btn:hover {
   background: var(--mp-accent-hover);
   transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(28, 242, 139, 0.28);
+}
+
+.mp-btn:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .mp-btn-ghost {
@@ -635,6 +646,7 @@ button:focus-visible {
   background: var(--mp-ink);
   color: #050505;
   border-color: var(--mp-ink);
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.14);
 }
 
 .mp-serif-link {
@@ -646,25 +658,30 @@ button:focus-visible {
   border-bottom: 1px solid var(--mp-line-strong);
   padding: 0 0 6px 0;
   font-family: var(--mp-font-serif);
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: -0.015em;
+  font-weight: 400;
+  font-size: 23px;
+  letter-spacing: -0.01em;
   color: var(--mp-ink);
   cursor: pointer;
-  transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--mp-ease);
+  transition: color 0.28s var(--mp-ease), border-color 0.28s var(--mp-ease), transform 0.28s var(--mp-ease);
 }
 
 .mp-serif-link svg {
-  transition: transform 0.25s var(--mp-ease);
+  transition: transform 0.28s var(--mp-ease);
 }
 
 .mp-serif-link:hover {
   color: var(--mp-accent);
   border-color: var(--mp-accent);
+  transform: translateY(-2px);
 }
 
 .mp-serif-link:hover svg {
-  transform: translateX(5px);
+  transform: translateX(6px);
+}
+
+.mp-serif-link:active {
+  transform: translateY(0) scale(0.98);
 }
 
 /* =========================================================================
@@ -713,8 +730,8 @@ button:focus-visible {
 
 .mp-about-copy p {
   margin: 0 0 18px;
-  font-size: 16.5px;
-  line-height: 1.72;
+  font-size: 18px;
+  line-height: 1.65;
   color: var(--mp-ink-muted);
   max-width: 560px;
 }
@@ -1288,6 +1305,16 @@ button:focus-visible {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
+}
+
+.mp-testimonials-grid.is-draggable {
+  cursor: grab;
+  user-select: none;
+}
+
+.mp-testimonials-grid.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
 }
 
 .mp-testimonial {
@@ -1985,8 +2012,8 @@ button:focus-visible {
 .mp-manifesto-hero p {
   margin: 0;
   font-family: var(--mp-font-serif);
-  font-style: italic;
-  font-size: clamp(18px, 2vw, 24px);
+  font-style: normal;
+  font-size: clamp(20px, 2.2vw, 28px);
   color: var(--mp-ink-muted);
 }
 
@@ -2018,8 +2045,9 @@ button:focus-visible {
   padding: 20px 24px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--mp-line);
-  font-family: var(--mp-font-serif);
-  font-style: italic;
+  font-family: var(--mp-font-sans);
+  font-style: normal;
+  font-weight: 500;
   font-size: 18px;
   color: var(--mp-ink) !important;
 }
@@ -2131,9 +2159,9 @@ button:focus-visible {
 
 .mp-quote-card p {
   margin: 0 0 12px;
-  font-family: var(--mp-font-serif);
-  font-style: italic;
-  font-size: 15px;
+  font-family: var(--mp-font-sans);
+  font-style: normal;
+  font-size: 15.5px;
   line-height: 1.6;
   color: var(--mp-ink);
 }
@@ -2154,4 +2182,71 @@ button:focus-visible {
   .mp-quote-card {
     flex-direction: column;
   }
+}
+
+
+/* =========================================================================
+   16. PRELOADER RÁPIDO
+   ========================================================================= */
+.mp-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: #050505;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.32s var(--mp-ease), visibility 0.32s var(--mp-ease);
+}
+
+.mp-preloader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mp-preloader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.mp-preloader-brand {
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--mp-ink);
+}
+
+.mp-preloader-brand sup {
+  font-size: 9px;
+  margin-left: 1px;
+}
+
+.mp-preloader-bar {
+  width: 120px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.mp-preloader-bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--mp-accent);
+  transform-origin: left;
+  animation: mpPreloadBar 0.4s var(--mp-ease) forwards;
+}
+
+@keyframes mpPreloadBar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-preloader { display: none; }
 }

@@ -574,3 +574,76 @@
     });
   });
 })();
+
+/* =========================================================================
+   3.5 PRELOADER RÁPIDO
+   ========================================================================= */
+(() => {
+  const preloader = document.getElementById('mp-preloader');
+  if (!preloader) return;
+  let hidden = false;
+  const hide = () => {
+    if (hidden) return;
+    hidden = true;
+    preloader.classList.add('is-done');
+    setTimeout(() => preloader.remove(), 360);
+  };
+  const ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+  Promise.race([ready, new Promise((r) => setTimeout(r, 380))]).then(() => {
+    setTimeout(hide, 120);
+  });
+  setTimeout(hide, 550);
+})();
+
+/* =========================================================================
+   3.6 CARROSSEL ARRASTÁVEL DE DEPOIMENTOS
+   ========================================================================= */
+(() => {
+  const grid = document.querySelector('.mp-testimonials-grid');
+  if (!grid) return;
+
+  const updateDraggable = () => {
+    grid.classList.toggle('is-draggable', grid.scrollWidth > grid.clientWidth + 4);
+  };
+  window.addEventListener('resize', updateDraggable, { passive: true });
+  updateDraggable();
+
+  let isDown = false;
+  let startX = 0;
+  let startScrollLeft = 0;
+  let dragged = false;
+
+  grid.addEventListener('mousedown', (e) => {
+    if (grid.scrollWidth <= grid.clientWidth + 4) return;
+    isDown = true;
+    dragged = false;
+    startX = e.pageX - grid.offsetLeft;
+    startScrollLeft = grid.scrollLeft;
+    grid.classList.add('is-dragging');
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    const x = e.pageX - grid.offsetLeft;
+    const walk = x - startX;
+    if (Math.abs(walk) > 6) dragged = true;
+    if (dragged) {
+      e.preventDefault();
+      grid.scrollLeft = startScrollLeft - walk * 1.15;
+    }
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!isDown) return;
+    isDown = false;
+    grid.classList.remove('is-dragging');
+  });
+
+  grid.addEventListener('click', (e) => {
+    if (dragged) {
+      e.preventDefault();
+      e.stopPropagation();
+      dragged = false;
+    }
+  }, true);
+})();
