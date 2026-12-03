@@ -5,359 +5,374 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Marinho Ponci | Negócios, Estratégia e Expansão</title>
-  <link rel="stylesheet" href="workshop-ds.css">
-  <link rel="stylesheet" href="marinho.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="marinho-ds.css">
   <script src="marinho.js" defer></script>
 </head>
 <body>
-  <div class="ws-notice">ESTUDO DE REDESIGN · DESIGN SYSTEM MARINHO PONCI & UP.INTELLIG3NCE</div>
 
-  <!-- 01. BARRA DE NAVEGAÇÃO FIXA (MARINHO PONCI) -->
-  <header class="cinematic-header">
-    <a class="cinematic-brand" href="index.html" aria-label="Marinho Ponci — início">
-      <img src="/marinho-signature-header.png" alt="Marinho Ponci">
-    </a>
+  <!-- 01. HEADER EDITORIAL -->
+  <header class="mp-header" id="mp-header">
+    <div class="mp-header-inner">
+      <a class="mp-brand" href="#inicio" aria-label="UP.INTELLIG3NCE — início">UP.INTELLIG3NCE<sup>®</sup></a>
 
-    <nav class="cinematic-nav-pill" aria-label="Navegação principal">
-      <a href="#inicio" class="cinematic-nav-item is-active">Início</a>
-      <a href="up-intelligence.html" class="cinematic-nav-item">Up.intellig3nce</a>
-      <a href="organize.html" class="cinematic-nav-item">Org4nize.up</a>
-      <a href="scale.html" class="cinematic-nav-item">Sc4le.up</a>
-      <a href="dossies.html" class="cinematic-nav-item">Dossiês</a>
-      <a href="blog.html" class="cinematic-nav-item">Blog</a>
-    </nav>
+      <nav class="mp-nav" aria-label="Navegação principal">
+        <a href="#sobre">Trajetória</a>
+        <a href="up-intelligence.html">Up.Intellig3nce</a>
+        <a href="organize.html">Org4nize.Up</a>
+        <a href="scale.html">Sc4le.Up</a>
+        <a href="dossies.html">Dossiês</a>
+        <a href="blog.html">Blog</a>
+        <a href="#contato">Contato</a>
+      </nav>
 
-    <div class="cinematic-header-right">
-      <a class="cinematic-cta-pill" href="#contato">Vamos conversar</a>
-      <button class="ws-menu-toggle-btn ws-mobile-toggle" type="button" aria-label="Abrir Menu Lateral">
-        <span class="ws-toggle-icon">
-          <span class="ws-toggle-bar"></span>
-          <span class="ws-toggle-bar"></span>
-        </span>
-      </button>
+      <div class="mp-header-right">
+        <a class="mp-header-pill" href="#contato">Fale conosco</a>
+        <a class="mp-nav-mobile-link" href="#solucoes">Soluções</a>
+        <button class="mp-menu-btn ws-menu-toggle-btn" type="button" aria-label="Abrir menu">MENU</button>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- HERO SECTION CINEMATOGRÁFICA DE DUAS CENAS (APPLE VISION PRO SCROLL REFERENCE) -->
-    <section class="cinematic-hero-section" id="hero-cinematic">
-      <div class="cinematic-pin-stage" id="inicio">
-        <!-- Aura Esmeralda Atmosférica -->
-        <div class="cinematic-aura" aria-hidden="true"></div>
+    <!-- 02. HERO EDITORIAL FULL-BLEED -->
+    <section class="mp-hero" id="inicio" aria-label="Apresentação Marinho Ponci">
+      <div class="mp-hero-media" aria-hidden="true">
+        <img
+          class="mp-hero-photo"
+          src="hero-marinho-pb.webp"
+          alt="Retrato em preto e branco de Marinho Ponci"
+          fetchpriority="high"
+        >
+        <div class="mp-hero-vignette"></div>
+      </div>
 
-        <!-- Textura de Fundo: Assinatura Original em Grandes Dimensões e Baixa Opacidade -->
-        <div class="cinematic-watermarks" aria-hidden="true">
-          <img class="cinematic-wm wm-tl" src="/marinho-signature.png" alt="">
-          <img class="cinematic-wm wm-tr" src="/marinho-signature.png" alt="">
-          <img class="cinematic-wm wm-bl" src="/marinho-signature.png" alt="">
-          <img class="cinematic-wm wm-br" src="/marinho-signature.png" alt="">
-        </div>
-
-        <!-- CENA 01: IDENTIDADE E AUTORIDADE (MARINHO PONCI) -->
-        <div class="cinematic-scene cinematic-scene-1">
-          <div class="cinematic-photo-wrap">
-            <img class="cinematic-portrait" src="/hero-marinho-novo.png" alt="Marinho Ponci">
-          </div>
-          <div class="cinematic-scene-1-meta">
-            <p class="cinematic-arch-label">BUSINESS ARCHITECTURE</p>
-            <div class="cinematic-scroll-cue">
-              <span>Role para descobrir</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M6 9l6 6 6-6"/>
-              </svg>
-            </div>
+      <div class="mp-hero-stage">
+        <!-- Tipografia Monumental Desktop (fiel à arte oficial) -->
+        <div class="mp-hero-type-desktop">
+          <h1 class="mp-hero-giant"><span id="mp-hero-giant-text">SUA LIBERDADE</span></h1>
+          <div class="mp-hero-subrow" aria-hidden="true">
+            <span id="mp-hero-sub-left">COMEÇA</span>
+            <span id="mp-hero-sub-right">EM UMA DECISÃO</span>
           </div>
         </div>
 
-        <!-- CENA 02: PROPOSTA DE VALOR (GET VISION PRO REFERENCE - PROTAGONISMO TIPOGRÁFICO) -->
-        <div class="cinematic-scene cinematic-scene-2">
-          <div class="cinematic-scene-2-inner">
-            <h1 class="cinematic-title">
-              <span class="cinematic-headline-white">Boas decisões constroem</span>
-              <span class="cinematic-gradient-text">grandes negócios.</span>
-            </h1>
-            <p class="cinematic-subtitle">
-              Mais de 38 anos de experiência empresarial a serviço da evolução do seu negócio.
-            </p>
-            <div class="cinematic-actions">
-              <a class="cinematic-btn-emerald" href="#solucoes">Conheça as Soluções</a>
-              <a class="cinematic-btn-outline" href="#sobre">Conheça Minha Trajetória</a>
-            </div>
-          </div>
+        <!-- Tipografia Empilhada Mobile -->
+        <div class="mp-hero-type-mobile" aria-hidden="true">
+          <p class="mp-hero-mobile-title">SUA LIBERDADE<br>COMEÇA EM<br>UMA DECISÃO</p>
+        </div>
+
+        <!-- Rodapé do Hero: Instrument Serif Esquerda · Montserrat Tagline Centro · Instrument Serif Direita -->
+        <div class="mp-hero-footer">
+          <a class="mp-hero-serif-cta" href="#sobre">Saiba mais</a>
+          <p class="mp-hero-tagline">
+            Estratégia, inteligência e dados<br>
+            para escolher o seu próximo passo.
+          </p>
+          <a class="mp-hero-serif-cta is-right" href="#solucoes">Conheça as soluções</a>
         </div>
       </div>
     </section>
 
-    <!-- TICKER KINÉTICO DA UP -->
-    <div class="ws-ticker-ribbon">
-      <div class="ws-ticker-track">
-        <div class="ws-ticker-item">
-          <span>MARINHO PONCI</span>
-          <span class="ws-ticker-dot"></span>
-          <span>UP.INTELLIG3NCE</span>
-          <span class="ws-ticker-dot"></span>
-          <span>ESTRATÉGIA DE NEGÓCIOS</span>
-          <span class="ws-ticker-dot"></span>
-          <span>ORG4NIZE.UP</span>
-          <span class="ws-ticker-dot"></span>
-          <span>SC4LE.UP</span>
-          <span class="ws-ticker-dot"></span>
-          <span>+38 ANOS DE LIDERANÇA</span>
-          <span class="ws-ticker-dot"></span>
-        </div>
-        <div class="ws-ticker-item">
-          <span>MARINHO PONCI</span>
-          <span class="ws-ticker-dot"></span>
-          <span>UP.INTELLIG3NCE</span>
-          <span class="ws-ticker-dot"></span>
-          <span>ESTRATÉGIA DE NEGÓCIOS</span>
-          <span class="ws-ticker-dot"></span>
-          <span>ORG4NIZE.UP</span>
-          <span class="ws-ticker-dot"></span>
-          <span>SC4LE.UP</span>
-          <span class="ws-ticker-dot"></span>
-          <span>+38 ANOS DE LIDERANÇA</span>
-          <span class="ws-ticker-dot"></span>
-        </div>
-      </div>
+    
     </div>
 
-    <!-- SOBRE MARINHO PONCI -->
-    <section class="section about" id="sobre">
+    <!-- 04. SOBRE MARINHO PONCI -->
+    <section class="mp-section" id="sobre">
       <span id="marinho"></span>
-      <div class="wrap about-grid reveal">
-        <div class="about-photo">
-          <img src="/sobre.webp" alt="Marinho Ponci">
+      <div class="mp-wrap mp-about-grid">
+        <div class="mp-about-portrait reveal">
+          <img src="marinho-sobre-pb.webp" alt="Marinho Ponci" loading="lazy">
         </div>
-        <div>
-          <h2>A experiência faz a diferença em cada decisão.</h2>
-          <p>Ao longo de quase quatro décadas, participei da construção, gestão e expansão de empresas em diferentes mercados.</p>
-          <p>Hoje, compartilho essa experiência com empresários que querem entender melhor seus negócios, fazer escolhas mais seguras e encontrar caminhos sólidos para crescer.</p>
-          <img class="about-signature" src="/marinho-ponci-logo.webp" alt="Assinatura de Marinho Ponci">
+
+        <div class="mp-about-copy reveal">
+          <h2>SE VOCÊ QUER BRINCAR, NÃO ME CHAMA.<span class="mp-highlight">SE QUER FAZER DIREITO, ESTOU AQUI.</span></h2>
+          <p>Construí, geri e expandi empresas em mercados reais, muito antes de existir fórmula pronta na internet.</p>
+          <p>Hoje, coloco essa vivência na mesa com empresários que querem parar de apagar incêndio, enxergar os números de verdade e crescer com método.</p>
+
+          <div class="mp-about-actions">
+            <button class="mp-serif-link" type="button" data-open-modal="manifesto-dialog">
+              <span>Ver Manifesto</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <button class="mp-serif-link" type="button" data-open-modal="quotes-dialog">
+              <span>Ver Citações</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+
+          <img class="mp-about-signature" src="/marinho-ponci-logo.webp" alt="Assinatura de Marinho Ponci" loading="lazy">
         </div>
       </div>
     </section>
 
-    <!-- SOLUÇÕES UNIFICADAS: ECOSSISTEMA UP (FUNDO DE PONTA A PONTA COM INTERATIVIDADE DUAL-GLOBE) -->
-    <section class="section offerings ws-ecosystem-section" id="solucoes">
-      <!-- Background Imersivo de Ponta a Ponta (100% Edge-to-Edge) -->
-      <div class="ws-ecosystem-full-bg" aria-hidden="true">
-        <picture class="ws-ecosystem-globe-picture">
+    <!-- 03. TICKER EDITORIAL COM RESPIRO ENTRE O HERO E SOBRE -->
+    <div class="mp-ticker-spacer" aria-hidden="true">
+      <div class="mp-ticker">
+        <div class="mp-ticker-track">
+          <div class="mp-ticker-group">
+            <span>MARINHO PONCI</span><span class="mp-ticker-sep"></span>
+            <span>UP.INTELLIG3NCE</span><span class="mp-ticker-sep"></span>
+            <span>ORG4NIZE.UP</span><span class="mp-ticker-sep"></span>
+            <span>SC4LE.UP</span><span class="mp-ticker-sep"></span>
+            <span>DOSSIÊS DE FRANQUIAS</span><span class="mp-ticker-sep"></span>
+            <span>+38 ANOS DE EXPERIÊNCIA</span><span class="mp-ticker-sep"></span>
+          </div>
+          <div class="mp-ticker-group">
+            <span>MARINHO PONCI</span><span class="mp-ticker-sep"></span>
+            <span>UP.INTELLIG3NCE</span><span class="mp-ticker-sep"></span>
+            <span>ORG4NIZE.UP</span><span class="mp-ticker-sep"></span>
+            <span>SC4LE.UP</span><span class="mp-ticker-sep"></span>
+            <span>DOSSIÊS DE FRANQUIAS</span><span class="mp-ticker-sep"></span>
+            <span>+38 ANOS DE EXPERIÊNCIA</span><span class="mp-ticker-sep"></span>
+          </div>
+        </div>
+      </div>
+
+    <!-- 05. SOLUÇÕES — PRODUTOS DA UP.INTELLIG3NCE -->
+    <section class="mp-section mp-ecosystem" id="solucoes">
+      <div class="mp-ecosystem-bg" aria-hidden="true">
+        <picture>
           <source media="(max-width: 860px)" srcset="/mundo-mobile.png">
-          <img class="ws-ecosystem-globe-img" src="/mundo-desktop.png" alt="">
+          <img src="/mundo-desktop.png" alt="">
         </picture>
-        <div class="ws-ecosystem-vignette"></div>
-        <div class="ws-ecosystem-glow-left"></div>
-        <div class="ws-ecosystem-glow-right"></div>
+        <div class="mp-ecosystem-shade"></div>
       </div>
 
-      <div class="wrap reveal" style="position:relative; z-index:5;">
-        <div class="section-heading solutions-heading">
-          <h2>Conhecimento, estratégia e soluções para o seu negócio</h2>
-          <p>Marinho Ponci a conduzir pessoalmente a evolução da sua empresa, aplicando quatro décadas de vivência real e potencializando cada decisão ao máximo com o apoio da inteligência artificial.</p>
+      <div class="mp-wrap reveal">
+        <div class="mp-section-head is-centered">
+          <h2>SEM CONTROLE,<span class="mp-highlight">SEM LIBERDADE.</span></h2>
+          <p>Decida por onde começar de acordo com o seu momento.</p>
         </div>
 
-        <div class="ws-ecosystem-showcase" id="ecosystem-showcase">
-          <!-- Divisor Luminoso Central -->
-          <div class="ws-ecosystem-divider" aria-hidden="true"></div>
-
-          <!-- LADO ESQUERDO: ORG4NIZE.Up -->
-          <div class="ws-ecosystem-panel panel-organize" data-side="left">
-            <div class="ws-panel-inner">
-              <span class="ws-ecosystem-tagline">Gestão & Finanças</span>
-              <h3 class="ws-ecosystem-brand-title">ORG4NIZE.Up</h3>
-              <p class="ws-ecosystem-desc">
-                Organização de finanças, rotina e processos para eliminar a sobrecarga do empresário e dar autonomia à operação.
-              </p>
-              <a class="ws-ecosystem-btn" href="organize.html">
+        <div class="mp-ecosystem-grid" id="ecosystem-showcase">
+          <article class="mp-eco-panel" data-side="left">
+            <div>
+              <div class="mp-eco-top">
+                <span class="mp-eco-tag">Para quem precisa organizar a casa</span>
+              </div>
+              <h3>ORG4NIZE.Up</h3>
+              <p>Coloque finanças, rotina e processos em ordem para sair do operacional e ter o controle real da sua empresa nas mãos.</p>
+            </div>
+            <div>
+              <a class="mp-serif-link" href="organize.html">
                 <span>Conhecer ORG4NIZE.Up</span>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M5 12h14M12 5l7 7-7 7"/>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
               </a>
             </div>
-          </div>
+          </article>
 
-          <!-- LADO DIREITO: SC4LE.Up -->
-          <div class="ws-ecosystem-panel panel-scale" data-side="right">
-            <div class="ws-panel-inner">
-              <span class="ws-ecosystem-tagline">Expansão de Redes</span>
-              <h3 class="ws-ecosystem-brand-title">SC4LE.Up</h3>
-              <p class="ws-ecosystem-desc">
-                Critério técnico, geomarketing e inteligência de franchising para decidir com segurança onde, como e com quem expandir.
-              </p>
-              <a class="ws-ecosystem-btn" href="scale.html">
+          <article class="mp-eco-panel" data-side="right">
+            <div>
+              <div class="mp-eco-top">
+                <span class="mp-eco-tag">Para quem está pronto para crescer</span>
+              </div>
+              <h3>SC4LE.Up</h3>
+              <p>Decida onde, como e com quem expandir sua operação ou rede de franquias sem colocar em risco o que você construiu.</p>
+            </div>
+            <div>
+              <a class="mp-serif-link" href="scale.html">
                 <span>Conhecer SC4LE.Up</span>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M5 12h14M12 5l7 7-7 7"/>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
               </a>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- DOSSIÊS DE FRANQUIAS -->
-    <section class="section dossiers" id="dossies">
-      <div class="wrap reveal">
-        <div class="section-heading">
-          <h2>Mais clareza para decidir sobre franquias</h2>
-          <p>Escolha o dossiê que acompanha o seu momento.</p>
-        </div>
-        <div class="dossier-grid stagger-group">
-          <a class="dossier-card reveal" href="dossie-franqueado.html">
-            <span>Para quem quer investir</span>
-            <h3>Dossiê do Futuro Franqueado</h3>
-            <p>Entenda pontos importantes antes de investir em uma franquia e aprenda a auditar a COF.</p>
-            <strong>Conhecer o Dossiê</strong>
-          </a>
-          <a class="dossier-card reveal" href="dossie-franqueador.html">
-            <span>Para quem quer expandir</span>
-            <h3>Dossiê do Futuro Franqueador</h3>
-            <p>Conheça o caminho de quem quer formatar e expandir uma marca por franquias de modo sustentável.</p>
-            <strong>Conhecer o Dossiê</strong>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- CARDS TO BUTTON SCROLL EFFECT (REFERÊNCIA CARDS TO BUTTON) -->
-    <section class="ws-cards-to-btn-section" id="convergencia">
-      <div class="ws-cards-to-btn-sticky">
-        <div class="ws-section-header" style="margin-bottom:28px;">
-          <h2 style="color:#FFF;">Todas as áreas convergem para uma decisão segura</h2>
-          <p>Conforme você avança, a complexidade se condensa em um único direcionamento claro:</p>
+          </article>
         </div>
 
-        <div class="ws-converge-stage">
-          <!-- CARD 01: FINANÇAS -->
-          <div class="ws-converge-card ws-card-pos-1">
-            <div class="ws-converge-card-header">
-              <span class="ws-converge-card-tag">01 // FINANÇAS</span>
-              <span class="ws-card-glow-dot" aria-hidden="true"></span>
-            </div>
-            <strong>Caixa & Margem Real</strong>
-            <small>DRE gerencial transparente, governança e controle de fluxo rigoroso.</small>
-            <div class="ws-card-micro-metric">
-              <span class="ws-card-metric-label">Governança Financeira</span>
-              <span class="ws-card-metric-badge">+38% Margem</span>
-            </div>
-          </div>
-
-          <!-- CARD 02: GEOMARKETING -->
-          <div class="ws-converge-card ws-card-pos-2">
-            <div class="ws-converge-card-header">
-              <span class="ws-converge-card-tag">02 // GEOMARKETING</span>
-              <span class="ws-card-glow-dot" aria-hidden="true"></span>
-            </div>
-            <strong>Estudo de Praças</strong>
-            <small>Densidade e potencial de praças analisados sob a ótica de Marinho Ponci com apoio de geointeligência e IA.</small>
-            <div class="ws-card-micro-metric">
-              <span class="ws-card-metric-label">Praças & Demanda</span>
-              <span class="ws-card-metric-badge">Critério Técnico</span>
-            </div>
-          </div>
-
-          <!-- CARD 03: FRANCHISING -->
-          <div class="ws-converge-card ws-card-pos-3">
-            <div class="ws-converge-card-header">
-              <span class="ws-converge-card-tag">03 // FRANCHISING</span>
-              <span class="ws-card-glow-dot" aria-hidden="true"></span>
-            </div>
-            <strong>Auditoria de COF & Modelo</strong>
-            <small>Análise profunda de sustentabilidade, conformidade e regras jurídicas da rede.</small>
-            <div class="ws-card-micro-metric">
-              <span class="ws-card-metric-label">Sustentabilidade de Rede</span>
-              <span class="ws-card-metric-badge">Segurança COF</span>
-            </div>
-          </div>
-
-          <!-- CARD 04: OPERAÇÃO -->
-          <div class="ws-converge-card ws-card-pos-4">
-            <div class="ws-converge-card-header">
-              <span class="ws-converge-card-tag">04 // OPERAÇÃO</span>
-              <span class="ws-card-glow-dot" aria-hidden="true"></span>
-            </div>
-            <strong>Processos & Autonomia</strong>
-            <small>Equipe alinhada e operação independente da presença diária do fundador.</small>
-            <div class="ws-card-micro-metric">
-              <span class="ws-card-metric-label">Autonomia Operacional</span>
-              <span class="ws-card-metric-badge">Liderança Própria</span>
-            </div>
-          </div>
-
-          <!-- BOTÃO CENTRAL ALVO DA CONVERGÊNCIA -->
-          <a class="ws-converge-target-btn" href="#contato">
-            <span>Conversar com a Equipe de Marinho Ponci</span>
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+        <div class="mp-eco-hub-bar">
+          <p><strong>UP.INTELLIG3NCE</strong> é a empresa por trás de cada solução.</p>
+          <a class="mp-serif-link" href="up-intelligence.html">
+            <span>Conheça a UP.INTELLIG3NCE</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- DEPOIMENTOS EM VÍDEO -->
-    <section class="section testimonials" id="depoimentos">
-      <div class="wrap reveal">
-        <div class="testimonial-header">
-          <div>
-            <h2>Histórias de quem empreende</h2>
-            <p>Conheça experiências de empresários que fizeram parte dessa trajetória.</p>
-          </div>
+    <!-- 06. DOSSIÊS DE FRANQUIAS -->
+    <section class="mp-section mp-section-alt" id="dossies">
+      <div class="mp-wrap reveal">
+        <div class="mp-section-head is-centered is-two-lines">
+          <h2>TUDO SOBRE FRANQUIAS<span class="mp-highlight">EM DOIS DOSSIÊS</span></h2>
+          <p>Dois guias diretos ao ponto. Escolha o seu lado da mesa.</p>
         </div>
-        <div class="testimonial-grid stagger-group">
-          <button class="testimonial reveal" type="button" data-video="/videos/diego.mp4" data-name="Diego Bim">
-            <img src="/diego.webp" alt="" loading="lazy">
-            <span class="testimonial-shade"></span>
-            <span class="testimonial-copy">
-              <span class="play-icon" aria-hidden="true">▶</span>
+
+        <div class="mp-dossier-grid stagger-group">
+          <a class="mp-dossier-card is-franqueado reveal" href="dossie-franqueado.html">
+            <div>
+              <span class="mp-dossier-kicker">Para quem quer investir</span>
+              <h3>Dossiê do Futuro Franqueado</h3>
+              <p>O que você precisa avaliar antes de assinar um contrato de franquia e colocar seu dinheiro em jogo.</p>
+            </div>
+            <span class="mp-dossier-cta">
+              <span>Conhecer o Dossiê</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </a>
+
+          <a class="mp-dossier-card is-franqueador reveal" href="dossie-franqueador.html">
+            <div>
+              <span class="mp-dossier-kicker">Para quem quer expandir</span>
+              <h3>Dossiê do Futuro Franqueador</h3>
+              <p>O caminho real para transformar seu negócio em uma rede de franquias saudável e lucrativa.</p>
+            </div>
+            <span class="mp-dossier-cta">
+              <span>Conhecer o Dossiê</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. EM QUE EU POSSO TE AJUDAR AGORA? -->
+    <section class="mp-section" id="convergencia">
+      <div class="mp-wrap reveal">
+        <div class="mp-section-head is-centered">
+          <h2>EM QUE EU POSSO<span class="mp-highlight">TE AJUDAR AGORA?</span></h2>
+        </div>
+
+        <div class="mp-help-list stagger-group">
+          <a class="mp-help-row reveal" href="organize.html">
+            <div class="mp-help-main">
+              <div class="mp-help-title-wrap"><span class="mp-up-3d" aria-hidden="true"><span class="mp-up-3d-spin"><span class="mp-up-layer is-back"></span><span class="mp-up-layer is-mid"></span><span class="mp-up-layer is-front"></span></span></span><h3>FINANÇAS NO CONTROLE</h3></div>
+              <p>Entenda para onde vai o dinheiro, ajuste suas margens e tenha previsibilidade real de caixa.</p>
+            </div>
+            <span class="mp-help-action">
+              <span>Ver ORG4NIZE.Up</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </a>
+
+          <a class="mp-help-row reveal" href="organize.html">
+            <div class="mp-help-main">
+              <div class="mp-help-title-wrap"><span class="mp-up-3d" aria-hidden="true"><span class="mp-up-3d-spin"><span class="mp-up-layer is-back"></span><span class="mp-up-layer is-mid"></span><span class="mp-up-layer is-front"></span></span></span><h3>OPERAÇÃO SEM DEPENDER DE VOCÊ</h3></div>
+              <p>Estruture processos e equipe para a empresa entregar resultado sem exigir sua presença o tempo todo.</p>
+            </div>
+            <span class="mp-help-action">
+              <span>Ver ORG4NIZE.Up</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </a>
+
+          <a class="mp-help-row reveal" href="dossies.html">
+            <div class="mp-help-main">
+              <div class="mp-help-title-wrap"><span class="mp-up-3d" aria-hidden="true"><span class="mp-up-3d-spin"><span class="mp-up-layer is-back"></span><span class="mp-up-layer is-mid"></span><span class="mp-up-layer is-front"></span></span></span><h3>DECISÃO SEGURA EM FRANQUIAS</h3></div>
+              <p>Avalie oportunidades com olho clínico, seja para investir em uma franquia ou formatar a sua rede.</p>
+            </div>
+            <span class="mp-help-action">
+              <span>Ver Dossiês</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </a>
+
+          <a class="mp-help-row reveal" href="scale.html">
+            <div class="mp-help-main">
+              <div class="mp-help-title-wrap"><span class="mp-up-3d" aria-hidden="true"><span class="mp-up-3d-spin"><span class="mp-up-layer is-back"></span><span class="mp-up-layer is-mid"></span><span class="mp-up-layer is-front"></span></span></span><h3>CRESCIMENTO COM DIREÇÃO</h3></div>
+              <p>Saiba a hora certa de dar o próximo passo, escolhendo onde e como expandir sem arriscar o que construiu.</p>
+            </div>
+            <span class="mp-help-action">
+              <span>Ver SC4LE.Up</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="mp-converge-bar">
+          <p>Ainda em dúvida sobre qual caminho faz mais sentido para o seu momento?</p>
+          <a class="mp-serif-link" href="#contato">
+            <span>Conversar com a equipe</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. DEPOIMENTOS EM VÍDEO -->
+    <section class="mp-section mp-section-alt" id="depoimentos">
+      <div class="mp-wrap reveal">
+        <div class="mp-section-head is-centered">
+          <h2>QUEM JÁ CAMINHOU<span class="mp-highlight">COMIGO</span></h2>
+          <p>Histórias reais de empresários, CEOs e franqueados.</p>
+        </div>
+
+        <div class="mp-testimonials-grid stagger-group">
+          <button class="mp-testimonial testimonial reveal" type="button" data-video="/videos/diego.mp4" data-name="Diego Bim">
+            <img src="/diego.webp" alt="Diego Bim" loading="lazy">
+            <span class="mp-testimonial-shade"></span>
+            <span class="mp-testimonial-copy">
+              <span class="mp-play-badge" aria-hidden="true">▶</span>
               <strong>Diego Bim</strong>
               <small>Franqueado · Influx Escola de Inglês</small>
-              <span class="watch">Assistir Depoimento</span>
+              <span class="mp-testimonial-watch">Assistir →</span>
             </span>
           </button>
-          <button class="testimonial reveal" type="button" data-video="/videos/marcelo.mp4" data-name="Marcelo Zacarias">
-            <img src="/marcelo.webp" alt="" loading="lazy">
-            <span class="testimonial-shade"></span>
-            <span class="testimonial-copy">
-              <span class="play-icon" aria-hidden="true">▶</span>
+
+          <button class="mp-testimonial testimonial reveal" type="button" data-video="/videos/marcelo.mp4" data-name="Marcelo Zacarias">
+            <img src="/marcelo.webp" alt="Marcelo Zacarias" loading="lazy">
+            <span class="mp-testimonial-shade"></span>
+            <span class="mp-testimonial-copy">
+              <span class="mp-play-badge" aria-hidden="true">▶</span>
               <strong>Marcelo Zacarias</strong>
               <small>CEO e fundador · Tio Fafá Hamburgueria</small>
-              <span class="watch">Assistir Depoimento</span>
+              <span class="mp-testimonial-watch">Assistir →</span>
             </span>
           </button>
-          <button class="testimonial reveal" type="button" data-video="/videos/joao.mp4" data-name="João Ferrari">
-            <img src="/joao ferrai.webp" alt="" loading="lazy">
-            <span class="testimonial-shade"></span>
-            <span class="testimonial-copy">
-              <span class="play-icon" aria-hidden="true">▶</span>
+
+          <button class="mp-testimonial testimonial reveal" type="button" data-video="/videos/joao.mp4" data-name="João Ferrari">
+            <img src="/joao ferrai.webp" alt="João Ferrari" loading="lazy">
+            <span class="mp-testimonial-shade"></span>
+            <span class="mp-testimonial-copy">
+              <span class="mp-play-badge" aria-hidden="true">▶</span>
               <strong>João Ferrari</strong>
               <small>CEO · Nutrafit</small>
-              <span class="watch">Assistir Depoimento</span>
+              <span class="mp-testimonial-watch">Assistir →</span>
             </span>
           </button>
-          <button class="testimonial reveal" type="button" data-video="/videos/adriana.mp4" data-name="Adriana Auriemo">
-            <img src="/adriana .webp" alt="" loading="lazy">
-            <span class="testimonial-shade"></span>
-            <span class="testimonial-copy">
-              <span class="play-icon" aria-hidden="true">▶</span>
+
+          <button class="mp-testimonial testimonial reveal" type="button" data-video="/videos/adriana.mp4" data-name="Adriana Auriemo">
+            <img src="/adriana .webp" alt="Adriana Auriemo" loading="lazy">
+            <span class="mp-testimonial-shade"></span>
+            <span class="mp-testimonial-copy">
+              <span class="mp-play-badge" aria-hidden="true">▶</span>
               <strong>Adriana Auriemo</strong>
               <small>CEO e fundadora · Nutty Bavarian</small>
-              <span class="watch">Assistir Depoimento</span>
+              <span class="mp-testimonial-watch">Assistir →</span>
             </span>
           </button>
-          <button class="testimonial reveal" type="button" data-video="/videos/leandro.mp4" data-name="Leandro Otávio">
-            <img src="/leandro.webp" alt="" loading="lazy">
-            <span class="testimonial-shade"></span>
-            <span class="testimonial-copy">
-              <span class="play-icon" aria-hidden="true">▶</span>
+
+          <button class="mp-testimonial testimonial reveal" type="button" data-video="/videos/leandro.mp4" data-name="Leandro Otávio">
+            <img src="/leandro.webp" alt="Leandro Otávio" loading="lazy">
+            <span class="mp-testimonial-shade"></span>
+            <span class="mp-testimonial-copy">
+              <span class="mp-play-badge" aria-hidden="true">▶</span>
               <strong>Leandro Otávio</strong>
               <small>Fundador · D’avila Finance</small>
-              <span class="watch">Assistir Depoimento</span>
+              <span class="mp-testimonial-watch">Assistir →</span>
             </span>
           </button>
         </div>
@@ -372,32 +387,33 @@
       <video controls playsinline preload="none"></video>
     </dialog>
 
-    <!-- FORMULÁRIO DE CONTATO -->
-    <section class="section contact" id="contato">
-      <div class="wrap contact-box reveal">
-        <div>
-          <h2>Vamos conversar sobre o seu negócio?</h2>
-          <p>Conte um pouco sobre seus desafios e objetivos para encontrarmos o próximo passo.</p>
+    <!-- 09. CONTATO -->
+    <section class="mp-section" id="contato">
+      <div class="mp-wrap mp-contact-grid reveal">
+        <div class="mp-contact-copy">
+          <h2>VAMOS CONVERSAR<span class="mp-highlight">SOBRE O SEU NEGÓCIO?</span></h2>
+          <p>Conte brevemente o seu momento para encontrarmos juntos o melhor próximo passo.</p>
         </div>
-        <div class="mock-form" aria-label="Exemplo visual do formulário, desativado">
+
+        <div class="mp-mock-form" aria-label="Exemplo visual do formulário, desativado">
           <strong>Conte sobre sua empresa</strong>
-          <div>Seu nome</div>
-          <div>Seu e-mail</div>
-          <div>Seu WhatsApp</div>
-          <div>Qual é seu principal desafio?</div>
-          <span>Conversar com a equipe</span>
+          <div class="mp-mock-field">Seu nome</div>
+          <div class="mp-mock-field">Seu e-mail</div>
+          <div class="mp-mock-field">Seu WhatsApp</div>
+          <div class="mp-mock-field">Qual é seu principal desafio?</div>
+          <span class="mp-mock-submit">Conversar com a equipe</span>
           <small>Formulário ilustrativo: não coleta nem envia dados.</small>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <a class="signature-logo" href="#inicio">
+  <footer class="mp-footer">
+    <div class="mp-wrap mp-footer-inner">
+      <a class="mp-footer-logo" href="#inicio" aria-label="Voltar ao topo">
         <img src="/marinho-ponci-logo.webp" alt="Marinho Ponci">
       </a>
-      <nav aria-label="Rodapé">
+      <nav class="mp-footer-nav" aria-label="Rodapé">
         <a href="up-intelligence.html">Up.INTELLIG3NCE</a>
         <a href="organize.html">ORG4NIZE.Up</a>
         <a href="scale.html">SC4LE.Up</a>
@@ -405,47 +421,166 @@
         <a href="blog.html">Blog</a>
         <a href="https://marinhoponci.com/membro/login">Área de membros</a>
       </nav>
-      <p>© Marinho Ponci & Up.INTELLIG3NCE</p>
+      <p class="mp-footer-copy">© 2026 Marinho Ponci · Up.INTELLIG3NCE</p>
     </div>
   </footer>
 
-  <!-- BACKDROP E MENU LATERAL ANIMADO (OFF-CANVAS DRAWER) -->
+  <!-- DRAWER LATERAL OFF-CANVAS -->
   <div class="ws-side-backdrop" aria-hidden="true"></div>
   <aside class="ws-side-drawer" aria-label="Navegação Lateral">
     <div class="ws-drawer-header">
-      <img src="/up-intelligence-logo.webp" alt="Up.INTELLIG3NCE" style="height:22px;width:auto;">
+      <span class="ws-drawer-brand">MARINHO PONCI</span>
       <button class="ws-drawer-close" type="button" aria-label="Fechar menu">✕</button>
     </div>
     <nav class="ws-drawer-nav">
       <a class="ws-drawer-link" href="index.html">
         <span><span class="ws-link-index">01</span>Início</span>
-        <span style="color:var(--ws-green)">●</span>
+        <span>→</span>
       </a>
       <a class="ws-drawer-link" href="up-intelligence.html">
-        <span><span class="ws-link-index">02</span>Up.INTELLIG3NCE Hub</span>
-        <span style="color:var(--ws-green)">●</span>
+        <span><span class="ws-link-index">02</span>Up.INTELLIG3NCE</span>
+        <span>→</span>
       </a>
       <a class="ws-drawer-link" href="organize.html">
-        <span><span class="ws-link-index">03</span>ORG4NIZE.Up (PMEs)</span>
-        <span style="color:var(--ws-green)">●</span>
+        <span><span class="ws-link-index">03</span>ORG4NIZE.Up</span>
+        <span>→</span>
       </a>
       <a class="ws-drawer-link" href="scale.html">
-        <span><span class="ws-link-index">04</span>SC4LE.Up (Expansão de Redes)</span>
-        <span style="color:var(--ws-green)">●</span>
+        <span><span class="ws-link-index">04</span>SC4LE.Up</span>
+        <span>→</span>
       </a>
       <a class="ws-drawer-link" href="dossies.html">
-        <span><span class="ws-link-index">05</span>Dossiês de Franquias</span>
-        <span style="color:var(--ws-green)">●</span>
+        <span><span class="ws-link-index">05</span>Dossiês</span>
+        <span>→</span>
       </a>
       <a class="ws-drawer-link" href="blog.html">
-        <span><span class="ws-link-index">06</span>Blog & Artigos</span>
-        <span style="color:var(--ws-green)">●</span>
+        <span><span class="ws-link-index">06</span>Blog</span>
+        <span>→</span>
       </a>
     </nav>
     <div class="ws-drawer-footer">
-      <a class="ws-btn-primary" style="width:100%;text-align:center;" href="#contato">Vamos Conversar</a>
-      <p style="font-size:11px;color:#71717A;margin-top:14px;text-align:center;">© 2026 Marinho Ponci · Up.INTELLIG3NCE</p>
+      <a class="mp-btn" style="width:100%;" href="#contato">Vamos Conversar</a>
     </div>
   </aside>
+
+  <!-- MODAL MANIFESTO MARINHO PONCI -->
+  <dialog class="mp-modal" id="manifesto-dialog" aria-labelledby="manifesto-title">
+    <div class="mp-modal-head">
+      <strong id="manifesto-title">Manifesto · Marinho Ponci</strong>
+      <button class="mp-modal-close" type="button" data-close-modal aria-label="Fechar manifesto">×</button>
+    </div>
+    <div class="mp-modal-body">
+      <div class="mp-manifesto-hero">
+        <h3>MANIFESTO<br><span>MARINHO PONCI.</span></h3>
+        <p>“Vamos ver se o seu sonho aguenta a realidade”</p>
+      </div>
+
+      <div class="mp-manifesto-block">
+        <h4>Eu não vendo sonho. Eu te conto a verdade.</h4>
+        <p>Passei 38 anos nos bastidores das empresas, especialmente no mundo do franchising, onde as decisões reais são tomadas — longe dos palcos, longe dos slides bonitos e longe das promessas vazias.</p>
+        <p class="mp-manifesto-quote">“Vi gente certa no projeto errado. Vi gente errada no projeto certo. Vi marcas quebrarem por falta de cultura — e por não se aculturarem quando mudaram de país.”</p>
+        <p>Vi franqueados quebrarem por falta de preparo. Vi empresários perderem tudo por tomarem decisões intempestivas e precipitadas.</p>
+      </div>
+
+      <div class="mp-manifesto-block">
+        <h4>Não sou o guru de palco com fórmulas mágicas.</h4>
+        <p>Não sou um influencer de lifestyle vendendo liberdade financeira. Não sou o cara do “acredite no seu sonho”. Eu sou aquele do “vamos ver se o seu sonho aguenta a realidade”.</p>
+        <p>Porque sonho sem preparo vira pesadelo. Porque expansão sem estratégia e consciência vira caos. Porque internacionalização sem aculturamento vira prejuízo.</p>
+      </div>
+
+      <div class="mp-manifesto-block">
+        <h4>Eu sou o cara que conecta.</h4>
+        <p>Não ensino franquia. Eu preparo gente para errar menos em suas apostas. Não vendo fórmula pronta. Eu conecto projeto bom com profissionais sérios que entregam o que prometem com excelência.</p>
+        <p class="mp-manifesto-quote">“Não prometo resultado rápido. Eu trago clareza, contexto e conexão — para tomada de decisão acertada, no momento certo, com as pessoas certas.”</p>
+      </div>
+
+      <div class="mp-manifesto-timeline">
+        <div>
+          <strong>1987</strong>
+          <span>Mobitel / Portugal Telecom</span>
+          <p>Saí 12 anos depois com a maior operação de pagers da América Latina.</p>
+        </div>
+        <div>
+          <strong>Chilli Beans</strong>
+          <span>Start-up & Expansão</span>
+          <p>De zero a 853 pontos globais. Escala sem padrão é uma bomba-relógio.</p>
+        </div>
+        <div>
+          <strong>Hoje</strong>
+          <span>UP.INTELLIG3NCE</span>
+          <p>Mentor de CEOs. Playbook de expansão e internacionalização Brasil :: Europa.</p>
+        </div>
+      </div>
+
+      <div class="mp-manifesto-closing">
+        <p>SE VOCÊ QUER BRINCAR, NÃO ME CHAMA.<span>SE QUER FAZER DIREITO, ESTOU AQUI.</span></p>
+        <img src="/marinho-ponci-logo.webp" alt="Assinatura Marinho Ponci" loading="lazy">
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL CITAÇÕES MARINHO PONCI -->
+  <dialog class="mp-modal" id="quotes-dialog" aria-labelledby="quotes-title">
+    <div class="mp-modal-head">
+      <strong id="quotes-title">Citações · Biblioteca</strong>
+      <button class="mp-modal-close" type="button" data-close-modal aria-label="Fechar citações">×</button>
+    </div>
+    <div class="mp-modal-body">
+      <div class="mp-quotes-grid">
+        <article class="mp-quote-card">
+          <img class="mp-quote-cover" src="/0s 7 mandamentos.jpg" alt="Os 7 Franqueahábitos" loading="lazy">
+          <div>
+            <span class="mp-quote-meta">Livro · Os 7 Franqueahábitos</span>
+            <p>“Lojas que crescem mais rápido e deslancham são aquelas que têm por trás um franqueado apaixonado pela marca... é mais fácil ensinar a fazer fluxo de caixa ou gestão de capital de giro do que ensinar alguém a gostar do negócio.”</p>
+            <span class="mp-quote-author">Denis Santini</span>
+          </div>
+        </article>
+
+        <article class="mp-quote-card">
+          <img class="mp-quote-cover" src="/bold.jpg" alt="Bold" loading="lazy">
+          <div>
+            <span class="mp-quote-meta">Livro · Bold — How to be brave in business and win</span>
+            <p>“The processes could not influence the person, the person needed to influence the process.”</p>
+            <span class="mp-quote-author">Shaun Smith & Andy Milligan</span>
+          </div>
+        </article>
+
+        <article class="mp-quote-card">
+          <img class="mp-quote-cover" src="/mkt para franquias .jpg" alt="Marketing para Franquias" loading="lazy">
+          <div>
+            <span class="mp-quote-meta">Livro · Marketing para Franquias</span>
+            <p>“Precisamos pensar que temos dois clientes — o franqueado e o consumidor final — e o objetivo é satisfazer e gerar resultados para ambos.”</p>
+            <span class="mp-quote-author">Denis Santini & Filomena Garcia</span>
+          </div>
+        </article>
+
+        <article class="mp-quote-card">
+          <img class="mp-quote-cover" src="/bold.jpg" alt="Bold" loading="lazy">
+          <div>
+            <span class="mp-quote-meta">Livro · Bold — How to be brave in business and win</span>
+            <p>“We've always worked with the truth. We didn't want to sell the most expensive product; we wanted to sell what was really good for the customer.”</p>
+            <span class="mp-quote-author">Shaun Smith & Andy Milligan</span>
+          </div>
+        </article>
+
+        <article class="mp-quote-card">
+          <div>
+            <span class="mp-quote-meta">Artigo · Revista Veja</span>
+            <p>“Quem quer empreender em Portugal dou duas dicas: paciência e reserva financeira de pelo menos dois anos — o primeiro ano é terrível; no segundo, entende-se o mercado; e no terceiro o negócio pode deslanchar.”</p>
+            <span class="mp-quote-author">Setembro 2019</span>
+          </div>
+        </article>
+
+        <article class="mp-quote-card">
+          <img class="mp-quote-cover" src="/bold.jpg" alt="Bold" loading="lazy">
+          <div>
+            <span class="mp-quote-meta">Livro · Bold — How to be brave in business and win</span>
+            <p>“When we advertise we don't show our products, we show our 'world' — our identity.”</p>
+            <span class="mp-quote-author">Shaun Smith & Andy Milligan</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

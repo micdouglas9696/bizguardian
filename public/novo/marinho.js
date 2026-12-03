@@ -257,9 +257,9 @@
   const showcase = document.querySelector('#ecosystem-showcase');
   if (!showcase) return;
 
-  const section = showcase.closest('.ws-ecosystem-section') || showcase;
-  const leftPanel = showcase.querySelector('.panel-organize');
-  const rightPanel = showcase.querySelector('.panel-scale');
+  const section = showcase.closest('.mp-ecosystem, .ws-ecosystem-section') || showcase;
+  const leftPanel = showcase.querySelector('[data-side="left"], .panel-organize');
+  const rightPanel = showcase.querySelector('[data-side="right"], .panel-scale');
 
   if (leftPanel) {
     leftPanel.addEventListener('mouseenter', () => {
@@ -487,6 +487,90 @@
           btn.style.pointerEvents = '';
         }, 3000);
       });
+    });
+  });
+})();
+
+/* =========================================================================
+   3.2 HEADER EDITORIAL SCROLL STATE (DS v2)
+   ========================================================================= */
+(() => {
+  const header = document.querySelector('#mp-header');
+  if (!header) return;
+  const onScroll = () => {
+    if (window.scrollY > 48) header.classList.add('is-scrolled');
+    else header.classList.remove('is-scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+/* =========================================================================
+   3.3 FIT PIXEL-PERFECT: SUA LIBERDADE (100%) + COMEÇA (ESQ) / EM UMA DECISÃO (DIR)
+   ========================================================================= */
+(() => {
+  const giantSpan = document.querySelector('#mp-hero-giant-text');
+  const subLeft = document.querySelector('#mp-hero-sub-left');
+  const subRight = document.querySelector('#mp-hero-sub-right');
+  const container = document.querySelector('.mp-hero-type-desktop');
+  if (!giantSpan || !container) return;
+
+  const fitHeroLockup = () => {
+    if (window.innerWidth <= 960) {
+      giantSpan.style.fontSize = '';
+      if (subLeft) subLeft.style.fontSize = '';
+      if (subRight) subRight.style.fontSize = '';
+      return;
+    }
+    const containerWidth = container.getBoundingClientRect().width;
+    if (!containerWidth) return;
+
+    const probeSize = 100;
+    giantSpan.style.fontSize = probeSize + 'px';
+    const measured = giantSpan.getBoundingClientRect().width;
+    if (!measured) return;
+
+    const giantSize = (containerWidth / measured) * probeSize;
+    giantSpan.style.fontSize = giantSize.toFixed(2) + 'px';
+
+    const subSize = (giantSize * 0.33).toFixed(2) + 'px';
+    if (subLeft) subLeft.style.fontSize = subSize;
+    if (subRight) subRight.style.fontSize = subSize;
+  };
+
+  window.addEventListener('resize', fitHeroLockup, { passive: true });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      fitHeroLockup();
+      requestAnimationFrame(fitHeroLockup);
+    });
+  }
+  fitHeroLockup();
+})();
+
+/* =========================================================================
+   3.4 MODAIS EDITORIAIS (MANIFESTO & CITAÇÕES)
+   ========================================================================= */
+(() => {
+  document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const dialog = document.getElementById(btn.getAttribute('data-open-modal'));
+      if (dialog && typeof dialog.showModal === 'function') {
+        dialog.showModal();
+        document.body.style.overflow = 'hidden';
+      }
+    });
+  });
+
+  document.querySelectorAll('.mp-modal').forEach((dialog) => {
+    dialog.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => dialog.close());
+    });
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      document.body.style.overflow = '';
     });
   });
 })();
