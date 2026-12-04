@@ -5122,3 +5122,103 @@ button:focus-visible {
     transform: none !important;
   }
 }
+
+
+/* =========================================================================
+   28. PORTAL UP.INTELLIG3NCE: FUNDO TECH ESCURO + VÍDEO DENTRO DA LOGO
+   ========================================================================= */
+.mp-up-immersion {
+  height: 260vh;
+  background: #030303;
+}
+
+.mp-up-tech-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #030303;
+}
+
+.mp-up-tech-grid {
+  position: absolute;
+  inset: -48px;
+  background-image:
+    radial-gradient(rgba(28, 242, 139, 0.22) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px, 72px 72px, 72px 72px;
+  mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, #000 18%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, #000 18%, transparent 82%);
+  animation: mpTechDrift 20s linear infinite;
+}
+
+@keyframes mpTechDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(36px, 36px, 0); }
+}
+
+.mp-up-tech-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 460px at 50% 50%, rgba(28, 242, 139, 0.12) 0%, transparent 72%);
+  animation: mpTechPulse 7s ease-in-out infinite alternate;
+}
+
+@keyframes mpTechPulse {
+  0% { opacity: 0.55; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1.08); }
+}
+
+/* Silhueta oficial exata de Up.INTELLIG3NCE mascarando o vídeo real (zero borda, zero contorno) */
+.mp-up-video-mask {
+  position: relative;
+  width: min(980px, 88vw);
+  aspect-ratio: 4.35 / 1;
+  overflow: hidden;
+  -webkit-mask-image: url('up-logo-mask.png');
+  mask-image: url('up-logo-mask.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  filter: drop-shadow(0 0 36px rgba(28, 242, 139, 0.2));
+  will-change: transform, opacity;
+}
+
+.mp-up-mask-video {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  object-fit: cover;
+  filter: brightness(1.45) contrast(1.18) saturate(1.2);
+}
+
+.mp-up-mask-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(28, 242, 139, 0.62) 0%,
+    rgba(28, 242, 139, 0.36) 22%,
+    rgba(255, 255, 255, 0.34) 48%,
+    rgba(28, 242, 139, 0.24) 100%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.mp-up-stage:hover .mp-up-video-mask {
+  filter: drop-shadow(0 0 54px rgba(28, 242, 139, 0.42));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-up-tech-grid,
+  .mp-up-tech-glow {
+    animation: none;
+  }
+}

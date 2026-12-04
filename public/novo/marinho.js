@@ -1230,3 +1230,98 @@
   window.addEventListener('resize', update, { passive: true });
   update();
 })();
+
+
+/* =========================================================================
+   3.16 PORTAL VÍDEO NA LOGO OFICIAL (SCROLL SCRUB)
+   ========================================================================= */
+(() => {
+  const immersion = document.getElementById('up-intelligence');
+  const maskBox = document.getElementById('mp-up-video-mask');
+  const caption = document.getElementById('mp-up-caption');
+  const techBg = document.getElementById('mp-up-tech-bg');
+  if (!immersion || !maskBox) return;
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches) {
+    if (caption) {
+      caption.style.opacity = '1';
+      caption.style.transform = 'none';
+    }
+    return;
+  }
+
+  let raf = false;
+  const update = () => {
+    if (raf) return;
+    raf = true;
+    requestAnimationFrame(() => {
+      if (window.innerWidth <= 960) {
+        maskBox.style.transform = '';
+        maskBox.style.opacity = '1';
+        if (caption) {
+          caption.style.opacity = '1';
+          caption.style.transform = 'none';
+        }
+        raf = false;
+        return;
+      }
+
+      const rect = immersion.getBoundingClientRect();
+      const runnable = Math.max(1, immersion.offsetHeight - window.innerHeight);
+      const p = Math.min(Math.max(-rect.top / runnable, 0), 1);
+
+      let scale = 1;
+      let op = 1;
+      let y = 0;
+      let capOp = 0;
+      let capY = 18;
+
+      if (p < 0.34) {
+        // Abre vindo de perto (2.15 -> 1.0)
+        const t = p / 0.34;
+        const ease = 1 - Math.pow(1 - t, 3);
+        scale = 2.15 - ease * 1.15;
+        op = 0.15 + ease * 0.85;
+        y = (1 - ease) * 20;
+        capOp = Math.max(0, (t - 0.5) / 0.5);
+        capY = (1 - capOp) * 16;
+      } else if (p < 0.68) {
+        // Pausa imersiva dominando a tela
+        const t = (p - 0.34) / 0.34;
+        scale = 1.0 - t * 0.04;
+        op = 1;
+        y = 0;
+        capOp = 1;
+        capY = 0;
+      } else {
+        // Encolhe e recua revelando a próxima seção (Dossiês)
+        const t = (p - 0.68) / 0.32;
+        const ease = t * t;
+        scale = 0.96 - ease * 0.42;
+        op = Math.max(0, 1 - ease * 1.15);
+        y = -ease * 44;
+        capOp = Math.max(0, 1 - t * 1.85);
+        capY = -t * 14;
+      }
+
+      maskBox.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+      maskBox.style.opacity = op.toFixed(3);
+
+      if (caption) {
+        caption.style.opacity = capOp.toFixed(3);
+        caption.style.transform = `translate3d(0, ${capY.toFixed(1)}px, 0)`;
+      }
+      if (techBg) {
+        const bgOp = p < 0.72 ? Math.min(1, 0.4 + p * 1.1) : Math.max(0, 1 - ((p - 0.72) / 0.28) * 1.1);
+        techBg.style.opacity = bgOp.toFixed(3);
+      }
+
+      raf = false;
+    });
+  };
+
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+  update();
+})();
