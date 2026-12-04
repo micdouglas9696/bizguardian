@@ -24,7 +24,10 @@
   --mp-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --mp-font-mono: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --mp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --mp-text-heading: clamp(2.125rem, 4.4vw, 4.5rem);
+  --mp-text-body: 1.125rem;
+  --mp-text-sm: 0.875rem;
+  --mp-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --mp-wrap: min(1320px, calc(100% - 64px));
 }
 
@@ -111,8 +114,8 @@ button:focus-visible {
 
 .mp-brand {
   font-family: var(--mp-font-display);
-  font-weight: 900;
-  font-size: 16px;
+  font-weight: 800;
+  font-size: 18px;
   letter-spacing: -0.025em;
   text-transform: uppercase;
   color: #FFFFFF;
@@ -465,9 +468,9 @@ button:focus-visible {
   gap: 28px;
   padding-right: 28px;
   font-family: var(--mp-font-display);
-  font-weight: 900;
-  font-size: 12.5px;
-  letter-spacing: 0.12em;
+  font-weight: 800;
+  font-size: var(--mp-text-sm);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -483,7 +486,7 @@ button:focus-visible {
    04. SISTEMA DE SEÇÕES EDITORIAIS & CABEÇALHOS
    ========================================================================= */
 .mp-section {
-  padding: clamp(48px, 5.5vw, 80px) 0;
+  padding: clamp(64px, 6.5vw, 104px) 0;
   border-bottom: none;
   position: relative;
 }
@@ -563,9 +566,9 @@ button:focus-visible {
   font-family: var(--mp-font-display);
   font-weight: 800;
   text-transform: uppercase;
-  font-size: clamp(38px, 6.8vw, 104px);
-  line-height: 0.9;
-  letter-spacing: -0.05em;
+  font-size: var(--mp-text-heading);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
   color: var(--mp-ink);
   margin: 0;
 }
@@ -577,9 +580,9 @@ button:focus-visible {
 
 .mp-section-head.is-centered p {
   justify-self: center;
-  max-width: 560px;
-  font-size: clamp(15px, 1.3vw, 18px);
-  line-height: 1.55;
+  max-width: 60ch;
+  font-size: var(--mp-text-body);
+  line-height: 1.6;
   color: var(--mp-ink-muted);
   margin: 0;
 }
@@ -598,7 +601,7 @@ button:focus-visible {
 }
 
 .mp-section-head.is-centered.is-two-lines h2 {
-  font-size: clamp(30px, 5.2vw, 84px);
+  font-size: var(--mp-text-heading);
   line-height: 0.94;
 }
 
@@ -721,8 +724,8 @@ button:focus-visible {
 .mp-about-copy h2 {
   margin: 0 0 24px;
   font-family: var(--mp-font-display);
-  font-weight: 900;
-  font-size: clamp(34px, 4.2vw, 56px);
+  font-weight: 800;
+  font-size: clamp(2rem, 3.6vw, 3.5rem);
   line-height: 1.03;
   letter-spacing: -0.04em;
   color: var(--mp-ink);
@@ -730,10 +733,10 @@ button:focus-visible {
 
 .mp-about-copy p {
   margin: 0 0 18px;
-  font-size: 18px;
+  font-size: var(--mp-text-body);
   line-height: 1.65;
   color: var(--mp-ink-muted);
-  max-width: 560px;
+  max-width: 60ch;
 }
 
 .mp-about-metrics {
@@ -893,10 +896,10 @@ button:focus-visible {
 
 .mp-eco-panel p {
   margin: 0 0 36px;
-  font-size: 15.5px;
-  line-height: 1.68;
+  font-size: var(--mp-text-body);
+  line-height: 1.62;
   color: var(--mp-ink-muted);
-  max-width: 440px;
+  max-width: 48ch;
 }
 
 .mp-eco-hub-bar {
@@ -914,7 +917,7 @@ button:focus-visible {
 .mp-eco-hub-bar p {
   margin: 0;
   font-family: var(--mp-font-sans);
-  font-size: 15.5px;
+  font-size: var(--mp-text-body);
   font-weight: 500;
   color: var(--mp-ink-muted);
 }
@@ -1014,8 +1017,8 @@ button:focus-visible {
 
 .mp-dossier-card p {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: var(--mp-text-body);
+  line-height: 1.6;
   color: var(--mp-ink-muted);
   max-width: 62%;
 }
@@ -1148,10 +1151,10 @@ button:focus-visible {
 
 .mp-help-main p {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: var(--mp-text-body);
+  line-height: 1.55;
   color: var(--mp-ink-muted);
-  max-width: 440px;
+  max-width: 46ch;
   text-align: left;
   justify-self: start;
 }
@@ -1293,7 +1296,7 @@ button:focus-visible {
 .mp-converge-bar p {
   margin: 0;
   font-family: var(--mp-font-sans);
-  font-size: 15.5px;
+  font-size: var(--mp-text-body);
   font-weight: 500;
   color: var(--mp-ink-muted);
 }
@@ -1389,18 +1392,18 @@ button:focus-visible {
 }
 
 .mp-testimonial-copy small {
-  font-size: 11.5px;
+  font-size: var(--mp-text-sm);
   line-height: 1.4;
   color: var(--mp-ink-muted);
 }
 
 .mp-testimonial-watch {
-  font-family: var(--mp-font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--mp-font-sans);
+  font-size: var(--mp-text-sm);
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--mp-accent);
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 /* Modal de Vídeo */
@@ -1481,10 +1484,10 @@ button:focus-visible {
 
 .mp-contact-copy p {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.68;
+  font-size: var(--mp-text-body);
+  line-height: 1.65;
   color: var(--mp-ink-muted);
-  max-width: 440px;
+  max-width: 46ch;
 }
 
 .mp-mock-form {
@@ -1567,8 +1570,9 @@ button:focus-visible {
 
 .mp-footer-copy {
   margin: 0;
-  font-family: var(--mp-font-mono);
-  font-size: 11.5px;
+  font-family: var(--mp-font-sans);
+  font-size: var(--mp-text-sm);
+  font-variant-numeric: tabular-nums;
   color: var(--mp-ink-dim);
 }
 
@@ -2069,6 +2073,7 @@ button:focus-visible {
   display: block;
   font-family: var(--mp-font-display);
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   font-size: 24px;
   color: var(--mp-accent);
   margin-bottom: 6px;
@@ -2149,10 +2154,9 @@ button:focus-visible {
 
 .mp-quote-meta {
   display: block;
-  font-family: var(--mp-font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--mp-font-sans);
+  font-size: var(--mp-text-sm);
+  font-weight: 600;
   color: var(--mp-accent);
   margin-bottom: 10px;
 }
@@ -2167,10 +2171,8 @@ button:focus-visible {
 }
 
 .mp-quote-author {
-  font-size: 11.5px;
+  font-size: var(--mp-text-sm);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--mp-ink-dim);
 }
 
