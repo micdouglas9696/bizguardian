@@ -5952,3 +5952,282 @@ button:focus-visible {
     font-size: clamp(3.2rem, 15vw, 5.2rem);
   }
 }
+
+
+/* =========================================================================
+   32. DOSSIÊS ACENTO + FILL VERDE NO HOVER + PALCO ARQUITETÔNICO E MOCKUP 3D
+   ========================================================================= */
+/* Garante espaço vertical para o acento circunflexo de Ê + preenchimento verde fluido no hover */
+.mp-article-word {
+  line-height: 0.98;
+  padding-top: 0.14em;
+  display: inline-block;
+  color: transparent;
+  background-image: linear-gradient(
+    90deg,
+    #1CF28B 0%,
+    #4BFFAA 46%,
+    #F5F5F0 54%,
+    #F5F5F0 100%
+  );
+  background-size: 225% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  cursor: default;
+  transition:
+    background-position 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mp-article-word:hover,
+.mp-article-masthead:hover .mp-article-word {
+  background-position: 0% 0;
+  filter: drop-shadow(0 0 28px rgba(28, 242, 139, 0.24));
+}
+
+/* Cenário de galeria arquitetônica escura (substitui o fundo borrado/degradê) */
+.mp-article-edition {
+  background: #080809;
+}
+
+.mp-studio-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 24%, #151618 0%, #09090B 62%, #050506 100%);
+}
+
+.mp-studio-scene.is-alt {
+  background:
+    radial-gradient(ellipse 90% 70% at 52% 22%, #131615 0%, #08090A 62%, #050506 100%);
+}
+
+/* Feixe de luz arquitetônica diagonal de galeria */
+.mp-studio-beam {
+  position: absolute;
+  top: -28%;
+  left: -18%;
+  width: 96%;
+  height: 110%;
+  background: linear-gradient(
+    132deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.04) 36%,
+    transparent 68%
+  );
+  transform: rotate(-4deg);
+  transition: opacity 0.6s var(--mp-ease), transform 0.8s var(--mp-ease);
+}
+
+.mp-studio-scene.is-alt .mp-studio-beam {
+  left: auto;
+  right: -18%;
+  background: linear-gradient(
+    228deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(28, 242, 139, 0.05) 38%,
+    transparent 68%
+  );
+}
+
+.mp-article-edition:hover .mp-studio-beam {
+  opacity: 1.2;
+  transform: rotate(-1deg) scale(1.04);
+}
+
+/* Contraluz esmeralda ultra sutil atrás do livro */
+.mp-studio-rim {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 320px;
+  height: 320px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(28, 242, 139, 0.14) 0%, rgba(28, 242, 139, 0.03) 48%, transparent 74%);
+  opacity: 0.55;
+  transition: opacity 0.55s var(--mp-ease), transform 0.65s var(--mp-ease);
+}
+
+.mp-article-edition:hover .mp-studio-rim {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.16);
+}
+
+/* Base / pedestal monolítico escuro onde o livro repousa */
+.mp-studio-plinth {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44%;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 25, 27, 0.92) 0%,
+    rgba(11, 11, 13, 0.98) 28%,
+    #060607 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Mockup 3D realista de livro capa dura com miolo de páginas e lombada */
+.mp-article-edition-stage {
+  padding: 26px 0 42px;
+}
+
+.mp-mockup-book {
+  position: relative;
+  z-index: 2;
+  height: 276px;
+  aspect-ratio: 788 / 1236;
+  transform-style: preserve-3d;
+  transform: rotateY(-14deg) rotateX(3deg);
+  transition: transform 0.62s var(--mp-ease);
+}
+
+.mp-mockup-cover {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px 9px 9px 3px;
+  overflow: hidden;
+  box-shadow:
+    -14px 20px 36px rgba(0, 0, 0, 0.82),
+    -3px 0 0 #19191B,
+    -6px 1px 0 #0C0C0E,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.mp-mockup-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Lombada realista com vinco de encadernação */
+.mp-mockup-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 16px;
+  z-index: 3;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.05) 26%,
+    rgba(0, 0, 0, 0.48) 56%,
+    rgba(255, 255, 255, 0.16) 78%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Brilho sutil de papel fosco de luxo */
+.mp-mockup-gloss {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.02) 34%,
+    transparent 55%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
+  pointer-events: none;
+}
+
+/* Bloco de páginas visível na lateral direita do livro */
+.mp-mockup-pages {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  right: -11px;
+  width: 13px;
+  z-index: 1;
+  border-radius: 0 3px 3px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #DCDAD4 0px,
+    #DCDAD4 1px,
+    #B6B3AC 1px,
+    #B6B3AC 2.2px
+  );
+  box-shadow:
+    inset 3px 0 6px rgba(0, 0, 0, 0.38),
+    4px 10px 20px rgba(0, 0, 0, 0.65);
+}
+
+/* Edição Franqueador (já é mockup capa dura 3D) alinhada na mesma escala */
+.mp-mockup-book.is-png-edition {
+  aspect-ratio: auto;
+  transform: rotateY(-5deg) rotateX(2deg);
+}
+
+.mp-mockup-book.is-png-edition img {
+  height: 284px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(-12px 22px 30px rgba(0, 0, 0, 0.86));
+}
+
+/* Sombra realista de contato apoiada sobre o pedestal */
+.mp-mockup-shadow {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  width: 220px;
+  height: 24px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.45) 52%,
+    transparent 76%
+  );
+  filter: blur(7px);
+  z-index: 1;
+  transition: transform 0.62s var(--mp-ease), opacity 0.62s var(--mp-ease);
+  pointer-events: none;
+}
+
+.mp-article-edition:hover .mp-mockup-book {
+  transform: translateY(-10px) rotateY(-4deg) rotateX(0deg) scale(1.035);
+}
+
+.mp-article-edition:hover .mp-mockup-book.is-png-edition {
+  transform: translateY(-10px) rotateY(0deg) rotateX(0deg) scale(1.035);
+}
+
+.mp-article-edition:hover .mp-mockup-shadow {
+  transform: translateX(-50%) scale(0.86);
+  opacity: 0.58;
+}
+
+@media (max-width: 960px) {
+  .mp-mockup-book {
+    height: 236px;
+  }
+  .mp-mockup-book.is-png-edition img {
+    height: 242px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-article-word,
+  .mp-mockup-book,
+  .mp-mockup-shadow,
+  .mp-studio-beam,
+  .mp-studio-rim {
+    transition: none;
+  }
+}
