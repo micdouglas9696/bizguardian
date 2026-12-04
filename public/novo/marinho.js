@@ -647,3 +647,94 @@
     }
   }, true);
 })();
+
+
+/* =========================================================================
+   3.7 SCROLL PROGRESS & PARALLAX EDITORIAL (GPU-COMPOSITED)
+   ========================================================================= */
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches) return;
+
+  // Marca os painéis do ecossistema para entrada simétrica se ainda não tiverem .reveal
+  document.querySelectorAll('.mp-eco-panel').forEach((panel, idx) => {
+    if (!panel.classList.contains('reveal')) {
+      panel.classList.add('reveal', 'animate');
+      panel.style.transitionDelay = `${idx * 120}ms`;
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        io.observe(panel);
+      } else {
+        panel.classList.add('visible');
+      }
+    }
+  });
+
+  // Barra fina de progresso de leitura no topo
+  const progressWrap = document.createElement('div');
+  progressWrap.className = 'mp-scroll-progress';
+  progressWrap.setAttribute('aria-hidden', 'true');
+  const progressBar = document.createElement('span');
+  progressBar.className = 'mp-scroll-progress-bar';
+  progressWrap.appendChild(progressBar);
+  document.body.appendChild(progressWrap);
+
+  const hero = document.querySelector('.mp-hero');
+  const heroPhoto = hero ? hero.querySelector('.mp-hero-photo') : null;
+  const heroStage = hero ? hero.querySelector('.mp-hero-stage') : null;
+  const ecoSection = document.querySelector('.mp-ecosystem');
+  const ecoBgImg = ecoSection ? ecoSection.querySelector('.mp-ecosystem-bg img') : null;
+
+  let ticking = false;
+  const onScrollMotion = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const scrollY = window.scrollY || window.pageYOffset;
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docH > 0 ? Math.min(Math.max(scrollY / docH, 0), 1) : 0;
+      progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+
+      // Parallax sutil na hero (desktop)
+      if (hero && heroPhoto && window.innerWidth > 960) {
+        const h = hero.offsetHeight || window.innerHeight;
+        if (scrollY <= h * 1.2) {
+          const p = Math.min(Math.max(scrollY / h, 0), 1);
+          heroPhoto.style.transform = `translate3d(0, ${(p * 42).toFixed(1)}px, 0) scale(${(1.01 + p * 0.05).toFixed(3)})`;
+          if (heroStage) {
+            heroStage.style.transform = `translate3d(0, ${(-p * 26).toFixed(1)}px, 0)`;
+            heroStage.style.opacity = `${Math.max(0.25, 1 - p * 0.72).toFixed(3)}`;
+          }
+        }
+      } else if (heroPhoto && heroStage) {
+        heroPhoto.style.transform = '';
+        heroStage.style.transform = '';
+        heroStage.style.opacity = '';
+      }
+
+      // Parallax atmosférico no globo do ecossistema UP
+      if (ecoSection && ecoBgImg && window.innerWidth > 960) {
+        const rect = ecoSection.getBoundingClientRect();
+        const vh = window.innerHeight;
+        if (rect.bottom > 0 && rect.top < vh) {
+          const ratio = (vh - rect.top) / (vh + rect.height);
+          const offsetY = (ratio - 0.5) * 44;
+          ecoBgImg.style.transform = `translate3d(0, ${offsetY.toFixed(1)}px, 0) scale(1.05)`;
+        }
+      }
+
+      ticking = false;
+    });
+  };
+
+  window.addEventListener('scroll', onScrollMotion, { passive: true });
+  window.addEventListener('resize', onScrollMotion, { passive: true });
+  onScrollMotion();
+})();
