@@ -1382,7 +1382,7 @@
 
     word.addEventListener('touchstart', (e) => {
       if (e.touches[0]) {
-        word.style.backgroundPosition = '0% 0`;
+        word.style.backgroundPosition = '0% 0';
         word.classList.add('is-touched');
         clearTimeout(resetTimer);
       }
