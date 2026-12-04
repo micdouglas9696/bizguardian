@@ -4483,3 +4483,498 @@ button:focus-visible {
     transition: none;
   }
 }
+
+
+/* =========================================================================
+   26. EXPERIÊNCIA IMERSIVA: SOLUÇÕES + PORTAL SCROLL UP + DÍPTICO DOSSIÊS
+   ========================================================================= */
+/* --- 05. SOLUÇÕES IMERSIVAS (#solucoes) --- */
+.mp-sol-cinema {
+  position: relative;
+  overflow: hidden;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  background: #050505;
+}
+
+.mp-sol-backdrops {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.mp-sol-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.08);
+  filter: grayscale(30%) contrast(1.08) brightness(0.42);
+  transition: opacity 0.85s var(--mp-ease), transform 1.2s var(--mp-ease);
+}
+
+.mp-sol-bg.is-active {
+  opacity: 0.55;
+  transform: scale(1.01);
+}
+
+.mp-sol-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 5, 5, 0.94) 0%, rgba(5, 5, 5, 0.72) 48%, rgba(5, 5, 5, 0.88) 100%),
+    linear-gradient(180deg, #050505 0%, transparent 18%, transparent 82%, #050505 100%);
+}
+
+.mp-sol-cinema-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+
+.mp-sol-cinema-head h2 {
+  margin: 0 0 18px;
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: var(--mp-text-heading);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: var(--mp-ink);
+}
+
+.mp-sol-cinema-head h2 .mp-highlight {
+  display: block;
+  color: var(--mp-accent);
+}
+
+.mp-sol-cinema-head p {
+  margin: 0;
+  font-size: var(--mp-text-body);
+  line-height: 1.55;
+  color: var(--mp-ink-muted);
+  max-width: 36ch;
+}
+
+.mp-sol-cinema-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mp-sol-entry {
+  display: block;
+  padding: clamp(28px, 3.2vw, 40px) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  text-decoration: none;
+  transition: border-color 0.35s var(--mp-ease);
+}
+
+.mp-sol-entry.is-active {
+  border-bottom-color: rgba(28, 242, 139, 0.55);
+}
+
+.mp-sol-entry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.mp-sol-entry h3 {
+  margin: 0;
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  font-size: clamp(2.125rem, 3.8vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(245, 245, 240, 0.52);
+  transform-origin: left center;
+  transition: transform 0.55s var(--mp-ease), color 0.35s var(--mp-ease);
+}
+
+.mp-sol-entry.is-active h3 {
+  transform: scale(0.8);
+  color: var(--mp-accent);
+}
+
+.mp-sol-entry-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  color: var(--mp-ink-muted);
+  transition: background 0.3s var(--mp-ease), color 0.3s var(--mp-ease), border-color 0.3s var(--mp-ease), transform 0.35s var(--mp-ease);
+}
+
+.mp-sol-entry.is-active .mp-sol-entry-arrow {
+  background: var(--mp-accent);
+  border-color: var(--mp-accent);
+  color: #050505;
+  transform: translateX(4px);
+}
+
+.mp-sol-entry-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: 0;
+  transition: grid-template-rows 0.6s var(--mp-ease), opacity 0.45s var(--mp-ease), margin-top 0.5s var(--mp-ease);
+}
+
+.mp-sol-entry.is-active .mp-sol-entry-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 22px;
+}
+
+.mp-sol-entry-inner {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mp-sol-entry-inner p {
+  margin: 0;
+  font-size: var(--mp-text-body);
+  line-height: 1.55;
+  color: rgba(245, 245, 240, 0.88);
+  max-width: 52ch;
+}
+
+.mp-sol-entry-media {
+  width: 100%;
+  height: 220px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mp-sol-entry-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  transform: scale(1.08);
+  transition: transform 0.9s var(--mp-ease);
+}
+
+.mp-sol-entry.is-active .mp-sol-entry-media img {
+  transform: scale(1);
+}
+
+/* --- 05B. PORTAL IMERSIVO UP.INTELLIG3NCE CONTROLADO PELO SCROLL --- */
+.mp-up-immersion {
+  position: relative;
+  height: 260vh;
+  background: #030303;
+  z-index: 3;
+}
+
+.mp-up-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #030303;
+}
+
+.mp-up-ambient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 520px at 50% 50%, rgba(28, 242, 139, 0.14) 0%, transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.mp-up-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  text-decoration: none;
+  text-align: center;
+  padding: 0 24px;
+  will-change: transform, opacity;
+}
+
+.mp-up-giant {
+  display: block;
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 9.6vw, 9.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  background-image: url('/mundo-desktop.png');
+  background-size: 140% auto;
+  background-position: 50% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.24);
+  filter: drop-shadow(0 0 36px rgba(28, 242, 139, 0.2));
+  will-change: transform, opacity, background-position;
+}
+
+.mp-up-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--mp-font-sans);
+  font-size: var(--mp-text-body);
+  color: var(--mp-ink-muted);
+  opacity: 0;
+  transform: translateY(16px);
+  will-change: transform, opacity;
+}
+
+.mp-up-caption-cta {
+  color: var(--mp-accent);
+  font-weight: 600;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(28, 242, 139, 0.45);
+}
+
+/* --- 06. DOSSIÊS — DÍPTICO IMERSIVO FULL-BLEED (#dossies) --- */
+.mp-dossies-diptych {
+  position: relative;
+  z-index: 4;
+  background: #050505;
+  padding: clamp(72px, 8vw, 120px) 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mp-diptych-head {
+  text-align: center;
+  margin-bottom: clamp(40px, 4.8vw, 64px);
+}
+
+.mp-diptych-head h2 {
+  margin: 0;
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: var(--mp-text-heading);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: var(--mp-ink);
+}
+
+.mp-diptych-head h2 .mp-highlight {
+  display: block;
+  color: var(--mp-accent);
+}
+
+.mp-diptych-stage {
+  width: 100%;
+  min-height: 82vh;
+  display: flex;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.mp-diptych-panel {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 82vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  text-decoration: none;
+  background: #070707;
+  transition: flex-grow 0.72s var(--mp-ease), opacity 0.45s var(--mp-ease);
+}
+
+.mp-diptych-stage:hover .mp-diptych-panel {
+  opacity: 0.62;
+}
+
+.mp-diptych-stage:hover .mp-diptych-panel:hover {
+  flex-grow: 1.65;
+  opacity: 1;
+}
+
+.mp-diptych-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mp-diptych-panel.is-franqueado .mp-diptych-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(45%) contrast(1.06) brightness(0.75);
+  transform: scale(1.04);
+  transition: transform 0.9s var(--mp-ease), filter 0.65s var(--mp-ease);
+}
+
+.mp-diptych-panel.is-franqueador .mp-diptych-media {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(28, 242, 139, 0.16) 0%, transparent 62%),
+    #080808;
+  padding: 56px 40px 160px;
+}
+
+.mp-diptych-panel.is-franqueador .mp-diptych-media img {
+  max-height: 62vh;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 32px 60px rgba(0, 0, 0, 0.85)) saturate(0.85);
+  transform: scale(1.0);
+  transition: transform 0.9s var(--mp-ease), filter 0.65s var(--mp-ease);
+}
+
+.mp-diptych-panel:hover .mp-diptych-media img {
+  transform: scale(1.09);
+  filter: grayscale(0%) contrast(1.06) brightness(0.92) drop-shadow(0 36px 68px rgba(0, 0, 0, 0.9));
+}
+
+.mp-diptych-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 5, 5, 0.18) 0%,
+    rgba(5, 5, 5, 0.12) 40%,
+    rgba(5, 5, 5, 0.86) 76%,
+    rgba(5, 5, 5, 0.97) 100%
+  );
+  pointer-events: none;
+}
+
+.mp-diptych-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: clamp(32px, 4.5vw, 60px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mp-diptych-content h3 {
+  margin: 0;
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  font-size: clamp(1.85rem, 3vw, 2.85rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: #FFFFFF;
+}
+
+.mp-diptych-content p {
+  margin: 0;
+  font-family: var(--mp-font-sans);
+  font-size: var(--mp-text-body);
+  line-height: 1.55;
+  color: rgba(245, 245, 240, 0.84);
+  max-width: 44ch;
+}
+
+.mp-diptych-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-family: var(--mp-font-sans);
+  font-size: var(--mp-text-body);
+  font-weight: 600;
+  color: var(--mp-accent);
+  width: fit-content;
+}
+
+.mp-diptych-cta span {
+  transition: transform 0.25s var(--mp-ease);
+}
+
+.mp-diptych-panel:hover .mp-diptych-cta span {
+  transform: translateX(6px);
+}
+
+@media (max-width: 960px) {
+  .mp-sol-cinema {
+    min-height: auto;
+  }
+  .mp-sol-cinema-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .mp-sol-entry-body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 16px;
+  }
+  .mp-sol-entry h3 {
+    color: var(--mp-ink);
+  }
+  .mp-sol-entry.is-active h3 {
+    transform: none;
+  }
+  .mp-up-immersion {
+    height: auto;
+    padding: 96px 0;
+  }
+  .mp-up-sticky {
+    position: relative;
+    height: auto;
+  }
+  .mp-up-caption {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .mp-diptych-stage {
+    flex-direction: column;
+    min-height: auto;
+  }
+  .mp-diptych-panel {
+    min-height: 520px;
+  }
+  .mp-diptych-stage:hover .mp-diptych-panel {
+    opacity: 1;
+    flex-grow: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-up-immersion {
+    height: auto;
+    padding: 96px 0;
+  }
+  .mp-up-sticky {
+    position: relative;
+    height: auto;
+  }
+  .mp-up-caption {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

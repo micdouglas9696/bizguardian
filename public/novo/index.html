@@ -138,41 +138,47 @@
       </div>
     </div>
 
-    <!-- 05. SOLUÇÕES — ORG4NIZE.Up & SC4LE.Up (SPLIT LATERAL + HOVER EXPANSÍVEL) -->
-    <section class="mp-section mp-solucoes-split" id="solucoes">
-      <div class="mp-wrap mp-sol-grid">
-        <div class="mp-sol-head reveal">
+    <!-- 05. SOLUÇÕES — PALCO IMERSIVO COM CROSSFADE FULL-BLEED -->
+    <section class="mp-section mp-sol-cinema" id="solucoes">
+      <div class="mp-sol-backdrops" aria-hidden="true">
+        <img class="mp-sol-bg is-active" data-sol-bg="organize" src="/franquia%2001%20.png" alt="">
+        <img class="mp-sol-bg" data-sol-bg="scale" src="/euro-expansion.jpg" alt="">
+        <div class="mp-sol-bg-scrim"></div>
+      </div>
+
+      <div class="mp-wrap mp-sol-cinema-grid">
+        <div class="mp-sol-cinema-head reveal">
           <h2>SEM CONTROLE,<span class="mp-highlight">SEM LIBERDADE.</span></h2>
           <p>Decida por onde começar de acordo com o seu momento.</p>
         </div>
 
-        <div class="mp-sol-stack" id="ecosystem-showcase">
-          <a class="mp-sol-item" href="organize.html" data-sol="organize">
-            <div class="mp-sol-row-top">
+        <div class="mp-sol-cinema-list" id="ecosystem-showcase">
+          <a class="mp-sol-entry is-active" href="organize.html" data-sol-target="organize">
+            <div class="mp-sol-entry-top">
               <h3>ORG4NIZE.Up</h3>
-              <span class="mp-sol-arrow" aria-hidden="true">→</span>
+              <span class="mp-sol-entry-arrow" aria-hidden="true">→</span>
             </div>
-            <div class="mp-sol-expand">
-              <div class="mp-sol-expand-inner">
-                <div class="mp-sol-thumb">
-                  <img src="/franquia%2001%20.png" alt="ORG4NIZE.Up — gestão financeira e processos" loading="lazy">
-                </div>
+            <div class="mp-sol-entry-body">
+              <div class="mp-sol-entry-inner">
                 <p>Coloque finanças, rotina e processos em ordem para sair do operacional e ter o controle real da sua empresa nas mãos.</p>
+                <div class="mp-sol-entry-media">
+                  <img src="/franquia%2001%20.png" alt="ORG4NIZE.Up" loading="lazy">
+                </div>
               </div>
             </div>
           </a>
 
-          <a class="mp-sol-item" href="scale.html" data-sol="scale">
-            <div class="mp-sol-row-top">
+          <a class="mp-sol-entry" href="scale.html" data-sol-target="scale">
+            <div class="mp-sol-entry-top">
               <h3>SC4LE.Up</h3>
-              <span class="mp-sol-arrow" aria-hidden="true">→</span>
+              <span class="mp-sol-entry-arrow" aria-hidden="true">→</span>
             </div>
-            <div class="mp-sol-expand">
-              <div class="mp-sol-expand-inner">
-                <div class="mp-sol-thumb">
-                  <img src="/euro-expansion.jpg" alt="SC4LE.Up — expansão e franquias" loading="lazy">
-                </div>
+            <div class="mp-sol-entry-body">
+              <div class="mp-sol-entry-inner">
                 <p>Decida onde, como e com quem expandir sua operação ou rede de franquias sem colocar em risco o que você construiu.</p>
+                <div class="mp-sol-entry-media">
+                  <img src="/euro-expansion.jpg" alt="SC4LE.Up" loading="lazy">
+                </div>
               </div>
             </div>
           </a>
@@ -180,64 +186,50 @@
       </div>
     </section>
 
-    <!-- 05B. UP.INTELLIG3NCE — TEXTO MONUMENTAL COM O MUNDO ANIMADO POR DENTRO -->
-    <section class="mp-section mp-up-portal" id="up-intelligence" aria-label="UP.INTELLIG3NCE">
-      <div class="mp-wrap mp-up-portal-inner reveal">
-        <a class="mp-up-portal-link" href="up-intelligence.html" id="mp-up-portal-link">
-          <span class="mp-up-masked-word" id="mp-up-masked-word">UP.INTELLIG3NCE</span>
-          <span class="mp-up-portal-sub">
+    <!-- 05B. UP.INTELLIG3NCE — PORTAL IMERSIVO CONTROLADO POR SCROLL -->
+    <section class="mp-up-immersion" id="up-intelligence" aria-label="UP.INTELLIG3NCE">
+      <div class="mp-up-sticky">
+        <div class="mp-up-ambient" id="mp-up-ambient" aria-hidden="true"></div>
+        <a class="mp-up-stage" href="up-intelligence.html" id="mp-up-stage">
+          <span class="mp-up-giant" id="mp-up-giant">UP.INTELLIG3NCE</span>
+          <span class="mp-up-caption" id="mp-up-caption">
             <span>A empresa por trás de cada solução</span>
-            <span class="mp-up-portal-arrow" aria-hidden="true">→</span>
+            <span class="mp-up-caption-cta">Conhecer →</span>
           </span>
         </a>
       </div>
     </section>
 
-    <!-- 06. DOSSIÊS DE FRANQUIAS — INTERAÇÃO PURA NO MOUSE COM CAPA LATERAL -->
-    <section class="mp-section mp-dossies-hover" id="dossies" aria-label="Dossiês de Franquias">
-      <div class="mp-wrap mp-dh-grid">
-        <div class="mp-dh-left">
-          <div class="mp-dh-head reveal">
-            <h2>TUDO SOBRE FRANQUIAS<span class="mp-highlight">EM DOIS DOSSIÊS.</span></h2>
-          </div>
+    <!-- 06. DOSSIÊS DE FRANQUIAS — DÍPTICO IMERSIVO FULL-BLEED -->
+    <section class="mp-dossies-diptych" id="dossies" aria-label="Dossiês de Franquias">
+      <div class="mp-wrap mp-diptych-head reveal">
+        <h2>TUDO SOBRE FRANQUIAS<span class="mp-highlight">EM DOIS DOSSIÊS.</span></h2>
+      </div>
 
-          <div class="mp-dh-list" id="mp-dh-list">
-            <a class="mp-dh-item is-active" href="dossie-franqueado.html" data-dossier="0">
-              <div class="mp-dh-row-top">
-                <h3>Dossiê do Futuro Franqueado</h3>
-                <span class="mp-dh-arrow" aria-hidden="true">→</span>
-              </div>
-              <div class="mp-dh-expand">
-                <div class="mp-dh-expand-inner">
-                  <p>O que você precisa avaliar antes de assinar um contrato de franquia e colocar seu dinheiro em jogo.</p>
-                  <span class="mp-dh-cta">Conhecer o Dossiê →</span>
-                </div>
-              </div>
-            </a>
+      <div class="mp-diptych-stage" id="mp-diptych-stage">
+        <a class="mp-diptych-panel is-franqueado" href="dossie-franqueado.html">
+          <div class="mp-diptych-media" aria-hidden="true">
+            <img src="/capaebookdesk_franqueado.webp" alt="Dossiê do Futuro Franqueado" loading="lazy">
+          </div>
+          <div class="mp-diptych-scrim" aria-hidden="true"></div>
+          <div class="mp-diptych-content">
+            <h3>Dossiê do Futuro Franqueado</h3>
+            <p>O que você precisa avaliar antes de assinar um contrato de franquia e colocar seu dinheiro em jogo.</p>
+            <span class="mp-diptych-cta">Conhecer o Dossiê <span>→</span></span>
+          </div>
+        </a>
 
-            <a class="mp-dh-item" href="dossie-franqueador.html" data-dossier="1">
-              <div class="mp-dh-row-top">
-                <h3>Dossiê do Futuro Franqueador</h3>
-                <span class="mp-dh-arrow" aria-hidden="true">→</span>
-              </div>
-              <div class="mp-dh-expand">
-                <div class="mp-dh-expand-inner">
-                  <p>O caminho real para transformar seu negócio em uma rede de franquias saudável e lucrativa.</p>
-                  <span class="mp-dh-cta">Conhecer o Dossiê →</span>
-                </div>
-              </div>
-            </a>
+        <a class="mp-diptych-panel is-franqueador" href="dossie-franqueador.html">
+          <div class="mp-diptych-media" aria-hidden="true">
+            <img src="/capa_franqueador.png" alt="Dossiê do Futuro Franqueador" loading="lazy">
           </div>
-        </div>
-
-        <div class="mp-dh-stage" id="mp-dh-stage" aria-hidden="true">
-          <div class="mp-dh-preview is-active" data-preview="0">
-            <img src="/capa%20ebook%20docie.png" alt="Capa do Dossiê do Futuro Franqueado" loading="lazy">
+          <div class="mp-diptych-scrim" aria-hidden="true"></div>
+          <div class="mp-diptych-content">
+            <h3>Dossiê do Futuro Franqueador</h3>
+            <p>O caminho real para transformar seu negócio em uma rede de franquias saudável e lucrativa.</p>
+            <span class="mp-diptych-cta">Conhecer o Dossiê <span>→</span></span>
           </div>
-          <div class="mp-dh-preview" data-preview="1">
-            <img src="/capa_franqueador.png" alt="Capa do Dossiê do Futuro Franqueador" loading="lazy">
-          </div>
-        </div>
+        </a>
       </div>
     </section>
 
