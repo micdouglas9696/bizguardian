@@ -6615,3 +6615,270 @@ body {
     }
   }
 }
+
+
+/* =========================================================================
+   34. POLIMENTO MOBILE FINO (ORPHANS, HERO PROPORÇÃO, HIERARQUIA, DOSSIÊS, CONVERGÊNCIA)
+   ========================================================================= */
+/* Evita palavras sozinhas (órfãs) no fim de títulos e parágrafos em todo o site */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.mp-article-mobile-cta {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  /* 1. Hero: remove zoom excessivo para enquadrar o rosto de Marinho com proporção */
+  .mp-hero-media {
+    background: #030303;
+  }
+
+  .mp-hero-photo {
+    object-fit: cover;
+    object-position: 50% 18%;
+    transform: none !important;
+    height: 100%;
+    width: 100%;
+  }
+
+  .mp-hero-mobile-title {
+    font-size: clamp(2.1rem, 10.2vw, 3rem);
+    line-height: 0.92;
+  }
+
+  /* 2. Remove a barrinha marquee (ticker) no mobile */
+  .mp-ticker-spacer {
+    display: none;
+  }
+
+  /* 3. #solucoes: hierarquia clara (H2 grande vs H3 subordinado) + animação de transição entre cards */
+  .mp-sol-cinema-head h2 {
+    font-size: clamp(2.15rem, 9.2vw, 2.75rem);
+    line-height: 0.96;
+    margin-bottom: 12px;
+  }
+
+  .mp-sol-cinema-list {
+    border-top: 0;
+    gap: 18px;
+  }
+
+  .mp-sol-entry {
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    background: rgba(12, 12, 14, 0.72);
+    opacity: 0.62;
+    transform: scale(0.975);
+    transition:
+      opacity 0.55s var(--mp-ease),
+      transform 0.55s var(--mp-ease),
+      border-color 0.45s var(--mp-ease),
+      background 0.45s var(--mp-ease);
+  }
+
+  .mp-sol-entry.is-active {
+    opacity: 1;
+    transform: scale(1);
+    border-color: rgba(28, 242, 139, 0.48);
+    background: rgba(14, 16, 15, 0.88);
+  }
+
+  .mp-sol-entry h3 {
+    font-size: 1.4rem;
+    letter-spacing: -0.025em;
+  }
+
+  .mp-sol-entry-inner p {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  /* 4. #up-intelligence: nunca corta nas bordas (86vw) + surpresa limpa */
+  .mp-up-video-mask {
+    width: 86vw;
+    max-width: 390px;
+    aspect-ratio: 6 / 1;
+  }
+
+  /* 5. #dossies: 100% visível, cards separados, legíveis e com CTA claro */
+  .mp-article-word {
+    font-size: clamp(3rem, 15vw, 4.4rem);
+  }
+
+  .mp-article-canvas {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .mp-article-edition {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0A0A0C;
+    opacity: 1 !important;
+  }
+
+  .mp-article-edition + .mp-article-edition {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .mp-article-edition-stage {
+    position: relative;
+    height: 276px;
+    padding: 24px 16px 28px;
+    flex: 0 0 auto;
+  }
+
+  .mp-studio-plinth {
+    height: 36%;
+  }
+
+  .mp-mockup-book {
+    height: 208px;
+  }
+
+  .mp-mockup-book.is-png-edition img {
+    height: 214px;
+  }
+
+  .mp-article-edition-foot {
+    position: relative;
+    z-index: 3;
+    background: #0D0D10;
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    align-items: flex-start;
+  }
+
+  .mp-article-edition-copy {
+    gap: 8px;
+    width: 100%;
+  }
+
+  .mp-article-edition-copy h3 {
+    font-size: 1.28rem;
+    line-height: 1.15;
+    color: #FFFFFF;
+  }
+
+  .mp-article-edition-copy p {
+    font-size: 0.94rem;
+    line-height: 1.5;
+    color: #C4C4BE;
+    margin: 0;
+  }
+
+  .mp-article-edition-arrow {
+    display: none;
+  }
+
+  .mp-article-mobile-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-family: var(--mp-font-sans);
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--mp-accent);
+  }
+
+  /* 6. #convergencia ("Em que eu posso te ajudar agora?"): cards limpos e hierarquia organizada */
+  #convergencia .mp-section-head.is-centered {
+    margin-bottom: 28px;
+  }
+
+  #convergencia .mp-section-head.is-centered h2 {
+    font-size: clamp(1.75rem, 7.6vw, 2.25rem);
+    line-height: 1;
+  }
+
+  .mp-help-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border-top: 0;
+  }
+
+  .mp-help-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    background: #0B0B0D;
+  }
+
+  .mp-help-row::before {
+    display: none;
+  }
+
+  .mp-help-main {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .mp-help-title-wrap {
+    gap: 12px;
+    align-items: center;
+  }
+
+  .mp-up-3d {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+  }
+
+  .mp-up-3d-spin,
+  .mp-up-layer {
+    width: 28px;
+    height: 28px;
+  }
+
+  .mp-help-main h3 {
+    font-size: 1.08rem;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+
+  .mp-help-main p {
+    font-size: 0.94rem;
+    line-height: 1.52;
+    color: #B6B6B0;
+  }
+
+  .mp-help-action {
+    width: 100%;
+    padding-top: 12px;
+    padding-bottom: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 0;
+    justify-content: space-between;
+    font-family: var(--mp-font-sans);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--mp-accent);
+  }
+}

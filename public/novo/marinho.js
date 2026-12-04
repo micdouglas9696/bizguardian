@@ -1270,7 +1270,34 @@
       let capOp = 0;
       let capY = 18;
 
-      if (p < 0.32) {
+      if (isMobile) {
+        // Mobile: entrada surpresa (nasce menor e invisível -> preenche 100% sem cortar -> CTA aparece depois -> recua)
+        if (p < 0.36) {
+          const t = p / 0.36;
+          const ease = 1 - Math.pow(1 - t, 3);
+          scale = 0.68 + ease * 0.32;
+          op = ease;
+          y = (1 - ease) * 28;
+          capOp = 0;
+          capY = 22;
+        } else if (p < 0.72) {
+          const t = (p - 0.36) / 0.36;
+          scale = 1.0;
+          op = 1;
+          y = 0;
+          const ctaEase = Math.min(1, t / 0.45);
+          capOp = ctaEase;
+          capY = (1 - ctaEase) * 16;
+        } else {
+          const t = (p - 0.72) / 0.28;
+          const ease = t * t;
+          scale = 1.0 - ease * 0.22;
+          op = Math.max(0, 1 - ease * 1.15);
+          y = -ease * 30;
+          capOp = Math.max(0, 1 - t * 1.7);
+          capY = -t * 10;
+        }
+      } else if (p < 0.32) {
         const t = p / 0.32;
         const ease = 1 - Math.pow(1 - t, 3);
         scale = startScale - ease * (startScale - 1.0);
