@@ -3231,3 +3231,227 @@ button:focus-visible {
     background: linear-gradient(90deg, transparent, var(--mp-line-strong), transparent);
   }
 }
+
+
+/* =========================================================================
+   22. SHOWCASE EXPANSÍVEL ESTILO AVIX STUDIO (#solucoes)
+   ========================================================================= */
+.mp-ecosystem-clean {
+  background: var(--mp-bg);
+}
+
+.mp-avix-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  min-height: 540px;
+  margin-top: 24px;
+}
+
+.mp-avix-card {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  cursor: pointer;
+  transition: flex-grow 0.62s var(--mp-ease);
+}
+
+.mp-avix-card.is-active {
+  flex: 1.85 1 0;
+}
+
+.mp-avix-title-out {
+  margin: 0 0 14px;
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  font-size: clamp(1.375rem, 2.2vw, 2rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--mp-ink);
+  transition: opacity 0.28s var(--mp-ease), transform 0.35s var(--mp-ease), max-height 0.45s var(--mp-ease), margin 0.45s var(--mp-ease);
+  max-height: 60px;
+  overflow: hidden;
+}
+
+.mp-avix-card.is-active .mp-avix-title-out {
+  opacity: 0;
+  max-height: 0;
+  margin-bottom: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+.mp-avix-box {
+  position: relative;
+  width: 100%;
+  height: 118px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0D0D0D;
+  border: 1px solid var(--mp-line);
+  transition:
+    height 0.62s var(--mp-ease),
+    border-color 0.35s var(--mp-ease),
+    box-shadow 0.45s var(--mp-ease);
+}
+
+.mp-avix-card:hover .mp-avix-box {
+  border-color: rgba(28, 242, 139, 0.4);
+}
+
+.mp-avix-card.is-active .mp-avix-box {
+  height: 520px;
+  border-color: rgba(28, 242, 139, 0.48);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72);
+}
+
+.mp-avix-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  filter: grayscale(40%) contrast(1.06) brightness(0.86);
+  transform: scale(1.06);
+  transition:
+    transform 0.75s var(--mp-ease),
+    filter 0.55s var(--mp-ease);
+}
+
+.mp-avix-card.is-active .mp-avix-img {
+  filter: grayscale(0%) contrast(1.04) brightness(0.92);
+  transform: scale(1.0);
+}
+
+.mp-avix-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 5, 5, 0.42) 0%,
+    rgba(5, 5, 5, 0.14) 36%,
+    rgba(5, 5, 5, 0.84) 72%,
+    rgba(5, 5, 5, 0.96) 100%
+  );
+  opacity: 0.45;
+  transition: opacity 0.45s var(--mp-ease);
+  pointer-events: none;
+}
+
+.mp-avix-card.is-active .mp-avix-shade {
+  opacity: 1;
+}
+
+.mp-avix-overlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: clamp(24px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--mp-ease);
+}
+
+.mp-avix-card.is-active .mp-avix-overlay {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 0.16s;
+}
+
+.mp-avix-title-in {
+  margin: 0;
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #FFFFFF;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
+}
+
+.mp-avix-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transform: translateY(16px);
+  transition: transform 0.55s var(--mp-ease);
+}
+
+.mp-avix-card.is-active .mp-avix-details {
+  transform: translateY(0);
+}
+
+.mp-avix-details p {
+  margin: 0;
+  font-size: var(--mp-text-body);
+  line-height: 1.5;
+  color: var(--mp-ink);
+  max-width: 46ch;
+}
+
+.mp-avix-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.mp-avix-points li {
+  position: relative;
+  padding-left: 18px;
+  font-size: var(--mp-text-sm);
+  line-height: 1.45;
+  color: rgba(245, 245, 240, 0.85);
+}
+
+.mp-avix-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mp-accent);
+}
+
+.mp-avix-cta {
+  width: fit-content;
+  margin-top: 4px;
+}
+
+@media (max-width: 960px) {
+  .mp-avix-row {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: auto;
+    gap: 18px;
+  }
+  .mp-avix-card,
+  .mp-avix-card.is-active {
+    flex: none;
+  }
+  .mp-avix-box {
+    height: 112px;
+  }
+  .mp-avix-card.is-active .mp-avix-box {
+    height: 460px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-avix-card,
+  .mp-avix-box,
+  .mp-avix-img,
+  .mp-avix-overlay,
+  .mp-avix-details {
+    transition: none;
+  }
+}

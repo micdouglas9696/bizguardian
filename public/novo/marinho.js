@@ -844,3 +844,29 @@
   window.addEventListener('resize', updateEmblem, { passive: true });
   updateEmblem();
 })();
+
+
+/* =========================================================================
+   3.11 SHOWCASE EXPANSÍVEL AVIX (#solucoes)
+   ========================================================================= */
+(() => {
+  const row = document.querySelector('.mp-avix-row');
+  if (!row) return;
+  const cards = Array.from(row.querySelectorAll('.mp-avix-card'));
+  if (!cards.length) return;
+
+  const activate = (target) => {
+    cards.forEach((c) => c.classList.toggle('is-active', c === target));
+  };
+
+  cards.forEach((card) => {
+    card.addEventListener('mouseenter', () => {
+      if (window.innerWidth > 960) activate(card);
+    });
+    card.addEventListener('focusin', () => activate(card));
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      activate(card);
+    });
+  });
+})();
