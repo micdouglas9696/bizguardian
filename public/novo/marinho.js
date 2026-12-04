@@ -870,3 +870,84 @@
     });
   });
 })();
+
+
+/* =========================================================================
+   3.12 PALCO CINEMATOGRÁFICO DE DOSSIÊS & DOCK DE COMPRA (VILMAR STYLE)
+   ========================================================================= */
+(() => {
+  const cinema = document.querySelector('.mp-dossier-cinema');
+  const dock = document.getElementById('mp-dossier-dock');
+  if (!cinema && !dock) return;
+
+  const slides = cinema ? Array.from(cinema.querySelectorAll('.mp-cinema-slide')) : [];
+  const pills = cinema ? Array.from(cinema.querySelectorAll('.mp-cinema-pill')) : [];
+  const counter = document.getElementById('mp-cinema-counter');
+  const dockTitle = document.getElementById('mp-dock-title');
+  const titles = ['Dossiê do Futuro Franqueado', 'Dossiê do Futuro Franqueador'];
+  let activeIdx = 0;
+
+  const setSlide = (idx) => {
+    const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+    activeIdx = clamped;
+    slides.forEach((s, i) => {
+      s.classList.toggle('is-active', i === clamped);
+      s.classList.toggle('is-past', i < clamped);
+    });
+    pills.forEach((p, i) => p.classList.toggle('is-active', i === clamped));
+    if (counter) counter.textContent = `0${clamped + 1} / 0${slides.length}`;
+    if (dockTitle) dockTitle.textContent = titles[clamped] || 'Dossiês de Franquias';
+  };
+
+  const scrollToSlide = (idx) => {
+    if (!cinema) return;
+    if (window.innerWidth <= 1020) {
+      slides[idx]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const top = cinema.getBoundingClientRect().top + window.scrollY;
+    const runnable = Math.max(1, cinema.offsetHeight - window.innerHeight);
+    const targetY = top + (idx === 0 ? 10 : runnable * 0.65);
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
+  };
+
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const idx = Number(pill.dataset.cinemaTarget || 0);
+      setSlide(idx);
+      scrollToSlide(idx);
+    });
+  });
+
+  cinema?.querySelectorAll('[data-cinema-step]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const step = Number(btn.dataset.cinemaStep || 1);
+      const next = (activeIdx + step + slides.length) % slides.length;
+      setSlide(next);
+      scrollToSlide(next);
+    });
+  });
+
+  let raf = false;
+  const onScrollCinema = () => {
+    if (raf) return;
+    raf = true;
+    requestAnimationFrame(() => {
+      if (dock) {
+        dock.classList.toggle('is-visible', window.scrollY > 360);
+      }
+      if (cinema && slides.length && window.innerWidth > 1020) {
+        const rect = cinema.getBoundingClientRect();
+        const runnable = Math.max(1, cinema.offsetHeight - window.innerHeight);
+        const progress = Math.min(Math.max(-rect.top / runnable, 0), 1);
+        const target = progress >= 0.48 ? 1 : 0;
+        if (target !== activeIdx) setSlide(target);
+      }
+      raf = false;
+    });
+  };
+
+  window.addEventListener('scroll', onScrollCinema, { passive: true });
+  window.addEventListener('resize', onScrollCinema, { passive: true });
+  onScrollCinema();
+})();

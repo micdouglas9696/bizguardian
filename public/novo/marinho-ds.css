@@ -3455,3 +3455,368 @@ button:focus-visible {
     transition: none;
   }
 }
+
+
+/* =========================================================================
+   23. PALCO CINEMATOGRÁFICO DE DOSSIÊS (ESTILO VILMAR FERNANDES)
+   ========================================================================= */
+.mp-dossier-cinema {
+  position: relative;
+  height: 230vh;
+  background: var(--mp-bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  z-index: 2;
+}
+
+.mp-cinema-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 96px clamp(24px, 4vw, 64px) 36px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 52%, rgba(28, 242, 139, 0.09) 0%, transparent 68%),
+    var(--mp-bg);
+}
+
+.mp-cinema-head {
+  width: var(--mp-wrap);
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  z-index: 4;
+}
+
+.mp-cinema-head h2 {
+  margin: 0;
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.75rem, 3.2vw, 3rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: var(--mp-ink);
+}
+
+.mp-cinema-head h2 .mp-highlight {
+  display: block;
+  color: var(--mp-accent);
+}
+
+.mp-cinema-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  border: 1px solid var(--mp-line);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.mp-cinema-pill {
+  border: 0;
+  background: transparent;
+  color: var(--mp-ink-muted);
+  font-family: var(--mp-font-sans);
+  font-size: var(--mp-text-sm);
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.24s var(--mp-ease), color 0.24s var(--mp-ease);
+}
+
+.mp-cinema-pill.is-active,
+.mp-cinema-pill:hover {
+  background: var(--mp-accent);
+  color: #050505;
+}
+
+.mp-cinema-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  width: var(--mp-wrap);
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+.mp-cinema-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(0, 44px, 0) scale(0.95);
+  pointer-events: none;
+  transition:
+    opacity 0.65s var(--mp-ease),
+    transform 0.78s var(--mp-ease);
+}
+
+.mp-cinema-slide.is-past {
+  opacity: 0;
+  transform: translate3d(0, -44px, 0) scale(1.04);
+}
+
+.mp-cinema-slide.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+.mp-cinema-bg-word {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--mp-font-display);
+  font-weight: 900;
+  font-size: clamp(6rem, 15vw, 15rem);
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+  color: rgba(255, 255, 255, 0.035);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mp-cinema-grid {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 0.9fr;
+  gap: clamp(24px, 3.6vw, 56px);
+  align-items: center;
+}
+
+.mp-cinema-info h3 {
+  margin: 0 0 14px;
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 2.5vw, 2.375rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: var(--mp-ink);
+}
+
+.mp-cinema-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+}
+
+.mp-cinema-cover img {
+  max-height: min(52vh, 430px);
+  width: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  filter: drop-shadow(0 30px 52px rgba(0, 0, 0, 0.85));
+  transform: rotateY(-10deg) rotateX(3deg);
+  transition: transform 0.7s var(--mp-ease);
+}
+
+.mp-cinema-slide.is-active .mp-cinema-cover img:hover {
+  transform: rotateY(0deg) rotateX(0deg) scale(1.04);
+}
+
+.mp-cinema-buy {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-left: clamp(16px, 2.4vw, 32px);
+  border-left: 1px solid var(--mp-line);
+}
+
+.mp-cinema-controls {
+  width: var(--mp-wrap);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  z-index: 4;
+}
+
+.mp-cinema-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--mp-line-strong);
+  background: transparent;
+  color: var(--mp-ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  transition: background 0.2s var(--mp-ease), color 0.2s var(--mp-ease), border-color 0.2s var(--mp-ease);
+}
+
+.mp-cinema-arrow:hover {
+  background: var(--mp-accent);
+  border-color: var(--mp-accent);
+  color: #050505;
+}
+
+.mp-cinema-counter {
+  font-family: var(--mp-font-sans);
+  font-size: var(--mp-text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--mp-ink-muted);
+}
+
+/* Dock flutuante de compra durante toda a rolagem */
+.mp-dossier-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translate3d(-50%, 120%, 0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 150;
+  width: min(860px, calc(100% - 28px));
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform 0.42s var(--mp-ease), opacity 0.35s var(--mp-ease);
+}
+
+.mp-dossier-dock.is-visible {
+  transform: translate3d(-50%, 0, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mp-dock-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 8px;
+}
+
+.mp-dock-meta strong {
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--mp-ink);
+}
+
+.mp-dock-meta span {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--mp-ink-muted);
+}
+
+.mp-dock-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mp-dock-link {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--mp-line-strong);
+  font-family: var(--mp-font-display);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--mp-ink);
+  white-space: nowrap;
+  transition: background 0.2s var(--mp-ease), color 0.2s var(--mp-ease), border-color 0.2s var(--mp-ease);
+}
+
+.mp-dock-link:hover,
+.mp-dock-link.is-primary {
+  background: var(--mp-accent);
+  border-color: var(--mp-accent);
+  color: #050505;
+}
+
+.mp-dock-link.is-primary:hover {
+  background: var(--mp-accent-hover);
+}
+
+@media (max-width: 1020px) {
+  .mp-dossier-cinema {
+    height: auto;
+  }
+  .mp-cinema-sticky {
+    position: relative;
+    height: auto;
+    min-height: auto;
+    padding: 72px 20px;
+    gap: 36px;
+  }
+  .mp-cinema-viewport {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .mp-cinema-slide,
+  .mp-cinema-slide.is-past {
+    position: relative;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--mp-line);
+  }
+  .mp-cinema-bg-word,
+  .mp-cinema-controls,
+  .mp-cinema-nav {
+    display: none;
+  }
+  .mp-cinema-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .mp-cinema-cover {
+    order: -1;
+  }
+  .mp-cinema-cover img {
+    max-height: 280px;
+    transform: none;
+  }
+  .mp-cinema-buy {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .mp-dossier-dock {
+    border-radius: 16px;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 14px;
+    bottom: 12px;
+  }
+  .mp-dock-meta {
+    padding-left: 0;
+    text-align: center;
+  }
+  .mp-dock-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .mp-dock-link {
+    text-align: center;
+  }
+}

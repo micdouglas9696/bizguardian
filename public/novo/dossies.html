@@ -74,66 +74,105 @@
       </div>
     </div>
 
-    <section class="mp-section" id="escolha">
-      <div class="mp-wrap reveal">
-        <div class="mp-section-head is-centered is-two-lines">
+    <section class="mp-dossier-cinema" id="escolha" aria-label="Apresentação dos Dossiês">
+      <div class="mp-cinema-sticky">
+        <div class="mp-cinema-head">
           <h2>DOIS CAMINHOS,<span class="mp-highlight">O MESMO RIGOR.</span></h2>
-          <p>Conteúdo direto ao ponto, com checklists, planilhas e videoaulas complementares gravadas por Marinho Ponci.</p>
+          <div class="mp-cinema-nav" aria-label="Alternar Dossiê">
+            <button class="mp-cinema-pill is-active" type="button" data-cinema-target="0">Futuro Franqueado</button>
+            <button class="mp-cinema-pill" type="button" data-cinema-target="1">Futuro Franqueador</button>
+          </div>
         </div>
 
-        <div class="mp-dossier-showcase-grid stagger-group">
-          <article class="mp-dossier-panel reveal">
-            <div>
-              <div class="mp-dossier-stage">
+        <div class="mp-cinema-viewport">
+          <!-- SLIDE 0: FUTURO FRANQUEADO -->
+          <article class="mp-cinema-slide is-active" data-slide="0">
+            <div class="mp-cinema-bg-word" aria-hidden="true">FRANQUEADO</div>
+            <div class="mp-cinema-grid">
+              <div class="mp-cinema-info">
+                <p class="mp-dossier-role">Para quem quer investir</p>
+                <h3>Dossiê do Futuro Franqueado</h3>
+                <p class="mp-dossier-desc">A verdade que ninguém te conta antes de assinar a COF e investir suas economias. Aprenda a auditar marcas, avaliar o ponto e calcular o capital de giro real.</p>
+                <ul class="mp-dossier-features">
+                  <li>6 módulos completos em vídeo e material escrito</li>
+                  <li>Checklist de auditoria de COF e contratos</li>
+                  <li>Planilha de capital de giro e payback real</li>
+                  <li>Garantia incondicional de 15 dias</li>
+                </ul>
+              </div>
+
+              <div class="mp-cinema-cover">
                 <img src="/capa%20ebook%20docie.png" alt="Capa do Dossiê do Futuro Franqueado" loading="lazy">
               </div>
-              <p class="mp-dossier-role">Para quem quer investir</p>
-              <h3>Dossiê do Futuro Franqueado</h3>
-              <p class="mp-dossier-desc">A verdade que ninguém te conta antes de assinar a COF e investir suas economias. Aprenda a auditar marcas, avaliar o ponto e calcular o capital de giro real.</p>
-              <ul class="mp-dossier-features">
-                <li>6 módulos completos em vídeo e material escrito</li>
-                <li>Checklist de auditoria de COF e contratos</li>
-                <li>Planilha de capital de giro e payback real</li>
-                <li>Garantia incondicional de 15 dias</li>
-              </ul>
-            </div>
-            <div class="mp-dossier-purchase">
-              <div class="mp-dossier-price">
-                <span class="mp-price-old">De <s>R$ 1.779,00</s> por</span>
-                <div class="mp-price-now"><strong>R$ 247,00</strong><span>à vista no cartão</span></div>
-                <span class="mp-price-note">Checkout seguro via Stripe · Acesso imediato</span>
+
+              <div class="mp-cinema-buy">
+                <div class="mp-dossier-price">
+                  <span class="mp-price-old">De <s>R$ 1.779,00</s> por</span>
+                  <div class="mp-price-now"><strong>R$ 247,00</strong><span>à vista no cartão</span></div>
+                  <span class="mp-price-note">Checkout seguro via Stripe · Acesso imediato</span>
+                </div>
+                <a class="mp-btn mp-btn-pulse" href="dossie-franqueado.html">
+                  <span>Comprar Dossiê Franqueado</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
               </div>
-              <a class="mp-btn" href="dossie-franqueado.html">Acessar Dossiê do Franqueado</a>
             </div>
           </article>
 
-          <article class="mp-dossier-panel reveal">
-            <div>
-              <div class="mp-dossier-stage">
+          <!-- SLIDE 1: FUTURO FRANQUEADOR -->
+          <article class="mp-cinema-slide" data-slide="1">
+            <div class="mp-cinema-bg-word" aria-hidden="true">FRANQUEADOR</div>
+            <div class="mp-cinema-grid">
+              <div class="mp-cinema-info">
+                <p class="mp-dossier-role">Para donos de negócios</p>
+                <h3>Dossiê do Futuro Franqueador</h3>
+                <p class="mp-dossier-desc">A verdade sobre franquear sua marca antes de dar o primeiro passo. Como formatar manuais, precificar royalties sustentáveis e selecionar franqueados com perfil de sócio.</p>
+                <ul class="mp-dossier-features">
+                  <li>6 módulos estratégicos de franqueabilidade</li>
+                  <li>Roteiro de formatação de COF e manuais</li>
+                  <li>Calculadora de royalties e fundo de propaganda</li>
+                  <li>Garantia incondicional de 15 dias</li>
+                </ul>
+              </div>
+
+              <div class="mp-cinema-cover">
                 <img src="/capa_franqueador.png" alt="Capa do Dossiê do Futuro Franqueador" loading="lazy">
               </div>
-              <p class="mp-dossier-role">Para donos de negócios</p>
-              <h3>Dossiê do Futuro Franqueador</h3>
-              <p class="mp-dossier-desc">A verdade sobre franquear sua marca antes de dar o primeiro passo. Como formatar manuais, precificar royalties sustentáveis e selecionar franqueados com perfil de sócio.</p>
-              <ul class="mp-dossier-features">
-                <li>6 módulos estratégicos de franqueabilidade</li>
-                <li>Roteiro de formatação de COF e manuais</li>
-                <li>Calculadora de royalties e fundo de propaganda</li>
-                <li>Garantia incondicional de 15 dias</li>
-              </ul>
-            </div>
-            <div class="mp-dossier-purchase">
-              <div class="mp-dossier-price">
-                <span class="mp-price-old">De <s>R$ 1.879,00</s> por</span>
-                <div class="mp-price-now"><strong>R$ 247,00</strong><span>à vista no cartão</span></div>
-                <span class="mp-price-note">Checkout seguro via Stripe · Acesso imediato</span>
+
+              <div class="mp-cinema-buy">
+                <div class="mp-dossier-price">
+                  <span class="mp-price-old">De <s>R$ 1.879,00</s> por</span>
+                  <div class="mp-price-now"><strong>R$ 247,00</strong><span>à vista no cartão</span></div>
+                  <span class="mp-price-note">Checkout seguro via Stripe · Acesso imediato</span>
+                </div>
+                <a class="mp-btn mp-btn-pulse" href="dossie-franqueador.html">
+                  <span>Comprar Dossiê Franqueador</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
               </div>
-              <a class="mp-btn" href="dossie-franqueador.html">Acessar Dossiê do Franqueador</a>
             </div>
           </article>
+        </div>
+
+        <div class="mp-cinema-controls" aria-label="Controle de slides">
+          <button class="mp-cinema-arrow" type="button" data-cinema-step="-1" aria-label="Dossiê anterior">↑</button>
+          <span class="mp-cinema-counter" id="mp-cinema-counter">01 / 02</span>
+          <button class="mp-cinema-arrow" type="button" data-cinema-step="1" aria-label="Próximo Dossiê">↓</button>
         </div>
       </div>
     </section>
+
+    <!-- DOCK FIXO DE COMPRA AO ROLAR A PÁGINA -->
+    <div class="mp-dossier-dock" id="mp-dossier-dock" aria-label="Acesso rápido para compra dos Dossiês">
+      <div class="mp-dock-meta">
+        <strong id="mp-dock-title">Dossiês de Franquias</strong>
+        <span>R$ 247,00 · Acesso imediato · 15 dias de garantia</span>
+      </div>
+      <div class="mp-dock-actions">
+        <a class="mp-dock-link" href="dossie-franqueado.html">Franqueado →</a>
+        <a class="mp-dock-link is-primary" href="dossie-franqueador.html">Franqueador →</a>
+      </div>
+    </div>
 
     <section class="mp-section mp-section-alt" id="autor">
       <div class="mp-wrap mp-about-grid">
