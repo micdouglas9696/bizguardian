@@ -1271,30 +1271,30 @@
       let capY = 18;
 
       if (isMobile) {
-        // Mobile: entrada surpresa (nasce menor e invisível -> preenche 100% sem cortar -> CTA aparece depois -> recua)
-        if (p < 0.36) {
-          const t = p / 0.36;
+        // Mobile: logo surge primeiro (0 -> 0.42) com CTA 100% oculta; CTA só aparece depois da logo pronta (0.42 -> 0.78)
+        if (p < 0.42) {
+          const t = p / 0.42;
           const ease = 1 - Math.pow(1 - t, 3);
           scale = 0.68 + ease * 0.32;
           op = ease;
-          y = (1 - ease) * 28;
+          y = (1 - ease) * 24;
           capOp = 0;
-          capY = 22;
-        } else if (p < 0.72) {
-          const t = (p - 0.36) / 0.36;
+          capY = 20;
+        } else if (p < 0.78) {
+          const t = (p - 0.42) / 0.36;
           scale = 1.0;
           op = 1;
           y = 0;
-          const ctaEase = Math.min(1, t / 0.45);
+          const ctaEase = 1 - Math.pow(1 - Math.min(1, t / 0.45), 3);
           capOp = ctaEase;
           capY = (1 - ctaEase) * 16;
         } else {
-          const t = (p - 0.72) / 0.28;
+          const t = (p - 0.78) / 0.22;
           const ease = t * t;
-          scale = 1.0 - ease * 0.22;
+          scale = 1.0 - ease * 0.18;
           op = Math.max(0, 1 - ease * 1.15);
-          y = -ease * 30;
-          capOp = Math.max(0, 1 - t * 1.7);
+          y = -ease * 24;
+          capOp = Math.max(0, 1 - t * 1.8);
           capY = -t * 10;
         }
       } else if (p < 0.32) {
