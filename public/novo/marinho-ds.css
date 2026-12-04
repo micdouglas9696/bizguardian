@@ -6999,3 +6999,80 @@ p {
     z-index: 2;
   }
 }
+
+
+/* =========================================================================
+   36. IDENTIDADE RETA (ZERO BORDAS ARREDONDADAS) + HERO VIVO + DOSSIÊS TOQUE
+   ========================================================================= */
+/* Remove bordas arredondadas dos cards, palcos e imagens (identidade brutalista editorial) */
+.mp-sol-entry,
+.mp-sol-entry-media,
+.mp-article-canvas,
+.mp-article-edition,
+.mp-help-row,
+.mp-testimonial,
+.mp-mock-form,
+.mp-dossier-panel,
+.mp-dossier-card {
+  border-radius: 0 !important;
+}
+
+.mp-article-word.is-touched {
+  filter: drop-shadow(0 0 26px rgba(28, 242, 139, 0.32));
+}
+
+@keyframes mpHeroAmbient {
+  0% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+    filter: grayscale(100%) contrast(1.08) brightness(0.92);
+  }
+  50% {
+    transform: scale(1.055) translate3d(0, -6px, 0);
+    filter: grayscale(100%) contrast(1.14) brightness(0.98);
+  }
+  100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+    filter: grayscale(100%) contrast(1.08) brightness(0.92);
+  }
+}
+
+@media (max-width: 960px) {
+  /* Hero mobile: volta full-bleed limpo (sem cortes nas bordas) com movimento contínuo estilo hover */
+  .mp-hero-photo {
+    position: static;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    transform: none;
+    animation: mpHeroAmbient 11s ease-in-out infinite;
+  }
+
+  .mp-hero-vignette {
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.08) 28%, rgba(0, 0, 0, 0.06) 62%, rgba(0, 0, 0, 0.78) 100%);
+  }
+
+  /* Dossiês mobile: remove a barra divisória horizontal e começa branco (só colore no toque) */
+  .mp-article-aside {
+    border-top: 0;
+    padding-top: 4px;
+  }
+
+  .mp-article-masthead.is-inview .mp-article-word {
+    background-position: 100% 0;
+    filter: none;
+  }
+
+  .mp-article-word.is-touched {
+    filter: drop-shadow(0 0 26px rgba(28, 242, 139, 0.32));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-hero-photo {
+    animation: none;
+  }
+}

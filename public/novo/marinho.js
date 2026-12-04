@@ -1367,15 +1367,37 @@
     entries.forEach((entry) => solObs.observe(entry));
   }
 
-  const masthead = document.querySelector('.mp-article-masthead');
-  if (masthead) {
-    const mastObs = new IntersectionObserver((items) => {
-      items.forEach((item) => {
-        if (window.innerWidth <= 960) {
-          masthead.classList.toggle('is-inview', item.isIntersecting);
-        }
-      });
-    }, { threshold: 0.45 });
-    mastObs.observe(masthead);
+  // 2. No mobile, DOSSIÊS começa branco e colore de verde ao tocar ou deslizar o dedo sobre o título
+  const word = document.querySelector('.mp-article-word');
+  if (word) {
+    let resetTimer;
+    const setFillFromX = (clientX) => {
+      const rect = word.getBoundingClientRect();
+      const ratio = Math.min(Math.max((clientX - rect.left) / Math.max(1, rect.width), 0), 1);
+      const pos = (100 - ratio * 100).toFixed(1);
+      word.style.backgroundPosition = `${pos}% 0`;
+      word.classList.add('is-touched');
+      clearTimeout(resetTimer);
+    };
+
+    word.addEventListener('touchstart', (e) => {
+      if (e.touches[0]) {
+        word.style.backgroundPosition = '0% 0`;
+        word.classList.add('is-touched');
+        clearTimeout(resetTimer);
+      }
+    }, { passive: true });
+
+    word.addEventListener('touchmove', (e) => {
+      if (e.touches[0]) setFillFromX(e.touches[0].clientX);
+    }, { passive: true });
+
+    word.addEventListener('touchend', () => {
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        word.style.backgroundPosition = '';
+        word.classList.remove('is-touched');
+      }, 1400);
+    }, { passive: true });
   }
 })();
