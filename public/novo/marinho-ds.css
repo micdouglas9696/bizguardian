@@ -4978,3 +4978,147 @@ button:focus-visible {
     transform: none !important;
   }
 }
+
+
+/* =========================================================================
+   27. REFINAMENTO PORTAL UP.INTELLIG3NCE (MARINHO + GLOBO + 3D UP + LOGO OFICIAL)
+   ========================================================================= */
+.mp-up-immersion {
+  height: 290vh;
+}
+
+.mp-up-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.mp-up-bg-marinho {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  filter: grayscale(100%) contrast(1.18) brightness(0.46);
+  opacity: 0.65;
+  transform: scale(1.04);
+}
+
+.mp-up-bg-globe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: screen;
+  opacity: 0.42;
+  filter: saturate(1.15) contrast(1.1);
+}
+
+.mp-up-bg-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 64% at 50% 50%, rgba(3, 3, 3, 0.25) 0%, rgba(3, 3, 3, 0.84) 72%, #030303 100%),
+    linear-gradient(180deg, #050505 0%, transparent 18%, transparent 82%, #050505 100%);
+}
+
+.mp-up-stage {
+  position: relative;
+  z-index: 2;
+  width: min(1040px, calc(100% - 48px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.mp-up-3d-hero {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150px;
+  height: 150px;
+  margin-left: -75px;
+  margin-top: -95px;
+  display: grid;
+  place-items: center;
+  perspective: 720px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.mp-up-3d-hero-rotor {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.mp-up-3d-slice {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.mp-up-3d-slice.s1 { transform: translateZ(-12px); filter: brightness(0.28); opacity: 0.72; }
+.mp-up-3d-slice.s2 { transform: translateZ(-7px); filter: brightness(0.45); opacity: 0.82; }
+.mp-up-3d-slice.s3 { transform: translateZ(-2px); filter: brightness(0.65); opacity: 0.9; }
+.mp-up-3d-slice.s4 { transform: translateZ(3px); filter: brightness(0.82); opacity: 0.95; }
+.mp-up-3d-slice.s5 { transform: translateZ(8px); filter: brightness(0.95); opacity: 0.98; }
+.mp-up-3d-slice.s6 {
+  transform: translateZ(13px);
+  filter: drop-shadow(0 0 28px rgba(28, 242, 139, 0.58));
+}
+
+.mp-up-logo-lockup {
+  position: relative;
+  width: min(860px, 88vw);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity, filter;
+}
+
+.mp-up-official-logo {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 12px 44px rgba(28, 242, 139, 0.22));
+  transition: transform 0.45s var(--mp-ease), filter 0.45s var(--mp-ease);
+}
+
+.mp-up-stage:hover .mp-up-official-logo {
+  transform: scale(1.03);
+  filter: drop-shadow(0 14px 56px rgba(28, 242, 139, 0.42));
+}
+
+@media (max-width: 960px) {
+  .mp-up-3d-hero {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin: 0 0 12px;
+    width: 96px;
+    height: 96px;
+  }
+  .mp-up-3d-hero-rotor {
+    width: 84px;
+    height: 84px;
+  }
+  .mp-up-logo-lockup {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

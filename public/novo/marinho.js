@@ -1093,3 +1093,140 @@
   window.addEventListener('resize', updatePortal, { passive: true });
   updatePortal();
 })();
+
+
+/* =========================================================================
+   3.15 PORTAL 3D UP -> LOGO OFICIAL UP.INTELLIG3NCE (SCROLL SCRUB)
+   ========================================================================= */
+(() => {
+  const immersion = document.getElementById('up-intelligence');
+  const hero3d = document.getElementById('mp-up-3d-hero');
+  const rotor = document.getElementById('mp-up-3d-hero-rotor');
+  const lockup = document.getElementById('mp-up-logo-lockup');
+  const caption = document.getElementById('mp-up-caption');
+  const backdrop = document.getElementById('mp-up-backdrop');
+  const ambient = document.getElementById('mp-up-ambient');
+  if (!immersion || !hero3d || !lockup) return;
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches) {
+    hero3d.style.opacity = '0';
+    lockup.style.opacity = '1';
+    if (caption) caption.style.opacity = '1';
+    return;
+  }
+
+  let raf = false;
+  const update = () => {
+    if (raf) return;
+    raf = true;
+    requestAnimationFrame(() => {
+      if (window.innerWidth <= 960) {
+        hero3d.style.opacity = '1';
+        hero3d.style.transform = '';
+        lockup.style.opacity = '1';
+        lockup.style.transform = '';
+        if (caption) {
+          caption.style.opacity = '1';
+          caption.style.transform = 'none';
+        }
+        raf = false;
+        return;
+      }
+
+      const rect = immersion.getBoundingClientRect();
+      const runnable = Math.max(1, immersion.offsetHeight - window.innerHeight);
+      const p = Math.min(Math.max(-rect.top / runnable, 0), 1);
+
+      // Fase 1 (0.00 -> 0.34): Ícone Up 3D abre girando no centro
+      // Fase 2 (0.28 -> 0.72): Up 3D cede espaço para a Logo Oficial Up.INTELLIG3NCE nítida
+      // Fase 3 (0.72 -> 1.00): Logo Oficial encolhe e recua abrindo para os Dossiês
+      let upOp = 0;
+      let upScale = 1;
+      let upRotY = 0;
+      let upRotX = 8;
+      let upY = 0;
+
+      if (p < 0.24) {
+        const t = p / 0.24;
+        const ease = 1 - Math.pow(1 - t, 3);
+        upOp = 0.2 + ease * 0.8;
+        upScale = 1.9 - ease * 0.85;
+        upRotY = -65 + ease * 65;
+        upRotX = 16 - ease * 8;
+      } else if (p < 0.42) {
+        const t = (p - 0.24) / 0.18;
+        upOp = Math.max(0, 1 - t * 1.15);
+        upScale = 1.05 - t * 0.35;
+        upRotY = t * 95;
+        upY = -t * 36;
+      } else {
+        upOp = 0;
+      }
+
+      let logoOp = 0;
+      let logoScale = 1;
+      let logoY = 0;
+      let capOp = 0;
+      let capY = 18;
+
+      if (p < 0.26) {
+        logoOp = 0;
+        logoScale = 1.28;
+        logoY = 24;
+      } else if (p < 0.46) {
+        const t = (p - 0.26) / 0.20;
+        const ease = 1 - Math.pow(1 - t, 3);
+        logoOp = ease;
+        logoScale = 1.24 - ease * 0.24;
+        logoY = (1 - ease) * 22;
+        capOp = Math.max(0, (t - 0.35) / 0.65);
+        capY = (1 - capOp) * 16;
+      } else if (p < 0.72) {
+        const t = (p - 0.46) / 0.26;
+        logoOp = 1;
+        logoScale = 1.0 - t * 0.04;
+        logoY = 0;
+        capOp = 1;
+        capY = 0;
+      } else {
+        const t = (p - 0.72) / 0.28;
+        const ease = t * t;
+        logoOp = Math.max(0, 1 - ease * 1.18);
+        logoScale = 0.96 - ease * 0.38;
+        logoY = -ease * 44;
+        capOp = Math.max(0, 1 - t * 1.9);
+        capY = -t * 14;
+      }
+
+      hero3d.style.opacity = upOp.toFixed(3);
+      hero3d.style.transform = `translate3d(0, ${upY.toFixed(1)}px, 0) scale(${upScale.toFixed(3)})`;
+      if (rotor) {
+        rotor.style.transform = `rotateY(${upRotY.toFixed(1)}deg) rotateX(${upRotX.toFixed(1)}deg)`;
+      }
+
+      lockup.style.opacity = logoOp.toFixed(3);
+      lockup.style.transform = `translate3d(0, ${logoY.toFixed(1)}px, 0) scale(${logoScale.toFixed(3)})`;
+
+      if (caption) {
+        caption.style.opacity = capOp.toFixed(3);
+        caption.style.transform = `translate3d(0, ${capY.toFixed(1)}px, 0)`;
+      }
+
+      const bgOp = p < 0.75 ? Math.min(1, 0.35 + p * 1.2) : Math.max(0, 1 - ((p - 0.75) / 0.25) * 1.1);
+      if (backdrop) {
+        backdrop.style.opacity = bgOp.toFixed(3);
+        backdrop.style.transform = `scale(${(1.06 - p * 0.06).toFixed(3)})`;
+      }
+      if (ambient) {
+        ambient.style.opacity = (bgOp * 0.9).toFixed(3);
+      }
+
+      raf = false;
+    });
+  };
+
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+  update();
+})();
