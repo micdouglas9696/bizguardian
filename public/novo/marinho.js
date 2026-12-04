@@ -1233,7 +1233,7 @@
 
 
 /* =========================================================================
-   3.16 PORTAL VÍDEO NA LOGO OFICIAL (SCROLL SCRUB)
+   3.16 PORTAL VÍDEO NA LOGO OFICIAL (SCROLL SCRUB — DESKTOP + MOBILE)
    ========================================================================= */
 (() => {
   const immersion = document.getElementById('up-intelligence');
@@ -1256,20 +1256,13 @@
     if (raf) return;
     raf = true;
     requestAnimationFrame(() => {
-      if (window.innerWidth <= 960) {
-        maskBox.style.transform = '';
-        maskBox.style.opacity = '1';
-        if (caption) {
-          caption.style.opacity = '1';
-          caption.style.transform = 'none';
-        }
-        raf = false;
-        return;
-      }
-
+      const isMobile = window.innerWidth <= 960;
       const rect = immersion.getBoundingClientRect();
       const runnable = Math.max(1, immersion.offsetHeight - window.innerHeight);
       const p = Math.min(Math.max(-rect.top / runnable, 0), 1);
+
+      const startScale = isMobile ? 1.55 : 2.15;
+      const endDrop = isMobile ? 0.32 : 0.42;
 
       let scale = 1;
       let op = 1;
@@ -1277,32 +1270,29 @@
       let capOp = 0;
       let capY = 18;
 
-      if (p < 0.34) {
-        // Abre vindo de perto (2.15 -> 1.0)
-        const t = p / 0.34;
+      if (p < 0.32) {
+        const t = p / 0.32;
         const ease = 1 - Math.pow(1 - t, 3);
-        scale = 2.15 - ease * 1.15;
-        op = 0.15 + ease * 0.85;
-        y = (1 - ease) * 20;
-        capOp = Math.max(0, (t - 0.5) / 0.5);
-        capY = (1 - capOp) * 16;
-      } else if (p < 0.68) {
-        // Pausa imersiva dominando a tela
-        const t = (p - 0.34) / 0.34;
-        scale = 1.0 - t * 0.04;
+        scale = startScale - ease * (startScale - 1.0);
+        op = 0.2 + ease * 0.8;
+        y = (1 - ease) * 18;
+        capOp = Math.max(0, (t - 0.45) / 0.55);
+        capY = (1 - capOp) * 14;
+      } else if (p < 0.66) {
+        const t = (p - 0.32) / 0.34;
+        scale = 1.0 - t * 0.03;
         op = 1;
         y = 0;
         capOp = 1;
         capY = 0;
       } else {
-        // Encolhe e recua revelando a próxima seção (Dossiês)
-        const t = (p - 0.68) / 0.32;
+        const t = (p - 0.66) / 0.34;
         const ease = t * t;
-        scale = 0.96 - ease * 0.42;
+        scale = 0.97 - ease * endDrop;
         op = Math.max(0, 1 - ease * 1.15);
-        y = -ease * 44;
+        y = -ease * 38;
         capOp = Math.max(0, 1 - t * 1.85);
-        capY = -t * 14;
+        capY = -t * 12;
       }
 
       maskBox.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
@@ -1313,7 +1303,7 @@
         caption.style.transform = `translate3d(0, ${capY.toFixed(1)}px, 0)`;
       }
       if (techBg) {
-        const bgOp = p < 0.72 ? Math.min(1, 0.4 + p * 1.1) : Math.max(0, 1 - ((p - 0.72) / 0.28) * 1.1);
+        const bgOp = p < 0.72 ? Math.min(1, 0.45 + p * 1.1) : Math.max(0, 1 - ((p - 0.72) / 0.28) * 1.1);
         techBg.style.opacity = bgOp.toFixed(3);
       }
 
@@ -1324,4 +1314,41 @@
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update, { passive: true });
   update();
+})();
+
+/* =========================================================================
+   3.17 ANIMAÇÕES MOBILE POR SCROLL (#solucoes crossfade + DOSSIÊS fill verde)
+   ========================================================================= */
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches || !('IntersectionObserver' in window)) return;
+
+  const solSection = document.getElementById('solucoes');
+  if (solSection) {
+    const entries = Array.from(solSection.querySelectorAll('.mp-sol-entry'));
+    const bgs = Array.from(solSection.querySelectorAll('.mp-sol-bg'));
+    const solObs = new IntersectionObserver((items) => {
+      if (window.innerWidth > 960) return;
+      items.forEach((item) => {
+        if (item.isIntersecting) {
+          const key = item.target.dataset.solTarget;
+          entries.forEach((el) => el.classList.toggle('is-active', el.dataset.solTarget === key));
+          bgs.forEach((img) => img.classList.toggle('is-active', img.dataset.solBg === key));
+        }
+      });
+    }, { threshold: 0.55 });
+    entries.forEach((entry) => solObs.observe(entry));
+  }
+
+  const masthead = document.querySelector('.mp-article-masthead');
+  if (masthead) {
+    const mastObs = new IntersectionObserver((items) => {
+      items.forEach((item) => {
+        if (window.innerWidth <= 960) {
+          masthead.classList.toggle('is-inview', item.isIntersecting);
+        }
+      });
+    }, { threshold: 0.45 });
+    mastObs.observe(masthead);
+  }
 })();

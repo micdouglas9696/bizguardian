@@ -6231,3 +6231,387 @@ button:focus-visible {
     transition: none;
   }
 }
+
+
+/* =========================================================================
+   33. REFATORAÇÃO MOBILE COMPLETA (<= 960px — ANIMAÇÕES + PROPORÇÃO)
+   ========================================================================= */
+/* Mantém position: sticky funcionando no iOS Safari e Chrome Mobile sem overflow horizontal */
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 960px) {
+  :root {
+    --mp-wrap: calc(100% - 36px);
+  }
+
+  /* Espaçamento vertical equilibrado no mobile */
+  .mp-section {
+    padding: 64px 0;
+  }
+
+  /* Header mobile confortável ao toque */
+  .mp-header {
+    padding: 16px 18px;
+  }
+
+  .mp-header.is-scrolled {
+    padding: 12px 18px;
+  }
+
+  .mp-header-right {
+    gap: 16px;
+  }
+
+  .mp-nav-mobile-link,
+  .mp-menu-btn {
+    padding: 8px 2px;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Hero mobile: CTAs limpos em 1 linha sem quebrar feio */
+  .mp-hero-stage {
+    padding: 78px 18px max(26px, env(safe-area-inset-bottom));
+  }
+
+  .mp-hero-mobile-title {
+    font-size: clamp(2.2rem, 11vw, 3.25rem);
+    line-height: 0.9;
+  }
+
+  .mp-hero-footer {
+    row-gap: 18px;
+    column-gap: 12px;
+  }
+
+  .mp-hero-serif-cta {
+    font-size: clamp(1.15rem, 5vw, 1.45rem);
+    white-space: nowrap;
+  }
+
+  /* Sobre Marinho: proporção limpa e tipografia firme */
+  .mp-about-portrait {
+    max-width: 300px;
+  }
+
+  .mp-about-copy h2 {
+    font-size: clamp(1.75rem, 7.6vw, 2.35rem);
+    line-height: 1;
+    margin-bottom: 18px;
+  }
+
+  .mp-about-copy p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* #solucoes: 2 linhas exatas + cards cinematográficos com crossfade ativo no scroll */
+  .mp-sol-cinema {
+    padding: 72px 0;
+    min-height: auto;
+  }
+
+  .mp-sol-cinema-grid {
+    gap: 28px;
+  }
+
+  .mp-sol-cinema-head h2 {
+    font-size: clamp(1.75rem, 7.8vw, 2.5rem);
+    line-height: 0.98;
+    margin-bottom: 12px;
+  }
+
+  .mp-sol-cinema-head p {
+    font-size: 1rem;
+  }
+
+  .mp-sol-entry {
+    padding: 24px 0;
+  }
+
+  .mp-sol-entry h3 {
+    font-size: clamp(1.75rem, 7.5vw, 2.35rem);
+    color: rgba(245, 245, 240, 0.72);
+    transform: none !important;
+  }
+
+  .mp-sol-entry.is-active h3 {
+    color: var(--mp-accent);
+  }
+
+  .mp-sol-entry-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+
+  .mp-sol-entry-body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 14px;
+  }
+
+  .mp-sol-entry-inner {
+    gap: 16px;
+  }
+
+  .mp-sol-entry-inner p {
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  .mp-sol-entry-media {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+  }
+
+  /* #up-intelligence: ATIVA a animação imersiva sticky scroll-scrub no mobile */
+  .mp-up-immersion {
+    height: 155svh;
+    padding: 0;
+    background: #030303;
+  }
+
+  .mp-up-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    width: 100%;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+
+  .mp-up-stage {
+    width: calc(100% - 32px);
+    gap: 20px;
+    padding: 0;
+  }
+
+  .mp-up-video-mask {
+    width: 90vw;
+    max-width: 440px;
+    aspect-ratio: 6 / 1;
+  }
+
+  .mp-up-caption {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    font-size: 0.98rem;
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  /* #dossies: Masthead editorial + preenchimento verde ao entrar na tela + mockups 3D */
+  .mp-dossies-article {
+    padding: 68px 0 76px;
+  }
+
+  .mp-article-masthead {
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .mp-article-word {
+    font-size: clamp(3.15rem, 15.5vw, 4.75rem);
+    line-height: 0.98;
+    padding-top: 0.14em;
+  }
+
+  .mp-article-masthead.is-inview .mp-article-word {
+    background-position: 0% 0;
+    filter: drop-shadow(0 0 24px rgba(28, 242, 139, 0.24));
+  }
+
+  .mp-article-aside {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    padding-left: 0;
+    padding-top: 16px;
+    gap: 14px;
+  }
+
+  .mp-article-lead {
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+
+  .mp-article-lead br {
+    display: none;
+  }
+
+  .mp-article-cta-link {
+    font-size: 1rem;
+  }
+
+  .mp-article-canvas {
+    border-radius: 16px;
+  }
+
+  .mp-article-edition {
+    padding: 24px 20px 24px;
+  }
+
+  .mp-article-edition-stage {
+    padding: 22px 0 32px;
+  }
+
+  .mp-mockup-book {
+    height: 224px;
+  }
+
+  .mp-mockup-book.is-png-edition img {
+    height: 230px;
+  }
+
+  .mp-mockup-shadow {
+    bottom: 18px;
+    width: 180px;
+  }
+
+  .mp-article-edition-foot {
+    padding-top: 18px;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .mp-article-edition-copy h3 {
+    font-size: 1.3rem;
+  }
+
+  .mp-article-edition-copy p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .mp-article-edition-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  /* #convergencia: alinhamento limpo com ícone 3D Up + botão pulsante largo */
+  .mp-section-head.is-centered h2 {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+    line-height: 0.98;
+  }
+
+  .mp-help-row {
+    padding: 24px 4px;
+    gap: 12px;
+  }
+
+  .mp-help-row:hover {
+    transform: none;
+    padding-left: 4px;
+  }
+
+  .mp-help-title-wrap {
+    gap: 14px;
+  }
+
+  .mp-up-3d {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+  }
+
+  .mp-up-3d-spin,
+  .mp-up-layer {
+    width: 32px;
+    height: 32px;
+  }
+
+  .mp-help-main h3 {
+    font-size: clamp(1.15rem, 5.2vw, 1.45rem);
+    line-height: 1.12;
+  }
+
+  .mp-help-main p {
+    font-size: 0.98rem;
+    line-height: 1.52;
+  }
+
+  .mp-help-action {
+    font-size: 1.05rem;
+    color: var(--mp-accent);
+    border-bottom-color: rgba(28, 242, 139, 0.45);
+  }
+
+  .mp-converge-bar.mp-cta-reveal {
+    margin-top: 36px;
+    padding-top: 30px;
+  }
+
+  .mp-converge-bar .mp-btn-pulse {
+    width: 100%;
+    max-width: 340px;
+    justify-content: center;
+  }
+
+  /* #depoimentos: carrossel touch fluido e retratos mais vivos no mobile */
+  .mp-testimonials-grid {
+    grid-auto-columns: 78%;
+    gap: 14px;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mp-testimonials-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mp-testimonial {
+    border-radius: 10px;
+  }
+
+  .mp-testimonial img {
+    filter: grayscale(35%) contrast(1.04) brightness(0.84);
+  }
+
+  /* #contato & Footer */
+  .mp-contact-copy h2 {
+    font-size: clamp(1.85rem, 8.2vw, 2.55rem);
+    line-height: 0.98;
+  }
+
+  .mp-mock-form {
+    padding: 24px 20px;
+    border-radius: 12px;
+  }
+
+  .mp-footer {
+    padding: 40px 0;
+  }
+
+  .mp-footer-inner {
+    gap: 20px;
+  }
+
+  .mp-footer-nav {
+    gap: 14px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @media (max-width: 960px) {
+    .mp-up-immersion {
+      height: auto;
+      padding: 84px 0;
+    }
+    .mp-up-sticky {
+      position: relative;
+      height: auto;
+    }
+    .mp-up-caption {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
