@@ -3048,14 +3048,14 @@ button:focus-visible {
   perspective: 1200px;
 }
 
-.mp-dossier-card.is-franqueado.reveal.animate {
+.mp-dossier-card.is-franqueado.reveal.animate:not(.visible) {
   opacity: 0;
   transform: translate3d(-28px, 24px, 0) rotateY(7deg) scale(0.97);
   transform-origin: left center;
   transition: opacity 0.82s var(--mp-ease), transform 0.92s var(--mp-ease);
 }
 
-.mp-dossier-card.is-franqueador.reveal.animate {
+.mp-dossier-card.is-franqueador.reveal.animate:not(.visible) {
   opacity: 0;
   transform: translate3d(28px, 24px, 0) rotateY(-7deg) scale(0.97);
   transform-origin: right center;
@@ -3085,9 +3085,149 @@ button:focus-visible {
     animation: none;
   }
   .mp-dossier-card.is-franqueado.reveal.animate,
-  .mp-dossier-card.is-franqueador.reveal.animate {
+  .mp-dossier-card.is-franqueador.reveal.animate:not(.visible) {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+
+/* =========================================================================
+   21. PALCO EDITORIAL SEM CAIXAS + ESCULTURA 3D UP (KHZ DARK MODE)
+   ========================================================================= */
+.mp-dossier-card.reveal.visible {
+  opacity: 1 !important;
+  transform: none;
+}
+
+.mp-eco-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+  border-top: 1px solid var(--mp-line);
+  border-bottom: 1px solid var(--mp-line);
+  margin-top: 16px;
+}
+
+.mp-eco-stage .mp-eco-panel {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 0;
+  border-radius: 0;
+  padding: clamp(36px, 4.6vw, 64px) clamp(20px, 3.2vw, 48px);
+  min-height: 320px;
+  transition: opacity 0.32s var(--mp-ease), transform 0.32s var(--mp-ease), background 0.32s var(--mp-ease);
+}
+
+.mp-eco-stage .mp-eco-panel:hover {
+  background: linear-gradient(180deg, rgba(28, 242, 139, 0.045) 0%, transparent 100%);
+  border-color: transparent;
+  transform: none;
+}
+
+.mp-eco-stage .mp-eco-panel[data-side="left"] {
+  padding-left: 0;
+}
+
+.mp-eco-stage .mp-eco-panel[data-side="right"] {
+  padding-right: 0;
+}
+
+.mp-eco-stage.is-hover-left .mp-eco-panel[data-side="right"],
+.mp-eco-stage.is-hover-right .mp-eco-panel[data-side="left"] {
+  opacity: 0.42 !important;
+}
+
+/* Eixo escultórico central com o Up em 3D real */
+.mp-eco-3d-hub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  position: relative;
+}
+
+.mp-eco-axis-line {
+  width: 1px;
+  flex: 1 1 auto;
+  min-height: 44px;
+  background: linear-gradient(180deg, transparent, var(--mp-line-strong), transparent);
+}
+
+.mp-eco-3d-emblem {
+  width: 88px;
+  height: 88px;
+  display: grid;
+  place-items: center;
+  perspective: 520px;
+  position: relative;
+}
+
+.mp-eco-3d-emblem::before {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(28, 242, 139, 0.24) 0%, transparent 70%);
+  pointer-events: none;
+  transition: transform 0.45s var(--mp-ease), opacity 0.45s var(--mp-ease);
+}
+
+.mp-eco-3d-rotor {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--eco-ry, -16deg)) rotateX(var(--eco-rx, 10deg));
+  transition: transform 0.65s var(--mp-ease);
+  will-change: transform;
+}
+
+.mp-eco-stage.is-hover-left .mp-eco-3d-rotor {
+  transform: rotateY(-34deg) rotateX(8deg) scale(1.1);
+}
+
+.mp-eco-stage.is-hover-right .mp-eco-3d-rotor {
+  transform: rotateY(34deg) rotateX(8deg) scale(1.1);
+}
+
+.mp-eco-3d-rotor .mp-up-layer {
+  width: 68px;
+  height: 68px;
+}
+
+.mp-eco-3d-rotor .mp-up-layer.is-d1 { transform: translateZ(-7.5px); filter: brightness(0.32); opacity: 0.72; }
+.mp-eco-3d-rotor .mp-up-layer.is-d2 { transform: translateZ(-4.5px); filter: brightness(0.48); opacity: 0.82; }
+.mp-eco-3d-rotor .mp-up-layer.is-d3 { transform: translateZ(-1.5px); filter: brightness(0.66); opacity: 0.9; }
+.mp-eco-3d-rotor .mp-up-layer.is-d4 { transform: translateZ(1.5px); filter: brightness(0.84); opacity: 0.95; }
+.mp-eco-3d-rotor .mp-up-layer.is-d5 { transform: translateZ(4.5px); filter: brightness(0.96); opacity: 0.98; }
+.mp-eco-3d-rotor .mp-up-layer.is-d6 {
+  transform: translateZ(7.5px);
+  filter: drop-shadow(0 0 18px rgba(28, 242, 139, 0.52));
+}
+
+@media (max-width: 960px) {
+  .mp-eco-stage {
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--mp-line);
+    border-bottom: 1px solid var(--mp-line);
+  }
+  .mp-eco-stage .mp-eco-panel {
+    padding: 36px 8px;
+    min-height: auto;
+  }
+  .mp-eco-3d-hub {
+    flex-direction: row;
+    padding: 12px 0;
+  }
+  .mp-eco-axis-line {
+    height: 1px;
+    width: auto;
+    min-height: 0;
+    background: linear-gradient(90deg, transparent, var(--mp-line-strong), transparent);
   }
 }

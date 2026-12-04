@@ -809,3 +809,38 @@
     eco.classList.remove('has-pointer');
   });
 })();
+
+
+/* =========================================================================
+   3.10 ESCULTURA 3D UP NO SCROLL (#solucoes)
+   ========================================================================= */
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches) return;
+
+  const eco = document.querySelector('#solucoes');
+  const emblem = document.getElementById('mp-eco-3d-emblem');
+  if (!eco || !emblem) return;
+
+  let raf = false;
+  const updateEmblem = () => {
+    if (raf) return;
+    raf = true;
+    requestAnimationFrame(() => {
+      const rect = eco.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (rect.bottom > 0 && rect.top < vh) {
+        const progress = Math.min(Math.max((vh - rect.top) / (vh + rect.height), 0), 1);
+        const ry = -32 + progress * 64;
+        const rx = 12 - progress * 16;
+        emblem.style.setProperty('--eco-ry', `${ry.toFixed(1)}deg`);
+        emblem.style.setProperty('--eco-rx', `${rx.toFixed(1)}deg`);
+      }
+      raf = false;
+    });
+  };
+
+  window.addEventListener('scroll', updateEmblem, { passive: true });
+  window.addEventListener('resize', updateEmblem, { passive: true });
+  updateEmblem();
+})();
