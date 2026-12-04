@@ -5877,3 +5877,78 @@ button:focus-visible {
     transition: none;
   }
 }
+
+
+/* =========================================================================
+   31. AJUSTES FINOS: SCROLL UP.INTELLIG3NCE + TIPOGRAFIA DOSSIÊS UNIFICADA
+   ========================================================================= */
+/* Encurta o curso do scroll da seção Up.INTELLIG3NCE para chegar rápido nos Dossiês */
+.mp-up-immersion {
+  height: 165vh;
+}
+
+/* Título DOSSIÊS na mesma tipografia bold uppercase do design system */
+.mp-article-word {
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(3.8rem, 11.4vw, 9.8rem);
+  line-height: 0.84;
+  letter-spacing: -0.048em;
+  color: var(--mp-ink);
+}
+
+/* Coluna lateral direita invertida e 100% harmônica com a tipografia do site */
+.mp-article-aside {
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  padding-left: clamp(20px, 2.4vw, 34px);
+  padding-top: 4px;
+  padding-bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.mp-article-lead {
+  margin: 0;
+  font-family: var(--mp-font-display);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--mp-ink);
+}
+
+.mp-article-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  font-family: var(--mp-font-sans);
+  font-size: var(--mp-text-body);
+  font-weight: 600;
+  color: var(--mp-accent);
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(28, 242, 139, 0.45);
+  transition: color 0.22s var(--mp-ease), border-color 0.22s var(--mp-ease);
+}
+
+.mp-article-cta-link span {
+  transition: transform 0.22s var(--mp-ease);
+}
+
+.mp-article-cta-link:hover {
+  color: var(--mp-accent-hover);
+  border-bottom-color: var(--mp-accent-hover);
+}
+
+.mp-article-cta-link:hover span {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 960px) {
+  .mp-article-word {
+    font-size: clamp(3.2rem, 15vw, 5.2rem);
+  }
+}
