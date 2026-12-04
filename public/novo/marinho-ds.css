@@ -699,10 +699,24 @@ button:focus-visible {
 
 .mp-about-portrait {
   position: relative;
-  overflow: visible;
+  overflow: hidden;
+  width: 100%;
+  max-width: 470px;
+  margin-inline: auto;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: var(--mp-bg);
+}
+
+.mp-about-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #050505 0%, transparent 16%, transparent 74%, #050505 100%),
+    linear-gradient(90deg, #050505 0%, transparent 16%, transparent 84%, #050505 100%);
 }
 
 .mp-about-portrait img {
@@ -710,9 +724,9 @@ button:focus-visible {
   max-width: 470px;
   height: auto;
   object-fit: contain;
-  filter: grayscale(100%) contrast(1.1);
-  mask-image: radial-gradient(ellipse 74% 72% at 50% 45%, #000 48%, transparent 98%);
-  -webkit-mask-image: radial-gradient(ellipse 74% 72% at 50% 45%, #000 48%, transparent 98%);
+  filter: grayscale(100%) contrast(1.16) brightness(0.95);
+  mask-image: radial-gradient(ellipse 58% 60% at 50% 44%, #000 34%, rgba(0, 0, 0, 0.7) 56%, rgba(0, 0, 0, 0.16) 76%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 58% 60% at 50% 44%, #000 34%, rgba(0, 0, 0, 0.7) 56%, rgba(0, 0, 0, 0.16) 76%, transparent 90%);
   transition: transform 0.9s var(--mp-ease), filter 0.6s ease;
 }
 
@@ -2251,4 +2265,292 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .mp-preloader { display: none; }
+}
+
+
+/* =========================================================================
+   17. PÁGINA DE DOSSIÊS (EDITORIAL DS v2)
+   ========================================================================= */
+.mp-subhero {
+  position: relative;
+  padding: clamp(136px, 16vh, 188px) 0 clamp(72px, 9vh, 112px);
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(28, 242, 139, 0.11) 0%, transparent 70%),
+    var(--mp-bg);
+  overflow: hidden;
+  text-align: center;
+}
+
+.mp-subhero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 1040px;
+  margin-inline: auto;
+}
+
+.mp-subhero h1 {
+  margin: 0;
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(2.5rem, 6.2vw, 5.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.048em;
+  color: var(--mp-ink);
+}
+
+.mp-subhero h1 .mp-highlight {
+  display: block;
+  color: var(--mp-accent);
+  margin-top: 6px;
+}
+
+.mp-subhero p {
+  margin: 0;
+  font-size: var(--mp-text-body);
+  line-height: 1.6;
+  color: var(--mp-ink-muted);
+  max-width: 56ch;
+}
+
+.mp-subhero-cta {
+  margin-top: 8px;
+}
+
+.mp-dossier-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.mp-dossier-panel {
+  background: var(--mp-bg-elevated);
+  border: 1px solid var(--mp-line);
+  border-radius: 12px;
+  padding: clamp(28px, 3.4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  transition: border-color 0.22s var(--mp-ease), transform 0.22s var(--mp-ease), background 0.22s var(--mp-ease);
+}
+
+.mp-dossier-panel:hover {
+  border-color: rgba(28, 242, 139, 0.45);
+  background: var(--mp-surface);
+  transform: translateY(-4px);
+}
+
+.mp-dossier-stage {
+  position: relative;
+  height: 300px;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(28, 242, 139, 0.12) 0%, transparent 68%),
+    #070707;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.mp-dossier-stage img {
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.75));
+  transition: transform 0.45s var(--mp-ease);
+}
+
+.mp-dossier-panel:hover .mp-dossier-stage img {
+  transform: scale(1.04) translateY(-4px);
+}
+
+.mp-dossier-role {
+  margin: 0 0 10px;
+  font-size: var(--mp-text-sm);
+  font-weight: 600;
+  color: var(--mp-accent);
+}
+
+.mp-dossier-panel h3 {
+  margin: 0 0 14px;
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  font-size: clamp(1.625rem, 2.3vw, 2.125rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--mp-ink);
+}
+
+.mp-dossier-desc {
+  margin: 0 0 24px;
+  font-size: var(--mp-text-body);
+  line-height: 1.6;
+  color: var(--mp-ink-muted);
+  max-width: 52ch;
+}
+
+.mp-dossier-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--mp-line);
+}
+
+.mp-dossier-features li {
+  position: relative;
+  padding: 13px 0 13px 24px;
+  border-bottom: 1px solid var(--mp-line);
+  font-size: var(--mp-text-body);
+  line-height: 1.45;
+  color: var(--mp-ink);
+}
+
+.mp-dossier-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 13px;
+  color: var(--mp-accent);
+  font-weight: 800;
+}
+
+.mp-dossier-purchase {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 8px;
+}
+
+.mp-dossier-price {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-price-old {
+  font-size: var(--mp-text-sm);
+  color: var(--mp-ink-dim);
+}
+
+.mp-price-old s {
+  text-decoration: line-through;
+}
+
+.mp-price-now {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mp-price-now strong {
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 2.8vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--mp-ink);
+}
+
+.mp-price-now span {
+  font-size: var(--mp-text-sm);
+  color: var(--mp-ink-muted);
+}
+
+.mp-price-note {
+  font-size: var(--mp-text-sm);
+  color: var(--mp-accent);
+}
+
+.mp-dossier-panel .mp-btn {
+  width: 100%;
+}
+
+.mp-metric strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-metric span {
+  font-family: var(--mp-font-sans);
+  font-size: var(--mp-text-sm);
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 500;
+}
+
+.mp-faq-list {
+  max-width: 880px;
+  margin-inline: auto;
+  border-top: 1px solid var(--mp-line);
+}
+
+.mp-faq-item {
+  border-bottom: 1px solid var(--mp-line);
+}
+
+.mp-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 24px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-family: var(--mp-font-display);
+  font-weight: 700;
+  font-size: var(--mp-text-body);
+  line-height: 1.35;
+  color: var(--mp-ink);
+  transition: color 0.2s var(--mp-ease);
+}
+
+.mp-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.mp-faq-item summary::after {
+  content: '+';
+  flex: 0 0 auto;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--mp-accent);
+  transition: transform 0.22s var(--mp-ease);
+}
+
+.mp-faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.mp-faq-item summary:hover {
+  color: var(--mp-accent);
+}
+
+.mp-faq-answer {
+  padding: 0 4px 26px;
+  font-size: var(--mp-text-body);
+  line-height: 1.65;
+  color: var(--mp-ink-muted);
+  max-width: 65ch;
+}
+
+.mp-faq-answer strong {
+  color: var(--mp-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .mp-dossier-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+  .mp-dossier-stage {
+    height: 240px;
+  }
 }
