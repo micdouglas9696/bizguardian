@@ -526,7 +526,7 @@ button:focus-visible {
 .mp-section-head h2 {
   margin: 0;
   font-family: var(--mp-font-display);
-  font-weight: 900;
+  font-weight: 800;
   font-size: clamp(32px, 4.4vw, 58px);
   line-height: 1.02;
   letter-spacing: -0.04em;
@@ -766,7 +766,7 @@ button:focus-visible {
 .mp-metric strong {
   display: block;
   font-family: var(--mp-font-display);
-  font-weight: 900;
+  font-weight: 800;
   font-size: clamp(26px, 3vw, 38px);
   line-height: 1;
   letter-spacing: -0.04em;
@@ -901,7 +901,7 @@ button:focus-visible {
 .mp-eco-panel h3 {
   margin: 0 0 14px;
   font-family: var(--mp-font-display);
-  font-weight: 900;
+  font-weight: 800;
   font-size: clamp(30px, 3.4vw, 46px);
   letter-spacing: -0.035em;
   line-height: 1;
@@ -1021,7 +1021,7 @@ button:focus-visible {
 .mp-dossier-card h3 {
   margin: 0 0 14px;
   font-family: var(--mp-font-display);
-  font-weight: 900;
+  font-weight: 800;
   font-size: clamp(24px, 2.6vw, 34px);
   line-height: 1.08;
   letter-spacing: -0.03em;
@@ -1535,7 +1535,7 @@ button:focus-visible {
   padding: 15px 20px;
   text-align: center;
   font-family: var(--mp-font-display);
-  font-weight: 900;
+  font-weight: 800;
   font-size: 13px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1639,7 +1639,7 @@ button:focus-visible {
 
 .ws-drawer-brand {
   font-family: var(--mp-font-display);
-  font-weight: 900;
+  font-weight: 800;
   font-size: 16px;
   letter-spacing: -0.03em;
   text-transform: uppercase;
@@ -1796,7 +1796,7 @@ button:focus-visible {
   .mp-hero-mobile-title {
     margin: 0;
     font-family: var(--mp-font-display);
-    font-weight: 900;
+    font-weight: 800;
     text-transform: uppercase;
     color: var(--mp-accent);
     font-size: clamp(38px, 11.4vw, 56px);
@@ -3579,7 +3579,7 @@ button:focus-visible {
   top: 50%;
   transform: translate(-50%, -50%);
   font-family: var(--mp-font-display);
-  font-weight: 900;
+  font-weight: 800;
   font-size: clamp(6rem, 15vw, 15rem);
   letter-spacing: -0.055em;
   line-height: 0.9;
@@ -3818,5 +3818,225 @@ button:focus-visible {
   }
   .mp-dock-link {
     text-align: center;
+  }
+}
+
+
+/* =========================================================================
+   24. REFINAMENTO FIEL AVIX + DOSSIÊS NA HOME + TIPOGRAFIA UNIFICADA
+   ========================================================================= */
+/* Cabeçalho de #solucoes alinhado à esquerda como na referência AVIX + animação de entrada */
+.mp-avix-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 14px;
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.mp-avix-head h2 {
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: var(--mp-text-heading);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: var(--mp-ink);
+  margin: 0;
+}
+
+.mp-avix-head h2 .mp-highlight {
+  display: block;
+  color: var(--mp-accent);
+}
+
+.mp-avix-head p {
+  margin: 0;
+  font-size: var(--mp-text-body);
+  line-height: 1.55;
+  color: var(--mp-ink-muted);
+  max-width: 48ch;
+  justify-self: start;
+}
+
+.mp-avix-head.reveal.animate h2,
+.mp-cinema-head.reveal.animate h2 {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  clip-path: inset(0 0 100% 0);
+  transition: opacity 0.75s var(--mp-ease), transform 0.85s var(--mp-ease), clip-path 0.85s var(--mp-ease);
+}
+
+.mp-avix-head.reveal.visible h2,
+.mp-cinema-head.reveal.visible h2 {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+
+/* AVIX fiel: proporção equilibrada, zero listas/botões quadrados, só foto limpa + título + 1 linha */
+.mp-avix-row {
+  gap: 18px;
+  min-height: 470px;
+  margin-top: 0;
+}
+
+.mp-avix-card {
+  flex: 1 1 0;
+  text-decoration: none;
+}
+
+.mp-avix-card.is-active {
+  flex: 1.55 1 0;
+}
+
+.mp-avix-title-out {
+  display: block;
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0 0 12px;
+}
+
+.mp-avix-box {
+  height: 108px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mp-avix-card.is-active .mp-avix-box {
+  height: 460px;
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65);
+}
+
+.mp-avix-shade {
+  background: linear-gradient(
+    180deg,
+    rgba(5, 5, 5, 0.42) 0%,
+    rgba(5, 5, 5, 0.04) 34%,
+    rgba(5, 5, 5, 0.12) 64%,
+    rgba(5, 5, 5, 0.84) 100%
+  );
+}
+
+.mp-avix-overlay {
+  padding: clamp(22px, 2.6vw, 30px);
+}
+
+.mp-avix-title-in {
+  display: block;
+  font-family: var(--mp-font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.2vw, 2.125rem);
+  letter-spacing: -0.035em;
+  color: #FFFFFF;
+}
+
+.mp-avix-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  transform: translateY(14px);
+  transition: transform 0.5s var(--mp-ease);
+}
+
+.mp-avix-card.is-active .mp-avix-bottom {
+  transform: translateY(0);
+}
+
+.mp-avix-bottom p {
+  margin: 0;
+  font-family: var(--mp-font-sans);
+  font-size: var(--mp-text-body);
+  line-height: 1.45;
+  color: rgba(245, 245, 240, 0.92);
+  max-width: 38ch;
+}
+
+.mp-avix-arrow {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  color: #FFFFFF;
+  transition: background 0.22s var(--mp-ease), color 0.22s var(--mp-ease), border-color 0.22s var(--mp-ease), transform 0.22s var(--mp-ease);
+}
+
+.mp-avix-card.is-active:hover .mp-avix-arrow {
+  background: var(--mp-accent);
+  border-color: var(--mp-accent);
+  color: #050505;
+  transform: translateX(3px);
+}
+
+/* Dossiês na Home (Vilmar style minimalista — 2 colunas limpas + tipografia Plus Jakarta Sans) */
+.mp-home-cinema-grid {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.mp-home-cinema .mp-cinema-info h3 {
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: var(--mp-ink);
+  margin: 0 0 18px;
+}
+
+.mp-home-cinema .mp-dossier-desc {
+  font-family: var(--mp-font-sans);
+  font-size: var(--mp-text-body);
+  line-height: 1.6;
+  color: var(--mp-ink-muted);
+  max-width: 44ch;
+  margin: 0 0 28px;
+}
+
+.mp-home-cinema-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mp-font-sans);
+  font-weight: 600;
+  font-size: var(--mp-text-body);
+  color: var(--mp-accent);
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(28, 242, 139, 0.45);
+  transition: gap 0.22s var(--mp-ease), border-color 0.22s var(--mp-ease);
+}
+
+.mp-home-cinema-link:hover {
+  gap: 16px;
+  border-bottom-color: var(--mp-accent);
+}
+
+.mp-home-cinema .mp-cinema-cover img {
+  max-height: min(56vh, 460px);
+}
+
+@media (max-width: 1020px) {
+  .mp-home-cinema-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 960px) {
+  .mp-avix-card.is-active .mp-avix-box {
+    height: 360px;
   }
 }
