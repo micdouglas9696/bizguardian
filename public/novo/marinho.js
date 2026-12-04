@@ -738,3 +738,62 @@
   window.addEventListener('resize', onScrollMotion, { passive: true });
   onScrollMotion();
 })();
+
+
+/* =========================================================================
+   3.8 RELÓGIO EDITORIAL & RESPOSTA SUTIL AO SCROLL (CONCEITUAL)
+   ========================================================================= */
+(() => {
+  // Relógio minimalista no header (/ Brasil · Europa — HH:MM)
+  const clockEl = document.getElementById('mp-header-clock');
+  if (clockEl) {
+    const updateClock = () => {
+      try {
+        const now = new Intl.DateTimeFormat('pt-BR', {
+          hour: '2-digit',
+          minute: '2-digit',
+          timeZone: 'America/Sao_Paulo'
+        }).format(new Date());
+        clockEl.textContent = `/ Brasil · Europa · ${now}`;
+      } catch (_) {
+        clockEl.textContent = '/ Brasil · Europa';
+      }
+    };
+    updateClock();
+    setInterval(updateClock, 30000);
+  }
+
+  // Parallax sutil nos retratos de depoimentos durante a rolagem (desktop)
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches) return;
+
+  const testimonials = Array.from(document.querySelectorAll('.mp-testimonial'));
+  if (!testimonials.length) return;
+
+  let raf = false;
+  const updateGalleryDepth = () => {
+    if (raf) return;
+    raf = true;
+    requestAnimationFrame(() => {
+      if (window.innerWidth > 960) {
+        const vh = window.innerHeight;
+        testimonials.forEach((card, idx) => {
+          const rect = card.getBoundingClientRect();
+          if (rect.bottom > 0 && rect.top < vh) {
+            const centerOffset = (rect.top + rect.height / 2 - vh / 2) / vh;
+            const factor = idx % 2 === 0 ? -14 : 14;
+            const img = card.querySelector('img');
+            if (img) {
+              img.style.transform = `scale(1.06) translate3d(0, ${(centerOffset * factor).toFixed(1)}px, 0)`;
+            }
+          }
+        });
+      }
+      raf = false;
+    });
+  };
+
+  window.addEventListener('scroll', updateGalleryDepth, { passive: true });
+  window.addEventListener('resize', updateGalleryDepth, { passive: true });
+  updateGalleryDepth();
+})();

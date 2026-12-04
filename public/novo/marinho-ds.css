@@ -2764,3 +2764,155 @@ button:focus-visible {
     animation: none;
   }
 }
+
+
+/* =========================================================================
+   19. DIREÇÃO CONCEITUAL MINIMALISTA (SITEINSPIRE / EDITORIAL DEPTH)
+   ========================================================================= */
+.mp-header-clock {
+  font-family: var(--mp-font-sans);
+  font-size: var(--mp-text-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: rgba(245, 245, 240, 0.72);
+  white-space: nowrap;
+  user-select: none;
+}
+
+@media (max-width: 1200px) {
+  .mp-header-clock {
+    display: none;
+  }
+}
+
+/* Respiro arquitetural generoso e separação sutil entre seções */
+.mp-section {
+  padding: clamp(84px, 9.5vw, 144px) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background-color: var(--mp-bg);
+  position: relative;
+  z-index: 2;
+}
+
+/* Hero sticky layered transition: a próxima seção desliza por cima da hero */
+@media (min-width: 961px) {
+  .mp-hero {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  #sobre {
+    box-shadow: 0 -40px 90px rgba(0, 0, 0, 0.85);
+  }
+}
+
+/* Retrato editorial com presença calma e ancoragem suave no split Sobre */
+.mp-about-grid {
+  align-items: start;
+}
+
+@media (min-width: 961px) {
+  .mp-about-portrait {
+    position: sticky;
+    top: 112px;
+  }
+  .mp-about-copy {
+    padding-top: 18px;
+  }
+}
+
+/* Masked editorial rise nos grandes títulos de seção (estilo Awwwards/SiteInspire) */
+.mp-section-head.is-centered h2,
+.mp-about-copy h2,
+.mp-contact-copy h2 {
+  will-change: transform, opacity, clip-path;
+}
+
+.reveal.animate .mp-section-head h2,
+.mp-about-copy.reveal.animate h2,
+.mp-contact-grid.reveal.animate .mp-contact-copy h2 {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  clip-path: inset(0 0 100% 0);
+  transition:
+    opacity 0.76s var(--mp-ease),
+    transform 0.86s var(--mp-ease),
+    clip-path 0.86s var(--mp-ease);
+}
+
+.reveal.visible .mp-section-head h2,
+.mp-about-copy.reveal.visible h2,
+.mp-contact-grid.reveal.visible .mp-contact-copy h2 {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+
+/* Lista "Em que eu posso te ajudar agora?" em arquitetura hairline minimalista */
+.mp-help-list {
+  gap: 0;
+  border-top: 1px solid var(--mp-line);
+}
+
+.mp-help-row {
+  border-radius: 0;
+  background: transparent;
+  border-bottom: 1px solid var(--mp-line);
+  padding: clamp(26px, 3vw, 40px) clamp(8px, 1.4vw, 18px);
+  transition:
+    background 0.24s var(--mp-ease),
+    transform 0.28s var(--mp-ease),
+    border-color 0.24s var(--mp-ease);
+}
+
+.mp-help-row:hover {
+  background: rgba(28, 242, 139, 0.035);
+  border-bottom-color: rgba(28, 242, 139, 0.45);
+  transform: translateX(8px);
+}
+
+/* Depoimentos: ritmo editorial com leve deslocamento alternado em desktop que assenta no scroll */
+@media (min-width: 961px) {
+  .mp-testimonial:nth-child(even) {
+    margin-top: 26px;
+  }
+}
+
+/* Formulário ilustrativo com linhas puras (menos caixas, mais minimalismo conceitual) */
+.mp-mock-form {
+  background: transparent;
+  border: 1px solid var(--mp-line);
+  border-radius: 6px;
+  padding: clamp(28px, 3.8vw, 44px);
+  gap: 16px;
+}
+
+.mp-mock-field {
+  border: 0;
+  border-bottom: 1px solid var(--mp-line);
+  background: transparent;
+  padding: 14px 2px;
+  font-size: var(--mp-text-body);
+  color: var(--mp-ink-muted);
+}
+
+.mp-mock-submit {
+  margin-top: 12px;
+  border-radius: 2px;
+  transition: background 0.22s var(--mp-ease), transform 0.22s var(--mp-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-hero {
+    position: relative;
+  }
+  .reveal.animate .mp-section-head h2,
+  .mp-about-copy.reveal.animate h2,
+  .mp-contact-grid.reveal.animate .mp-contact-copy h2 {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+}
