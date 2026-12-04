@@ -5222,3 +5222,347 @@ button:focus-visible {
     animation: none;
   }
 }
+
+
+/* =========================================================================
+   29. REFINAMENTO #SOLUCOES (2 LINHAS EXATAS) + #DOSSIES (VITRINE DE ESTÚDIO)
+   ========================================================================= */
+/* Sem controle, / sem liberdade. — sempre em 2 linhas limpas e proporcionais */
+.mp-sol-cinema-grid {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(36px, 5vw, 84px);
+}
+
+.mp-sol-cinema-head h2 {
+  margin: 0 0 20px;
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(2rem, 3.6vw, 3.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--mp-ink);
+}
+
+.mp-sol-cinema-head .mp-sol-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.mp-sol-cinema-head .mp-sol-line.mp-highlight {
+  color: var(--mp-accent);
+  margin-top: 4px;
+}
+
+/* Dossiês — Vitrine Editorial de Estúdio (sem quadrados gigantes agressivos) */
+.mp-dossies-studio {
+  position: relative;
+  z-index: 4;
+  background: var(--mp-bg);
+  padding: clamp(84px, 9vw, 132px) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mp-dossies-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: end;
+  padding-bottom: clamp(28px, 3.2vw, 42px);
+  margin-bottom: clamp(36px, 4.2vw, 56px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.mp-dossies-head h2 {
+  margin: 0;
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.85rem, 3.25vw, 3.15rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--mp-ink);
+}
+
+.mp-dossies-line {
+  display: block;
+}
+
+.mp-dossies-line.mp-highlight {
+  color: var(--mp-accent);
+  margin-top: 4px;
+}
+
+.mp-dossies-head p {
+  margin: 0;
+  font-family: var(--mp-font-sans);
+  font-size: var(--mp-text-body);
+  line-height: 1.6;
+  color: var(--mp-ink-muted);
+  max-width: 44ch;
+  justify-self: end;
+}
+
+.mp-dossies-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 40px);
+  align-items: stretch;
+}
+
+.mp-dossie-editorial {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #0D0D0D 0%, #070707 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  transition:
+    transform 0.45s var(--mp-ease),
+    border-color 0.35s var(--mp-ease),
+    opacity 0.35s var(--mp-ease),
+    box-shadow 0.45s var(--mp-ease);
+}
+
+.mp-dossies-gallery:hover .mp-dossie-editorial {
+  opacity: 0.72;
+}
+
+.mp-dossies-gallery:hover .mp-dossie-editorial:hover {
+  opacity: 1;
+  transform: translateY(-6px);
+  border-color: rgba(28, 242, 139, 0.38);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+}
+
+/* Palco de estúdio fotográfico para as capas dos livros */
+.mp-dossie-stage {
+  position: relative;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 28px 42px;
+  background: radial-gradient(ellipse 80% 70% at 50% 44%, #141414 0%, #080808 75%);
+  overflow: hidden;
+  perspective: 1100px;
+}
+
+.mp-dossie-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 220px at 50% 48%, rgba(28, 242, 139, 0.14) 0%, rgba(255, 255, 255, 0.03) 45%, transparent 74%);
+  opacity: 0.7;
+  transition: opacity 0.45s var(--mp-ease), transform 0.55s var(--mp-ease);
+  pointer-events: none;
+}
+
+.mp-dossie-editorial:hover .mp-dossie-spotlight {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+.mp-dossie-floor-shadow {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  width: 210px;
+  height: 22px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 52%, transparent 76%);
+  filter: blur(6px);
+  transition: transform 0.55s var(--mp-ease), opacity 0.55s var(--mp-ease);
+  pointer-events: none;
+}
+
+.mp-dossie-editorial:hover .mp-dossie-floor-shadow {
+  transform: translateX(-50%) scale(0.88);
+  opacity: 0.6;
+}
+
+/* Apresentação 3D realista de livro capa dura */
+.mp-book-3d {
+  position: relative;
+  z-index: 2;
+  height: 288px;
+  aspect-ratio: 788 / 1236;
+  border-radius: 3px 10px 10px 3px;
+  overflow: hidden;
+  transform: rotateY(-12deg) rotateX(2deg);
+  box-shadow:
+    -12px 16px 32px rgba(0, 0, 0, 0.78),
+    -3px 0 0 #1A1A1A,
+    -6px 2px 0 #0D0D0D,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  transition: transform 0.6s var(--mp-ease), box-shadow 0.6s var(--mp-ease);
+}
+
+.mp-book-3d img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mp-book-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  z-index: 3;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.04) 24%,
+    rgba(0, 0, 0, 0.42) 55%,
+    rgba(255, 255, 255, 0.14) 78%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.mp-book-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, transparent 38%, rgba(0, 0, 0, 0.16) 100%);
+  pointer-events: none;
+}
+
+.mp-book-3d.is-hardcover-png {
+  aspect-ratio: auto;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+  transform: rotateY(-4deg) rotateX(2deg);
+}
+
+.mp-book-3d.is-hardcover-png img {
+  height: 296px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(-10px 20px 28px rgba(0, 0, 0, 0.82));
+}
+
+.mp-dossie-editorial:hover .mp-book-3d {
+  transform: translateY(-10px) rotateY(0deg) rotateX(0deg) scale(1.035);
+  box-shadow:
+    0 28px 50px rgba(0, 0, 0, 0.82),
+    -2px 0 0 #222222,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.mp-dossie-editorial:hover .mp-book-3d.is-hardcover-png {
+  box-shadow: none;
+  transform: translateY(-10px) rotateY(0deg) rotateX(0deg) scale(1.035);
+}
+
+/* Textos limpos abaixo do palco */
+.mp-dossie-meta {
+  padding: clamp(24px, 2.8vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mp-dossie-for {
+  font-family: var(--mp-font-sans);
+  font-size: var(--mp-text-sm);
+  font-weight: 600;
+  color: var(--mp-accent);
+}
+
+.mp-dossie-meta h3 {
+  margin: 0;
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  font-size: clamp(1.45rem, 2.1vw, 1.9rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--mp-ink);
+}
+
+.mp-dossie-meta p {
+  margin: 4px 0 12px;
+  font-family: var(--mp-font-sans);
+  font-size: var(--mp-text-body);
+  line-height: 1.55;
+  color: var(--mp-ink-muted);
+  max-width: 44ch;
+}
+
+.mp-dossie-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  font-family: var(--mp-font-sans);
+  font-size: var(--mp-text-body);
+  font-weight: 600;
+  color: var(--mp-ink);
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+  transition: color 0.25s var(--mp-ease), border-color 0.25s var(--mp-ease);
+}
+
+.mp-dossie-link span {
+  transition: transform 0.25s var(--mp-ease);
+}
+
+.mp-dossie-editorial:hover .mp-dossie-link {
+  color: var(--mp-accent);
+  border-bottom-color: var(--mp-accent);
+}
+
+.mp-dossie-editorial:hover .mp-dossie-link span {
+  transform: translateX(6px);
+}
+
+@media (max-width: 960px) {
+  .mp-sol-cinema-grid {
+    grid-template-columns: 1fr;
+  }
+  .mp-sol-cinema-head h2 {
+    font-size: clamp(1.9rem, 8.2vw, 2.75rem);
+  }
+  .mp-dossies-head {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .mp-dossies-head p {
+    justify-self: start;
+  }
+  .mp-dossies-gallery {
+    grid-template-columns: 1fr;
+  }
+  .mp-dossies-gallery:hover .mp-dossie-editorial {
+    opacity: 1;
+  }
+  .mp-dossie-stage {
+    height: 310px;
+    padding: 28px 20px 34px;
+  }
+  .mp-book-3d {
+    height: 244px;
+  }
+  .mp-book-3d.is-hardcover-png img {
+    height: 250px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-dossie-editorial,
+  .mp-book-3d,
+  .mp-dossie-spotlight,
+  .mp-dossie-floor-shadow {
+    transition: none;
+  }
+}
