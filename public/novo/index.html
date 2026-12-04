@@ -34,7 +34,6 @@
       </nav>
 
       <div class="mp-header-right">
-        <span class="mp-header-clock" id="mp-header-clock" aria-hidden="true">/ Brasil · Europa</span>
         <a class="mp-header-pill" href="#contato">Fale conosco</a>
         <a class="mp-nav-mobile-link" href="#solucoes">Soluções</a>
         <button class="mp-menu-btn ws-menu-toggle-btn" type="button" aria-label="Abrir menu">MENU</button>
@@ -142,7 +141,11 @@
     <!-- 05. SOLUÇÕES — PRODUTOS DA UP.INTELLIG3NCE -->
     <section class="mp-section mp-ecosystem" id="solucoes">
       <div class="mp-ecosystem-bg" aria-hidden="true">
-        <picture>
+        <picture class="mp-ecosystem-layer-base">
+          <source media="(max-width: 860px)" srcset="/mundo-mobile.png">
+          <img src="/mundo-desktop.png" alt="">
+        </picture>
+        <picture class="mp-ecosystem-layer-color">
           <source media="(max-width: 860px)" srcset="/mundo-mobile.png">
           <img src="/mundo-desktop.png" alt="">
         </picture>
@@ -161,10 +164,10 @@
               <h3>ORG4NIZE.Up</h3>
               <p>Coloque finanças, rotina e processos em ordem para sair do operacional e ter o controle real da sua empresa nas mãos.</p>
             </div>
-            <div>
-              <a class="mp-serif-link" href="organize.html">
+            <div class="mp-eco-cta-wrap">
+              <a class="mp-btn mp-btn-ghost mp-eco-btn" href="organize.html">
                 <span>Conhecer ORG4NIZE.Up</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
               </a>
@@ -176,10 +179,10 @@
               <h3>SC4LE.Up</h3>
               <p>Decida onde, como e com quem expandir sua operação ou rede de franquias sem colocar em risco o que você construiu.</p>
             </div>
-            <div>
-              <a class="mp-serif-link" href="scale.html">
+            <div class="mp-eco-cta-wrap">
+              <a class="mp-btn mp-btn-ghost mp-eco-btn" href="scale.html">
                 <span>Conhecer SC4LE.Up</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
               </a>
@@ -187,11 +190,11 @@
           </article>
         </div>
 
-        <div class="mp-eco-hub-bar">
+        <div class="mp-eco-hub-bar mp-cta-reveal reveal">
           <p><strong>UP.INTELLIG3NCE</strong> é a empresa por trás de cada solução.</p>
-          <a class="mp-serif-link" href="up-intelligence.html">
+          <a class="mp-btn mp-btn-pulse" href="up-intelligence.html">
             <span>Conheça a UP.INTELLIG3NCE</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
           </a>
@@ -298,11 +301,11 @@
           </a>
         </div>
 
-        <div class="mp-converge-bar">
+        <div class="mp-converge-bar mp-cta-reveal reveal">
           <p>Ainda em dúvida sobre qual caminho faz mais sentido para o seu momento?</p>
-          <a class="mp-serif-link" href="#contato">
+          <a class="mp-btn mp-btn-pulse" href="#contato">
             <span>Conversar com a equipe</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
           </a>

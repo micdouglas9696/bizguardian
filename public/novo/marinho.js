@@ -656,26 +656,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   if (reduced.matches) return;
 
-  // Marca os painéis do ecossistema para entrada simétrica se ainda não tiverem .reveal
-  document.querySelectorAll('.mp-eco-panel').forEach((panel, idx) => {
-    if (!panel.classList.contains('reveal')) {
-      panel.classList.add('reveal', 'animate');
-      panel.style.transitionDelay = `${idx * 120}ms`;
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              io.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 });
-        io.observe(panel);
-      } else {
-        panel.classList.add('visible');
-      }
-    }
-  });
+  // Painéis do ecossistema ficam sempre visíveis e interativos
 
   // Barra fina de progresso de leitura no topo
   const progressWrap = document.createElement('div');
@@ -796,4 +777,35 @@
   window.addEventListener('scroll', updateGalleryDepth, { passive: true });
   window.addEventListener('resize', updateGalleryDepth, { passive: true });
   updateGalleryDepth();
+})();
+
+
+/* =========================================================================
+   3.9 SPOTLIGHT DE COR NO GLOBO (#solucoes)
+   ========================================================================= */
+(() => {
+  const eco = document.querySelector('#solucoes');
+  if (!eco) return;
+
+  const setPos = (clientX, clientY) => {
+    const rect = eco.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    eco.style.setProperty('--mx', `${x.toFixed(1)}px`);
+    eco.style.setProperty('--my', `${y.toFixed(1)}px`);
+  };
+
+  eco.addEventListener('pointerenter', (e) => {
+    eco.classList.add('has-pointer');
+    setPos(e.clientX, e.clientY);
+  });
+
+  eco.addEventListener('pointermove', (e) => {
+    if (!eco.classList.contains('has-pointer')) eco.classList.add('has-pointer');
+    setPos(e.clientX, e.clientY);
+  });
+
+  eco.addEventListener('pointerleave', () => {
+    eco.classList.remove('has-pointer');
+  });
 })();
