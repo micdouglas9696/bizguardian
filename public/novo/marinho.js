@@ -951,3 +951,39 @@
   window.addEventListener('resize', onScrollCinema, { passive: true });
   onScrollCinema();
 })();
+
+
+/* =========================================================================
+   3.13 PORTAL UP.INTELLIG3NCE & DOSSIÊS NO MOUSE
+   ========================================================================= */
+(() => {
+  // 1. Movimento do mundo dentro das letras de UP.INTELLIG3NCE conforme o mouse
+  const portalLink = document.getElementById('mp-up-portal-link');
+  const maskedWord = document.getElementById('mp-up-masked-word');
+  if (portalLink && maskedWord) {
+    portalLink.addEventListener('pointermove', (e) => {
+      const rect = portalLink.getBoundingClientRect();
+      const px = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+      const py = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+      const bgX = 25 + px * 0.5;
+      const bgY = 25 + py * 0.5;
+      maskedWord.style.backgroundPosition = `${bgX.toFixed(1)}% ${bgY.toFixed(1)}%`;
+    });
+  }
+
+  // 2. Dossiês na home: interação pura no mouse trocando texto expandido e capa lateral
+  const dhList = document.getElementById('mp-dh-list');
+  const dhStage = document.getElementById('mp-dh-stage');
+  if (dhList && dhStage) {
+    const items = Array.from(dhList.querySelectorAll('.mp-dh-item'));
+    const previews = Array.from(dhStage.querySelectorAll('.mp-dh-preview'));
+    const activateDossier = (idx) => {
+      items.forEach((it, i) => it.classList.toggle('is-active', i === idx));
+      previews.forEach((pr, i) => pr.classList.toggle('is-active', i === idx));
+    };
+    items.forEach((item, idx) => {
+      item.addEventListener('mouseenter', () => activateDossier(idx));
+      item.addEventListener('focus', () => activateDossier(idx));
+    });
+  }
+})();
