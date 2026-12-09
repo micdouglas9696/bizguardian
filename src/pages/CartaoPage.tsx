@@ -74,47 +74,45 @@ export default function CartaoPage() {
     }, []);
 
     return (
-        <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center px-4 py-10 relative overflow-hidden selection:bg-accent-gold selection:text-black">
+        <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center px-5 py-10 relative overflow-hidden selection:bg-accent-gold selection:text-black">
             {/* Ambient gold radial glow */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[500px] bg-accent-gold/[0.08] blur-[140px] rounded-full pointer-events-none" />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[500px] bg-accent-gold/[0.08] blur-[140px] pointer-events-none" />
 
-            <main className="relative z-10 w-full max-w-md bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl">
-                {/* Profile Header */}
+            <main className="relative z-10 w-full max-w-md py-4">
+                {/* Profile Header: logo -> photo -> subtitle */}
                 <div className="flex flex-col items-center text-center">
-                    <div className="relative mb-5">
-                        <div className="absolute -inset-2 rounded-full bg-accent-gold/20 blur-xl pointer-events-none" />
-                        <div className="relative w-32 h-32 rounded-full overflow-hidden ring-2 ring-accent-gold/50 ring-offset-4 ring-offset-[#0a0a0a] bg-[#141414]">
-                            <img
-                                src="/marinho-principal-800.webp"
-                                alt="Marinho Ponci"
-                                className="w-full h-full object-cover object-top grayscale contrast-125"
-                            />
-                        </div>
+                    <h1 className="mb-4">
+                        <img
+                            src="/marinho-ponci-logo.webp"
+                            alt="Marinho Ponci"
+                            className="h-14 sm:h-16 w-auto mx-auto"
+                        />
+                    </h1>
+
+                    <div className="relative w-64 sm:w-72 mx-auto animate-float">
+                        <div className="absolute inset-x-6 top-10 bottom-10 bg-accent-gold/15 blur-3xl pointer-events-none" />
+                        <img
+                            src="/marinho-principal-800.webp"
+                            alt="Marinho Ponci"
+                            className="relative w-full h-auto grayscale contrast-125 drop-shadow-[0_30px_35px_rgba(0,0,0,0.85)]"
+                            style={{
+                                WebkitMaskImage: 'linear-gradient(to bottom, black 70%, transparent 100%)',
+                                maskImage: 'linear-gradient(to bottom, black 70%, transparent 100%)',
+                            }}
+                        />
                     </div>
 
-                    <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">
-                        Marinho <span className="text-accent-gold italic">Ponci</span>
-                    </h1>
-                    <p className="mt-1.5 text-xs sm:text-sm font-semibold text-white/65 max-w-xs leading-relaxed">
-                        Especialista em Franchising &amp; Conselheiro Estratégico
+                    <p className="mt-3 text-xs sm:text-sm font-bold uppercase tracking-[0.3em] text-accent-gold">
+                        Business Architect
                     </p>
-                    <p className="mt-1 text-[11px] uppercase tracking-[0.22em] text-accent-gold/80 font-bold">
-                        Consultoria Empresarial · Franchising Global
-                    </p>
-
-                    <img
-                        src="/marinho-signature.webp"
-                        alt="Assinatura Marinho Ponci"
-                        className="h-12 w-auto object-contain mt-4 opacity-90"
-                    />
                 </div>
 
                 {/* Primary CTA — Download vCard */}
-                <div className="mt-6">
+                <div className="mt-7">
                     <a
                         href="/marinho-ponci.vcf"
                         download="Marinho-Ponci.vcf"
-                        className="w-full py-4 px-5 bg-accent-gold text-black rounded-xl font-black text-xs sm:text-sm uppercase tracking-[0.18em] flex items-center justify-center gap-2.5 hover:bg-white transition-all duration-300 shadow-[0_0_28px_rgba(225,169,96,0.28)]"
+                        className="w-full py-4 px-5 bg-accent-gold text-black font-black text-xs sm:text-sm uppercase tracking-[0.18em] flex items-center justify-center gap-2.5 hover:bg-white transition-all duration-300 shadow-[0_0_28px_rgba(225,169,96,0.28)]"
                     >
                         <span className="material-symbols-outlined text-xl">person_add</span>
                         Salvar na agenda
@@ -127,11 +125,13 @@ export default function CartaoPage() {
                         href="https://wa.me/351961862223"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full py-3.5 px-4 bg-white/[0.04] border border-white/10 hover:border-accent-gold/50 hover:bg-white/[0.07] rounded-xl flex items-center justify-between transition-all group"
+                        className="w-full py-3.5 px-4 bg-white/[0.04] hover:bg-white/[0.08] flex items-center justify-between transition-all group"
                     >
                         <span className="flex items-center gap-3">
-                            <span className="w-9 h-9 rounded-lg bg-accent-gold/10 border border-accent-gold/25 flex items-center justify-center text-accent-gold">
-                                <span className="material-symbols-outlined text-lg">chat</span>
+                            <span className="w-9 h-9 bg-accent-gold/10 flex items-center justify-center text-accent-gold">
+                                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.328-5.141-4.531-.141-.203-1.219-1.625-1.219-3.094 0-1.469.766-2.188 1.047-2.484.281-.313.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.094.203-.156.328-.313.516-.156.172-.328.391-.469.516-.156.156-.313.328-.141.625.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.422 1.5.313.156.484.125.672-.078.188-.219.797-.938 1.016-1.25.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.141.078.797-.172 1.5z" />
+                                </svg>
                             </span>
                             <span className="text-left">
                                 <span className="block text-xs font-bold uppercase tracking-[0.14em] text-white">WhatsApp</span>
@@ -145,10 +145,10 @@ export default function CartaoPage() {
 
                     <a
                         href="tel:+351961862223"
-                        className="w-full py-3.5 px-4 bg-white/[0.04] border border-white/10 hover:border-accent-gold/50 hover:bg-white/[0.07] rounded-xl flex items-center justify-between transition-all group"
+                        className="w-full py-3.5 px-4 bg-white/[0.04] hover:bg-white/[0.08] flex items-center justify-between transition-all group"
                     >
                         <span className="flex items-center gap-3">
-                            <span className="w-9 h-9 rounded-lg bg-accent-gold/10 border border-accent-gold/25 flex items-center justify-center text-accent-gold">
+                            <span className="w-9 h-9 bg-accent-gold/10 flex items-center justify-center text-accent-gold">
                                 <span className="material-symbols-outlined text-lg">call</span>
                             </span>
                             <span className="text-left">
@@ -163,10 +163,10 @@ export default function CartaoPage() {
 
                     <a
                         href="mailto:marinho.ponci@gmail.com"
-                        className="w-full py-3.5 px-4 bg-white/[0.04] border border-white/10 hover:border-accent-gold/50 hover:bg-white/[0.07] rounded-xl flex items-center justify-between transition-all group"
+                        className="w-full py-3.5 px-4 bg-white/[0.04] hover:bg-white/[0.08] flex items-center justify-between transition-all group"
                     >
                         <span className="flex items-center gap-3">
-                            <span className="w-9 h-9 rounded-lg bg-accent-gold/10 border border-accent-gold/25 flex items-center justify-center text-accent-gold">
+                            <span className="w-9 h-9 bg-accent-gold/10 flex items-center justify-center text-accent-gold">
                                 <span className="material-symbols-outlined text-lg">mail</span>
                             </span>
                             <span className="text-left">
@@ -181,10 +181,10 @@ export default function CartaoPage() {
 
                     <Link
                         to="/"
-                        className="w-full py-3.5 px-4 bg-white/[0.04] border border-white/10 hover:border-accent-gold/50 hover:bg-white/[0.07] rounded-xl flex items-center justify-between transition-all group"
+                        className="w-full py-3.5 px-4 bg-white/[0.04] hover:bg-white/[0.08] flex items-center justify-between transition-all group"
                     >
                         <span className="flex items-center gap-3">
-                            <span className="w-9 h-9 rounded-lg bg-accent-gold/10 border border-accent-gold/25 flex items-center justify-center text-accent-gold">
+                            <span className="w-9 h-9 bg-accent-gold/10 flex items-center justify-center text-accent-gold">
                                 <span className="material-symbols-outlined text-lg">public</span>
                             </span>
                             <span className="text-left">
@@ -199,31 +199,22 @@ export default function CartaoPage() {
                 </div>
 
                 {/* Social Icons */}
-                <div className="mt-6 pt-5 border-t border-white/10">
-                    <p className="text-center text-[10px] font-bold uppercase tracking-[0.22em] text-white/40 mb-3">
-                        Redes Sociais
-                    </p>
-                    <div className="flex items-center justify-center gap-3">
-                        {SOCIAL_LINKS.map((social) => (
-                            <a
-                                key={social.name}
-                                href={social.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`Abrir ${social.name}`}
-                                title={social.name}
-                                className="w-11 h-11 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-white/70 hover:text-accent-gold hover:border-accent-gold/50 transition-all duration-300"
-                            >
-                                {social.icon}
-                            </a>
-                        ))}
-                    </div>
+                <div className="flex justify-center gap-6 mt-8">
+                    {SOCIAL_LINKS.map((social) => (
+                        <a
+                            key={social.name}
+                            href={social.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Abrir ${social.name}`}
+                            title={social.name}
+                            className="text-white/60 hover:text-accent-gold transition-colors p-2"
+                        >
+                            {social.icon}
+                        </a>
+                    ))}
                 </div>
             </main>
-
-            <footer className="relative z-10 mt-6 text-center text-[10px] uppercase tracking-[0.2em] text-white/35">
-                Portugal · Espanha · Brasil · Estados Unidos · Áustria
-            </footer>
         </div>
     );
 }
