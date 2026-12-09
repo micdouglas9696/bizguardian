@@ -13,7 +13,7 @@ export default function SEO({
     title,
     description,
     canonical,
-    ogImage = 'https://marinhoponci.com/marinho%20principal.webp',
+    ogImage = 'https://marinhoponci.com/og-marinho-ponci.jpg',
     ogType = 'website',
     schema,
 }: SEOProps) {
