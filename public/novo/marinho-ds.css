@@ -7291,3 +7291,35 @@ p {
     transform: scale(1.2);
   }
 }
+
+/* 6. #sobre: "MENOS FÓRMULA PRONTA. / MAIS CLAREZA, MÉTODO E RESULTADO." sempre em 2 linhas exatas */
+@media (min-width: 961px) {
+  .mp-about-grid {
+    grid-template-columns: 0.78fr 1.22fr;
+    gap: clamp(28px, 4.5vw, 72px);
+  }
+}
+
+.mp-about-copy h2 {
+  font-size: clamp(1.4rem, 2.25vw, 2.25rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.04em !important;
+  text-wrap: unset !important;
+}
+
+.mp-about-copy h2 .mp-about-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.mp-about-copy h2 .mp-about-line.mp-highlight {
+  margin-top: 6px;
+}
+
+@media (max-width: 960px) {
+  .mp-about-copy h2 {
+    font-size: clamp(0.92rem, 4.25vw, 1.85rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.035em !important;
+  }
+}
