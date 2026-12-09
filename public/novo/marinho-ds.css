@@ -7076,3 +7076,218 @@ p {
     animation: none;
   }
 }
+
+/* =========================================================================
+   37. REFINAMENTO ORGÂNICO: IMAGENS SEM BORDAS, GLOBO VERDE NA LOGO UP E
+       DOSSIÊS / SEÇÕES INFERIORES SEM CAIXAS E SEM LINHAS DIVISÓRIAS
+   ========================================================================= */
+
+/* 1. #solucoes ("Sem Controle, Sem Liberdade"): imagens sem bordas quadradas */
+.mp-sol-entry-media {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.mp-sol-entry-media img {
+  filter: contrast(1.06) brightness(0.96);
+}
+
+/* 2. #up-intelligence: apenas globo verde animado dentro da logo oficial (sem foto do Marinho) */
+.mp-up-immersion,
+.mp-up-sticky,
+.mp-up-tech-bg {
+  background: #050505 !important;
+}
+
+@keyframes mpUpGlobeFlow {
+  0% {
+    transform: scale(1.18) translate3d(-2.5%, -1.5%, 0);
+    filter: brightness(1.22) contrast(1.16) saturate(1.38);
+  }
+  50% {
+    transform: scale(1.28) translate3d(2.5%, 1.5%, 0);
+    filter: brightness(1.36) contrast(1.2) saturate(1.52);
+  }
+  100% {
+    transform: scale(1.18) translate3d(-2.5%, -1.5%, 0);
+    filter: brightness(1.22) contrast(1.16) saturate(1.38);
+  }
+}
+
+.mp-up-mask-globe {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+  object-position: 50% 48%;
+  animation: mpUpGlobeFlow 14s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+.mp-up-mask-tint {
+  background: linear-gradient(
+    90deg,
+    rgba(28, 242, 139, 0.34) 0%,
+    rgba(28, 242, 139, 0.16) 45%,
+    rgba(28, 242, 139, 0.28) 100%
+  );
+  mix-blend-mode: screen;
+}
+
+/* 3. Remove a linha bem fininha na entrada da seção de Dossiês */
+.mp-dossies-article {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  background: #050505;
+}
+
+/* 4. Dossiês soltos e transparentes nas laterais e na base (sem caixa, sem linhas) */
+.mp-article-canvas {
+  border: 0 !important;
+  background: transparent !important;
+  overflow: visible !important;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.mp-article-edition {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible;
+}
+
+.mp-article-edition + .mp-article-edition {
+  border-left: 0 !important;
+  border-top: 0 !important;
+}
+
+/* Atmosfera suave em volta do livro que dissolve 100% para transparente nas laterais, topo e base */
+.mp-studio-scene,
+.mp-studio-scene.is-alt {
+  background: radial-gradient(
+    ellipse 64% 56% at 50% 42%,
+    rgba(28, 242, 139, 0.11) 0%,
+    rgba(16, 24, 20, 0.42) 44%,
+    transparent 74%
+  ) !important;
+  -webkit-mask-image: radial-gradient(ellipse 76% 74% at 50% 44%, #000 28%, rgba(0, 0, 0, 0.45) 60%, transparent 92%);
+  mask-image: radial-gradient(ellipse 76% 74% at 50% 44%, #000 28%, rgba(0, 0, 0, 0.45) 60%, transparent 92%);
+}
+
+.mp-studio-beam {
+  opacity: 0.45;
+}
+
+.mp-studio-plinth {
+  border-top: 0 !important;
+  box-shadow: none !important;
+  background: radial-gradient(
+    ellipse 58% 44% at 50% 24%,
+    rgba(255, 255, 255, 0.04) 0%,
+    transparent 72%
+  ) !important;
+}
+
+.mp-article-edition-foot {
+  border-top: 0 !important;
+  background: transparent !important;
+  padding-top: 12px;
+}
+
+/* 5. "Lá embaixo também": remove encaixotamentos e linhas das seções seguintes */
+.mp-help-row {
+  border: 0 !important;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.028) 12%,
+    rgba(255, 255, 255, 0.028) 88%,
+    transparent 100%
+  ) !important;
+}
+
+.mp-help-row:hover {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(28, 242, 139, 0.07) 12%,
+    rgba(28, 242, 139, 0.07) 88%,
+    transparent 100%
+  ) !important;
+}
+
+.mp-converge-bar {
+  border-top: 0 !important;
+}
+
+.mp-testimonial {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.mp-testimonial-shade {
+  background:
+    linear-gradient(0deg, #050505 0%, rgba(5, 5, 5, 0.72) 26%, rgba(5, 5, 5, 0.16) 62%, rgba(5, 5, 5, 0.45) 100%),
+    linear-gradient(90deg, rgba(5, 5, 5, 0.65) 0%, transparent 14%, transparent 86%, rgba(5, 5, 5, 0.65) 100%);
+}
+
+@media (max-width: 960px) {
+  .mp-sol-entry {
+    border: 0 !important;
+    background: linear-gradient(180deg, rgba(12, 14, 13, 0.94) 0%, rgba(8, 10, 9, 0.94) 100%) !important;
+  }
+
+  .mp-sol-entry:nth-child(2) {
+    background: linear-gradient(180deg, rgba(14, 17, 15, 0.96) 0%, rgba(9, 11, 10, 0.96) 100%) !important;
+  }
+
+  .mp-article-edition {
+    position: relative !important;
+    top: auto !important;
+    z-index: auto !important;
+    padding: 0 0 12px !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .mp-article-edition-foot {
+    border-top: 0 !important;
+    background: transparent !important;
+    padding: 12px 6px 8px !important;
+  }
+
+  .mp-help-row {
+    border: 0 !important;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.028) 14%,
+      rgba(255, 255, 255, 0.028) 86%,
+      transparent 100%
+    ) !important;
+  }
+
+  .mp-help-action {
+    border-top: 0 !important;
+    padding-top: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-up-mask-globe {
+    animation: none;
+    transform: scale(1.2);
+  }
+}
