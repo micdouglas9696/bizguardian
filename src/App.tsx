@@ -27,6 +27,7 @@ const AdminLogin = lazy(() => import('./pages/AdminLogin'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 const AdminAutomacoes = lazy(() => import('./pages/AdminAutomacoes'));
 const LinkCommercePage = lazy(() => import('./pages/LinkCommercePage'));
+const CartaoPage = lazy(() => import('./pages/CartaoPage'));
 const EmpresarialPage = lazy(() => import('./pages/EmpresarialPage'));
 const WorkshopPage = lazy(() => import('./pages/WorkshopPage'));
 
@@ -43,6 +44,7 @@ export default function App() {
         <Route path="/consultoria-estrategica" element={<EmpresarialPage />} />
         <Route path="/mentoria-estrategica" element={<EmpresarialPage />} />
         <Route path="/link" element={<LinkCommercePage />} />
+        <Route path="/cartao" element={<CartaoPage />} />
         <Route path="/internationalization" element={<InternationalizationPage />} />
         <Route path="/franquia" element={<FranchiseLandingPage />} />
         <Route path="/franquia/aulas" element={<FranchiseLessonsPage />} />
