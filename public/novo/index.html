@@ -6,14 +6,14 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Marinho Ponci | Negócios, Estratégia e Expansão</title>
   <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="marinho-ds.css?v=39">
-  <script src="marinho.js?v=39" defer></script>
+  <link rel="stylesheet" href="marinho-ds.css?v=71">
+  <script src="marinho.js?v=71" defer></script>
 </head>
 <body>
   <!-- PRELOADER RÁPIDO -->
   <div class="mp-preloader" id="mp-preloader" aria-hidden="true">
     <div class="mp-preloader-inner">
-      <span class="mp-preloader-brand">UP.INTELLIG3NCE<sup>®</sup></span>
+      <span class="mp-preloader-brand">Up.INTELLIG3NCE<sup>®</sup></span>
       <span class="mp-preloader-bar"><span></span></span>
     </div>
   </div>
@@ -21,16 +21,19 @@
   <!-- 01. HEADER EDITORIAL -->
   <header class="mp-header" id="mp-header">
     <div class="mp-header-inner">
-      <a class="mp-brand" href="#inicio" aria-label="UP.INTELLIG3NCE, início">UP.INTELLIG3NCE<sup>®</sup></a>
+      <a class="mp-brand mp-brand-signature" href="#inicio" aria-label="Marinho Ponci, início">
+        <img src="/marinho-ponci-logo.webp" alt="Marinho Ponci">
+      </a>
 
       <nav class="mp-nav" aria-label="Navegação principal">
         <a href="#sobre">Trajetória</a>
-        <a href="up-intelligence.html">Up.Intellig3nce</a>
-        <a href="organize.html">Org4nize.Up</a>
-        <a href="scale.html">Sc4le.Up</a>
-        <a href="dossies.html">Dossiês</a>
+        <a href="up-intelligence.html">Up.INTELLIG3NCE</a>
+        <a href="organize.html">ORG4NIZ.Up</a>
+        <a href="scale.html">SC4LE.UP</a>
+        <a class="mp-nav-dossies-pulse" href="dossies.html">Dossiês</a>
+        <a href="#youtube">YouTube</a>
+        <a href="#palestrante">Palestras</a>
         <a href="blog.html">Blog</a>
-        <a href="#contato">Contato</a>
       </nav>
 
       <div class="mp-header-right">
@@ -59,132 +62,434 @@
         <div class="mp-hero-type-desktop">
           <h1 class="mp-hero-giant"><span id="mp-hero-giant-text">SUA LIBERDADE</span></h1>
           <div class="mp-hero-subrow" aria-hidden="true">
-            <span id="mp-hero-sub-left">COMEÇA</span>
-            <span id="mp-hero-sub-right">COM UMA DECISÃO</span>
+            <span id="mp-hero-sub-left">COMEÇA COM</span>
+            <span id="mp-hero-sub-right">UMA ATITUDE</span>
           </div>
         </div>
 
         <!-- Tipografia Empilhada Mobile -->
         <div class="mp-hero-type-mobile" aria-hidden="true">
-          <p class="mp-hero-mobile-title">SUA LIBERDADE<br>COMEÇA COM<br>UMA DECISÃO</p>
+          <p class="mp-hero-mobile-title">SUA LIBERDADE<br>COMEÇA COM<br>UMA ATITUDE</p>
         </div>
 
-        <!-- Rodapé do Hero: Instrument Serif Esquerda · Montserrat Tagline Centro · Instrument Serif Direita -->
-        <div class="mp-hero-footer">
-          <a class="mp-hero-serif-cta" href="#sobre">Saiba mais</a>
+        <!-- Rodapé do Hero: Tagline Centralizada Limpa -->
+        <div class="mp-hero-footer is-tagline-only">
           <p class="mp-hero-tagline">
             Estratégia, inteligência e dados<br>
             para escolher o seu próximo passo.
           </p>
-          <a class="mp-hero-serif-cta is-right" href="#solucoes">Conheça as soluções</a>
         </div>
       </div>
     </section>
 
-    <!-- 04. SOBRE MARINHO PONCI -->
-    <section class="mp-section" id="sobre">
+    <!-- 04. SOBRE MARINHO PONCI — PALCO NETFLIX + CORTINA ASSINATURA + LIVROS -->
+    <section class="mp-section mp-about-editorial" id="sobre">
       <span id="marinho"></span>
-      <div class="mp-wrap mp-about-grid">
-        <div class="mp-about-portrait reveal">
-          <img src="marinho-sobre-pb.webp" alt="Marinho Ponci" loading="lazy">
+
+      <div class="mp-about-cinema" id="mp-about-cinema">
+        <!-- Cortinas de cinema com a assinatura rabiscando da direita para a esquerda -->
+        <div class="mp-curtain-overlay" id="mp-curtain-overlay" aria-hidden="true">
+          <div class="mp-curtain-panel is-left"></div>
+          <div class="mp-curtain-panel is-right"></div>
+          <div class="mp-curtain-sig">
+            <div class="mp-curtain-sig-wrap">
+              <img src="/marinho-ponci-logo.webp" alt="">
+              <span class="mp-curtain-pen" aria-hidden="true"></span>
+            </div>
+          </div>
         </div>
 
-        <div class="mp-about-copy reveal">
-          <h2><span class="mp-about-line">MENOS FÓRMULA PRONTA.</span><span class="mp-about-line mp-highlight">MAIS CLAREZA, MÉTODO E RESULTADO.</span></h2>
-          <p>Construí, geri e expandi empresas em mercados reais, muito antes de existir fórmula pronta na internet.</p>
-          <p>Hoje, coloco essa vivência na mesa com empresários que querem parar de apagar incêndio, enxergar os números de verdade e crescer com método.</p>
+        <!-- Foto do cartão digital full-bleed estilo Netflix (destaque principal) -->
+        <div class="mp-about-cinema-media" aria-hidden="true">
+          <img src="/cartao/marinho-cartao-hero.webp" alt="Retrato de Marinho Ponci" loading="lazy">
+          <div class="mp-about-cinema-scrim"></div>
+        </div>
 
-          <div class="mp-about-actions">
-            <button class="mp-serif-link" type="button" data-open-modal="manifesto-dialog">
-              <span>Ver Manifesto</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </button>
-            <button class="mp-serif-link" type="button" data-open-modal="quotes-dialog">
-              <span>Ver Citações</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </button>
+        <!-- Biografia limpa na lateral direita (sem título, surgindo escrevendo) -->
+        <div class="mp-about-cinema-content">
+          <div class="mp-about-bio-col">
+            <p class="mp-bio-lead mp-type-target" data-type-text="Sou arquiteto de negócios, estrategista de franchising, marcas e expansão. Meu trabalho é ajudar empresários a enxergar seu business de verdade, organizar a operação e decidir o próximo passo com clareza e metodologia."></p>
+
+            <p class="mp-bio-text mp-type-target" data-type-text="Liderei o start-up da MOBITEL Telecomunicações, primeira empresa de pagers do Brasil (Portugal Telecom, depois Telesp Celular / Vivo), onde atuei por 12 anos como gerente de franchising. Na sequência, estive no start-up da Chilli Beans ao lado de Caito Maia, à frente de Marketing, Comercial, Expansão e do Conselho Administrativo, até a rede alcançar 843 pontos de venda no Brasil, 10 unidades em 10 países e o prêmio de Melhor Empresa de Franchising do Brasil em 2014."></p>
+
+            <p class="mp-bio-text mp-type-target" data-type-text="A partir de 2014, levei minha atuação para Portugal para abrir portas na Europa a marcas brasileiras. Passei pelos comitês da ALSHOP e da ABF, presidi a Associação de Lojistas do Shopping Morumbi por dois mandatos, fundei o Grupo DOM e lecionei em MBAs da FGV e do PROVAR FIA/USP. Hoje lidero a Up.INTELLIG3NCE, onde criei o ORG4NIZ.Up e o SC4LE.UP, além de atuar como mentor de marcas, conselheiro consultivo e palestrante internacional."></p>
+
+            <img class="mp-about-signature mp-bio-sig-reveal" src="/marinho-ponci-logo.webp" alt="Assinatura de Marinho Ponci" loading="lazy">
           </div>
+        </div>
+      </div>
 
-          <img class="mp-about-signature" src="/marinho-ponci-logo.webp" alt="Assinatura de Marinho Ponci" loading="lazy">
+      <!-- LIVROS & CITAÇÕES: VITRINE FULL-BLEED IMERSIVA (SEM DOSSIÊS) -->
+      <div class="mp-books-editorial reveal" id="mp-books-editorial">
+        <div class="mp-wrap mp-books-header">
+          <span class="mp-eyebrow">Livros &amp; Citações</span>
+          <p class="mp-books-cue">Passe o mouse sobre cada obra para ler a citação</p>
+        </div>
+
+        <div class="mp-books-wall" id="mp-books-strip" aria-label="Livros e citações">
+          <article class="mp-book-panel" tabindex="0">
+            <div class="mp-book-panel-media">
+              <img src="/novo/livro-7-franquehabitos.png" alt="Os 7 Franquehábitos do Franqueado de Alta Performance" decoding="async">
+            </div>
+            <div class="mp-book-panel-shade" aria-hidden="true"></div>
+            <div class="mp-book-panel-content">
+              <span class="mp-book-panel-kicker">Livro · Menção</span>
+              <h3>Os 7 Franquehábitos do Franqueado de Alta Performance</h3>
+              <span class="mp-book-panel-author">Denis Santini · Digitaliza (2022)</span>
+              <p class="mp-book-panel-quote">Meu nome é mencionado na obra <em>Os 7 Franquehábitos do Franqueado de Alta Performance</em>, de Denis Santini, publicada em 2022 pela Digitaliza — uma publicação que aborda os hábitos e comportamentos associados à alta performance no franchising.</p>
+            </div>
+          </article>
+
+          <article class="mp-book-panel" tabindex="0">
+            <div class="mp-book-panel-media">
+              <img src="/novo/livro-bold.png" alt="BOLD: How to Be Brave in Business and Win" decoding="async">
+            </div>
+            <div class="mp-book-panel-shade" aria-hidden="true"></div>
+            <div class="mp-book-panel-content">
+              <span class="mp-book-panel-kicker">Livro Internacional · Estudo de Caso</span>
+              <h3>BOLD: How to Be Brave in Business and Win</h3>
+              <span class="mp-book-panel-author">Shaun Smith &amp; Andy Milligan</span>
+              <p class="mp-book-panel-quote">Minha trajetória profissional é apresentada em <em>BOLD: How to Be Brave in Business and Win</em>. A obra reúne estudos de caso de empresas que se destacaram pela construção de marcas e experiência do cliente, registrando minha atuação na diretoria de marketing e estratégia de posicionamento.</p>
+            </div>
+          </article>
+
+          <article class="mp-book-panel" tabindex="0">
+            <div class="mp-book-panel-media">
+              <img src="/novo/livro-mkt-franquias.png" alt="Marketing para Franquias" decoding="async">
+            </div>
+            <div class="mp-book-panel-shade" aria-hidden="true"></div>
+            <div class="mp-book-panel-content">
+              <span class="mp-book-panel-kicker">Livro · Especialista Convidado</span>
+              <h3>Marketing para Franquias</h3>
+              <span class="mp-book-panel-author">Denis Santini &amp; Filomena Garcia · Saraiva (2012)</span>
+              <p class="mp-book-panel-quote">Participação como especialista convidado em <em>Marketing para Franquias</em>, publicado pela Editora Saraiva em 2012. A convite dos autores, compartilhei insights, comentários e experiências executivas sobre marketing, marcas e expansão de redes de franquias, publicados com identificação do meu nome.</p>
+            </div>
+          </article>
+
+          <article class="mp-book-panel" tabindex="0">
+            <div class="mp-book-panel-media">
+              <img src="/novo/livro-pimenta.png" alt="E Se Colocar Pimenta? — A história da marca mais quente do Brasil" decoding="async">
+            </div>
+            <div class="mp-book-panel-shade" aria-hidden="true"></div>
+            <div class="mp-book-panel-content">
+              <span class="mp-book-panel-kicker">Livro · Trajetória Chilli Beans</span>
+              <h3>E Se Colocar Pimenta?</h3>
+              <span class="mp-book-panel-author">Caito Maia &amp; Rodolfo Araújo · Editora Campus</span>
+              <p class="mp-book-panel-quote"><em>E Se Colocar Pimenta? — A história da marca mais quente do Brasil. Sem cortes.</em> A obra conta a criação e o desenvolvimento da Chilli Beans, reunindo experiências e bastidores, e registra passagens da minha trajetória profissional e participação na história retratada pelos autores.</p>
+            </div>
+          </article>
+
+          <article class="mp-book-panel" tabindex="0">
+            <div class="mp-book-panel-media">
+              <img src="/novo/livro-engenharia-invisivel.png" alt="Engenharia Invisível — Estratégia e Bastidores de Eventos Inesquecíveis" decoding="async">
+            </div>
+            <div class="mp-book-panel-shade" aria-hidden="true"></div>
+            <div class="mp-book-panel-content">
+              <span class="mp-book-panel-kicker">Livro · Referência em Eventos</span>
+              <h3>Engenharia Invisível — Estratégia e Bastidores de Eventos Inesquecíveis</h3>
+              <span class="mp-book-panel-author">Carla Magalhães</span>
+              <p class="mp-book-panel-quote">Minha atuação profissional é mencionada na obra como referência pela eficiência na concepção e execução de grandes eventos corporativos durante minha passagem como Diretor de Marketing — destacando planejamento, logística, gestão de equipes e excelência na execução.</p>
+            </div>
+          </article>
+
+          <article class="mp-book-panel" tabindex="0">
+            <div class="mp-book-panel-media">
+              <img src="/novo/livro-franchising-na-real.png" alt="Franchising na Real — Melitha Novoa Prado" decoding="async">
+            </div>
+            <div class="mp-book-panel-shade" aria-hidden="true"></div>
+            <div class="mp-book-panel-content">
+              <span class="mp-book-panel-kicker">Livro · Entrevistado</span>
+              <h3>Franchising na Real</h3>
+              <span class="mp-book-panel-author">Melitha Novoa Prado · Clube de Autores (2013)</span>
+              <p class="mp-book-panel-quote">Participação como entrevistado em <em>Franchising na Real</em>, de Melitha Novoa Prado, publicado pela Editora Clube de Autores em 2013. A convite da autora, compartilhei impressões, opiniões e experiências profissionais sobre o mercado de franchising — contribuições incorporadas à obra com registro do meu nome, baseadas em mais de 38 anos de atuação no desenvolvimento de negócios, construção de marcas, gestão e expansão de redes de franquias.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 03. TICKER EDITORIAL COM RESPIRO ENTRE O HERO E SOBRE -->
-    <div class="mp-ticker-spacer" aria-hidden="true">
-      <div class="mp-ticker">
-        <div class="mp-ticker-track">
-          <div class="mp-ticker-group">
-            <span>MARINHO PONCI</span><span class="mp-ticker-sep"></span>
-            <span>UP.INTELLIG3NCE</span><span class="mp-ticker-sep"></span>
-            <span>ORG4NIZE.UP</span><span class="mp-ticker-sep"></span>
-            <span>SC4LE.UP</span><span class="mp-ticker-sep"></span>
-            <span>DOSSIÊS DE FRANQUIAS</span><span class="mp-ticker-sep"></span>
-            <span>+38 ANOS DE EXPERIÊNCIA</span><span class="mp-ticker-sep"></span>
+
+    <!-- 05. SOLUÇÕES — SEQUÊNCIA IMERSIVA EM TRAÇO MINIMALISTA (ORG4NIZ.Up -> SC4LE.UP -> Up.INTELLIG3NCE) -->
+    <section class="mp-products-journey" id="solucoes" aria-label="Soluções do Ecossistema">
+      <!-- Filtro sutil de nanquim/rabisco para os traços arquitetônicos -->
+      <svg class="mp-sketch-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="mp-ink-sketch" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+      </svg>
+
+      <!-- ETAPA 1: ORG4NIZ.Up (GAVETAS EM RABISCO MINIMALISTA -> LOGO E DESCRIÇÃO) -->
+      <div class="mp-prod-scene is-organize" id="sol-organize">
+        <div class="mp-prod-grid-bg" aria-hidden="true"></div>
+        <div class="mp-wrap mp-prod-stage">
+          <div class="mp-prod-visual" aria-hidden="true">
+            <svg class="mp-sketch-svg is-drawers" viewBox="0 0 460 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g filter="url(#mp-ink-sketch)" stroke="#F2F2EE" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Corpo principal da cômoda isométrica -->
+                <path class="sk-line" data-step="1" stroke-width="2.2" d="M122 104 L256 54 L344 92 L210 144 Z"/>
+                <path class="sk-line" data-step="1" stroke-width="2.2" d="M122 104 L122 426 L210 472 L210 144"/>
+                <path class="sk-line" data-step="1" stroke-width="2.2" d="M344 92 L344 416 L210 472"/>
+                <!-- Base e pés -->
+                <path class="sk-line" data-step="1" stroke-width="2" d="M86 430 L122 414 M86 430 L196 492 L242 472 M86 430 L86 462 L196 524 L196 492"/>
+                <path class="sk-line" data-step="1" stroke-width="1.8" d="M154 442 L154 472 M166 448 L166 476"/>
+
+                <!-- Topo: despertador + bandeja de papéis -->
+                <g class="sk-group" data-step="2">
+                  <circle class="sk-line" stroke-width="2" cx="154" cy="82" r="20"/>
+                  <path class="sk-line" stroke-width="1.8" d="M154 82 L154 71 M154 82 L162 86 M137 64 C132 58 142 54 147 61 M171 64 C176 58 166 54 161 61 M142 100 L138 106 M166 100 L170 106"/>
+                  <path class="sk-line" stroke-width="2" d="M184 74 L244 50 L282 68 L222 92 Z M184 74 L184 96 L222 114 L282 90 L282 68 M222 92 L222 114"/>
+                  <path class="sk-line" stroke-width="1.4" d="M196 76 L242 58 M204 80 L250 62 M288 86 L312 76 L326 84 L302 94 Z"/>
+                </g>
+
+                <!-- Gaveta superior direita (bem aberta) -->
+                <g class="sk-group sk-drawer-float is-df1" data-step="3">
+                  <path class="sk-line" stroke-width="2.2" d="M210 156 L354 98 L402 120 L258 178 Z"/>
+                  <path class="sk-line" stroke-width="2.2" d="M258 178 L402 120 L402 156 L258 214 Z"/>
+                  <path class="sk-line" stroke-width="2" d="M210 156 L210 192 L258 214"/>
+                  <path class="sk-line" stroke-width="1.5" d="M242 154 L344 114 M254 162 L354 122 M296 144 L318 154"/>
+                  <path class="sk-line" stroke-width="2.2" d="M314 166 C322 174 352 162 358 148"/>
+                </g>
+
+                <!-- Gaveta lateral esquerda alta -->
+                <g class="sk-group sk-drawer-float is-df2" data-step="3">
+                  <path class="sk-line" stroke-width="2.1" d="M64 150 L122 126 L168 150 L110 174 Z"/>
+                  <path class="sk-line" stroke-width="2.1" d="M64 150 L64 184 L110 208 L168 184 L168 150 M110 174 L110 208"/>
+                  <path class="sk-line" stroke-width="2" d="M78 176 C84 184 96 188 102 184"/>
+                </g>
+
+                <!-- Gaveta central larga -->
+                <g class="sk-group sk-drawer-float is-df3" data-step="4">
+                  <path class="sk-line" stroke-width="2.2" d="M210 226 L378 156 L422 178 L254 248 Z"/>
+                  <path class="sk-line" stroke-width="2.2" d="M254 248 L422 178 L422 214 L254 284 Z"/>
+                  <path class="sk-line" stroke-width="2" d="M210 226 L210 262 L254 284"/>
+                  <!-- Sub-gaveta interna -->
+                  <path class="sk-line" stroke-width="1.6" d="M248 214 L334 178 L364 192 L278 228 Z"/>
+                  <path class="sk-line" stroke-width="2.2" d="M318 238 C328 248 362 234 370 218"/>
+                </g>
+
+                <!-- Gaveta esquerda média saindo forte -->
+                <g class="sk-group sk-drawer-float is-df4" data-step="4">
+                  <path class="sk-line" stroke-width="2.1" d="M34 224 L112 190 L166 218 L88 252 Z"/>
+                  <path class="sk-line" stroke-width="2.1" d="M34 224 L34 256 L88 284 L166 250 L166 218 M88 252 L88 284"/>
+                  <path class="sk-line" stroke-width="1.4" d="M62 222 L114 200 M74 230 L126 208"/>
+                  <circle class="sk-line" stroke-width="2" cx="60" cy="256" r="4"/>
+                </g>
+
+                <!-- Gaveta frontal gigante (destaque central) -->
+                <g class="sk-group sk-drawer-float is-df1" data-step="5">
+                  <path class="sk-line" stroke-width="2.4" d="M216 296 L392 220 L438 244 L262 320 Z"/>
+                  <path class="sk-line" stroke-width="2.4" d="M262 320 L438 244 L438 286 L262 362 Z"/>
+                  <path class="sk-line" stroke-width="2.1" d="M216 296 L216 338 L262 362"/>
+                  <!-- Divisórias e hachuras -->
+                  <path class="sk-line" stroke-width="1.5" d="M260 288 L378 236 M278 298 L394 246 M322 260 L348 274"/>
+                  <!-- Puxador principal em verde esmeralda -->
+                  <path class="sk-line sk-accent" stroke="#1CF28B" stroke-width="2.8" d="M326 312 C338 324 378 308 386 290"/>
+                </g>
+
+                <!-- Gaveta esquerda baixa com puxador esmeralda -->
+                <g class="sk-group sk-drawer-float is-df2" data-step="5">
+                  <path class="sk-line" stroke-width="2.1" d="M52 332 L120 302 L172 330 L104 360 Z"/>
+                  <path class="sk-line" stroke-width="2.1" d="M52 332 L52 368 L104 396 L172 366 L172 330 M104 360 L104 396"/>
+                  <circle class="sk-line sk-accent" stroke="#1CF28B" stroke-width="2.6" cx="78" cy="366" r="5.5"/>
+                </g>
+
+                <!-- Gavetas inferiores em cascata -->
+                <g class="sk-group" data-step="6">
+                  <path class="sk-line" stroke-width="2.1" d="M218 374 L356 314 L398 336 L260 396 Z"/>
+                  <path class="sk-line" stroke-width="2.1" d="M260 396 L398 336 L398 370 L260 430 Z"/>
+                  <path class="sk-line" stroke-width="2" d="M218 374 L218 408 L260 430"/>
+                  <path class="sk-line" stroke-width="2" d="M314 388 C322 396 348 386 354 374"/>
+
+                  <!-- Gaveta inferior frontal saliente -->
+                  <path class="sk-line" stroke-width="2.2" d="M164 468 L286 414 L334 440 L212 494 Z"/>
+                  <path class="sk-line" stroke-width="2.2" d="M212 494 L334 440 L334 480 L212 534 Z"/>
+                  <path class="sk-line" stroke-width="2" d="M164 468 L164 508 L212 534"/>
+                  <rect class="sk-line" stroke-width="1.7" x="254" y="472" width="34" height="22" transform="skewY(-24)"/>
+                  <circle class="sk-line" stroke-width="2" cx="234" cy="502" r="4"/>
+                  <circle class="sk-line" stroke-width="2" cx="312" cy="468" r="4"/>
+
+                  <!-- Mini gavetas inferiores direitas -->
+                  <path class="sk-line" stroke-width="1.8" d="M346 400 L414 370 L438 384 L370 414 Z M370 414 L438 384 L438 408 L370 438 Z"/>
+                  <path class="sk-line" stroke-width="1.8" d="M338 456 L396 430 L416 442 L358 468 Z M358 468 L416 442 L416 464 L358 490 Z"/>
+                </g>
+              </g>
+            </svg>
           </div>
-          <div class="mp-ticker-group">
-            <span>MARINHO PONCI</span><span class="mp-ticker-sep"></span>
-            <span>UP.INTELLIG3NCE</span><span class="mp-ticker-sep"></span>
-            <span>ORG4NIZE.UP</span><span class="mp-ticker-sep"></span>
-            <span>SC4LE.UP</span><span class="mp-ticker-sep"></span>
-            <span>DOSSIÊS DE FRANQUIAS</span><span class="mp-ticker-sep"></span>
-            <span>+38 ANOS DE EXPERIÊNCIA</span><span class="mp-ticker-sep"></span>
+
+          <div class="mp-prod-info">
+            <div class="mp-prod-brand">
+              <img class="mp-prod-logo-img is-organize-logo" src="/novo/organize-up-logo.png?v=64" alt="ORG4NIZ.Up" decoding="async">
+            </div>
+            <p class="mp-prod-desc">Organize a rotina administrativa, os processos e a operação da sua empresa para planejar os próximos passos com clareza, solidez e previsibilidade.</p>
+            <a class="mp-prod-link" href="organize.html">
+              <span>Conhecer ORG4NIZ.Up</span>
+              <span class="mp-prod-arrow" aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- 05. SOLUÇÕES — PALCO IMERSIVO COM CROSSFADE FULL-BLEED -->
-    <section class="mp-section mp-sol-cinema" id="solucoes">
-      <div class="mp-sol-backdrops" aria-hidden="true">
-        <img class="mp-sol-bg is-active" data-sol-bg="organize" src="/franquia%2001%20.png" alt="">
-        <img class="mp-sol-bg" data-sol-bg="scale" src="/euro-expansion.jpg" alt="">
-        <div class="mp-sol-bg-scrim"></div>
-      </div>
+      <!-- ETAPA 2: SC4LE.UP (PRÉDIOS + ÍCONE CHECK-IN EM RABISCO MINIMALISTA -> LOGO E DESCRIÇÃO) -->
+      <div class="mp-prod-scene is-scale" id="sol-scale">
+        <div class="mp-prod-grid-bg" aria-hidden="true"></div>
+        <div class="mp-wrap mp-prod-stage">
+          <div class="mp-prod-visual" aria-hidden="true">
+            <svg class="mp-sketch-svg is-skyline" viewBox="0 0 540 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g filter="url(#mp-ink-sketch)" stroke="#F2F2EE" stroke-linecap="round" stroke-linejoin="round">
+                <!-- 1. Malha urbana isométrica rica + avenidas + rotatória central aberta -->
+                <g class="sk-group" data-step="1">
+                  <path class="sk-line" stroke="rgba(242,242,238,0.34)" stroke-width="1.3" d="M18 408 L270 286 L522 408 L270 534 Z"/>
+                  <path class="sk-line" stroke="rgba(242,242,238,0.22)" stroke-width="1.1" d="M68 434 L320 312 M122 460 L374 338 M176 486 L428 364 M224 510 L476 388"/>
+                  <path class="sk-line" stroke="rgba(242,242,238,0.22)" stroke-width="1.1" d="M72 382 L324 506 M126 356 L378 480 M180 330 L432 454 M228 306 L480 430"/>
+                  <!-- Avenidas principais convergindo para a praça do check-in -->
+                  <path class="sk-line" stroke="rgba(242,242,238,0.48)" stroke-width="1.6" d="M48 396 L206 408 M334 408 L492 396 M140 472 L226 426 M314 426 L400 472"/>
+                  <!-- Praça / Rotatória central -->
+                  <ellipse class="sk-line" stroke="rgba(242,242,238,0.62)" stroke-width="1.7" cx="270" cy="406" rx="66" ry="26" fill="#07080A"/>
+                  <ellipse class="sk-line sk-accent" stroke="rgba(28,242,139,0.6)" stroke-width="1.4" cx="270" cy="406" rx="38" ry="15" fill="none"/>
+                </g>
 
-      <div class="mp-wrap mp-sol-cinema-grid">
-        <div class="mp-sol-cinema-head reveal">
-          <h2>
-            <span class="mp-sol-line">SEM CONTROLE,</span>
-            <span class="mp-sol-line mp-highlight">SEM LIBERDADE.</span>
-          </h2>
-          <p>Decida por onde começar de acordo com o seu momento.</p>
-        </div>
+                <!-- 2. Skyline profundo (torres altas escalonadas no horizonte — preenchimento sólido) -->
+                <g class="sk-group sk-bldg-rise is-br1" data-step="2">
+                  <!-- Torre horizonte extrema esquerda -->
+                  <polygon fill="#0A0C0F" stroke="none" points="52,374 52,196 86,180 118,196 118,374 86,390"/>
+                  <polygon fill="#12161C" stroke="none" points="52,196 86,180 118,196 86,212"/>
+                  <polygon fill="#060709" stroke="none" points="86,212 118,196 118,374 86,390"/>
+                  <path class="sk-line" stroke-width="1.9" d="M52 374 L52 196 L86 180 L118 196 L118 374 M52 196 L86 212 L118 196 M86 212 L86 388"/>
+                  <path class="sk-line" stroke="rgba(242,242,238,0.42)" stroke-width="1.1" d="M61 222 L78 230 M61 240 L78 248 M61 258 L78 266 M61 276 L78 284 M61 294 L78 302 M61 312 L78 320"/>
 
-        <div class="mp-sol-cinema-list" id="ecosystem-showcase">
-          <a class="mp-sol-entry is-active" href="organize.html" data-sol-target="organize">
-            <div class="mp-sol-entry-top">
-              <h3>ORG4NIZE.Up</h3>
-              <span class="mp-sol-entry-arrow" aria-hidden="true">→</span>
-            </div>
-            <div class="mp-sol-entry-body">
-              <div class="mp-sol-entry-inner">
-                <p>Coloque finanças, rotina e processos em ordem para sair do operacional e ter o controle real da sua empresa nas mãos.</p>
-                <div class="mp-sol-entry-media">
-                  <img src="/franquia%2001%20.png" alt="ORG4NIZE.Up" loading="lazy">
-                </div>
-              </div>
-            </div>
-          </a>
+                  <!-- Arranha-céu Art-Deco esquerda (com recuo superior + antena) -->
+                  <polygon fill="#0C0E12" stroke="none" points="106,368 106,144 152,122 196,144 196,368 152,390"/>
+                  <polygon fill="#151920" stroke="none" points="106,144 152,122 196,144 152,166"/>
+                  <polygon fill="#06070A" stroke="none" points="152,166 196,144 196,368 152,390"/>
+                  <polygon fill="#0E1116" stroke="none" points="124,132 124,96 152,82 178,96 178,132 152,146"/>
+                  <polygon fill="#181D25" stroke="none" points="124,96 152,82 178,96 152,110"/>
+                  <path class="sk-line" stroke-width="2.1" d="M106 368 L106 144 L152 122 L196 144 L196 368 M106 144 L152 166 L196 144 M152 166 L152 388"/>
+                  <path class="sk-line" stroke-width="1.9" d="M124 132 L124 96 L152 82 L178 96 L178 132 M124 96 L152 110 L178 96 M152 82 L152 50"/>
+                  <circle class="sk-beacon-dot" cx="152" cy="48" r="2.8" fill="#1CF28B" stroke="none"/>
+                  <path class="sk-line" stroke="rgba(242,242,238,0.48)" stroke-width="1.2" d="M118 168 L118 352 M134 176 L134 360 M116 184 L144 198 M116 206 L144 220 M116 228 L144 242 M116 250 L144 264 M116 272 L144 286 M116 294 L144 308 M162 184 L186 172 M162 206 L186 194 M162 228 L186 216 M162 250 L186 238"/>
 
-          <a class="mp-sol-entry" href="scale.html" data-sol-target="scale">
-            <div class="mp-sol-entry-top">
-              <h3>SC4LE.Up</h3>
-              <span class="mp-sol-entry-arrow" aria-hidden="true">→</span>
+                  <!-- Torre baixa de transição fundo-centro -->
+                  <polygon fill="#0A0C10" stroke="none" points="194,352 194,218 228,202 260,218 260,352 228,368"/>
+                  <polygon fill="#12161D" stroke="none" points="194,218 228,202 260,218 228,234"/>
+                  <polygon fill="#060709" stroke="none" points="228,234 260,218 260,352 228,368"/>
+                  <path class="sk-line" stroke-width="1.8" d="M194 352 L194 218 L228 202 L260 218 L260 352 M194 218 L228 234 L260 218 M228 234 L228 364"/>
+                  <path class="sk-line" stroke="rgba(242,242,238,0.38)" stroke-width="1.1" d="M203 242 L220 250 M203 262 L220 270 M203 282 L220 290 M203 302 L220 310"/>
+
+                  <!-- Arranha-céu escalonado direita (torre mais alta com pináculo) -->
+                  <polygon fill="#0C0E12" stroke="none" points="338,368 338,136 386,112 432,136 432,368 386,392"/>
+                  <polygon fill="#151920" stroke="none" points="338,136 386,112 432,136 386,160"/>
+                  <polygon fill="#06070A" stroke="none" points="386,160 432,136 432,368 386,392"/>
+                  <polygon fill="#0E1116" stroke="none" points="356,124 356,82 386,68 414,82 414,124 386,138"/>
+                  <polygon fill="#181D25" stroke="none" points="356,82 386,68 414,82 386,96"/>
+                  <path class="sk-line" stroke-width="2.1" d="M338 368 L338 136 L386 112 L432 136 L432 368 M338 136 L386 160 L432 136 M386 160 L386 390"/>
+                  <path class="sk-line" stroke-width="1.9" d="M356 124 L356 82 L386 68 L414 82 L414 124 M356 82 L386 96 L414 82 M386 68 L386 32"/>
+                  <circle class="sk-beacon-dot is-b2" cx="386" cy="30" r="2.8" fill="#1CF28B" stroke="none"/>
+                  <path class="sk-line" stroke="rgba(242,242,238,0.48)" stroke-width="1.2" d="M350 162 L350 350 M368 172 L368 360 M348 178 L378 192 M348 200 L378 214 M348 222 L378 236 M348 244 L378 258 M348 266 L378 280 M348 288 L378 302 M396 178 L422 166 M396 200 L422 188 M396 222 L422 210 M396 244 L422 232"/>
+
+                  <!-- Torre horizonte extrema direita -->
+                  <polygon fill="#0A0C0F" stroke="none" points="426,376 426,214 460,198 492,214 492,376 460,392"/>
+                  <polygon fill="#12161C" stroke="none" points="426,214 460,198 492,214 460,230"/>
+                  <polygon fill="#060709" stroke="none" points="460,230 492,214 492,376 460,392"/>
+                  <path class="sk-line" stroke-width="1.9" d="M426 376 L426 214 L460 198 L492 214 L492 376 M426 214 L460 230 L492 214 M460 230 L460 390"/>
+                  <path class="sk-line" stroke="rgba(242,242,238,0.4)" stroke-width="1.1" d="M436 242 L452 250 M436 262 L452 270 M436 282 L452 290 M436 302 L452 310"/>
+                </g>
+
+                <!-- 3. Torres intermediárias emoldurando as avenidas -->
+                <g class="sk-group sk-bldg-rise is-br2" data-step="3">
+                  <!-- Torre média esquerda -->
+                  <polygon fill="#0E1116" stroke="none" points="24,412 24,254 68,232 112,254 112,412 68,434"/>
+                  <polygon fill="#171C24" stroke="none" points="24,254 68,232 112,254 68,276"/>
+                  <polygon fill="#07090C" stroke="none" points="68,276 112,254 112,412 68,434"/>
+                  <path class="sk-line" stroke-width="2.2" d="M24 412 L24 254 L68 232 L112 254 L112 412 L68 434 Z M24 254 L68 276 L112 254 M68 276 L68 434"/>
+                  <path class="sk-line" stroke="rgba(242,242,238,0.52)" stroke-width="1.25" d="M34 282 L60 295 M34 304 L60 317 M34 326 L60 339 M34 348 L60 361 M34 370 L60 383 M34 392 L60 405 M76 292 L102 279 M76 314 L102 301 M76 336 L102 323 M76 358 L102 345"/>
+
+                  <!-- Torre média interna esquerda -->
+                  <polygon fill="#0F1218" stroke="none" points="128,402 128,258 168,238 206,258 206,402 168,422"/>
+                  <polygon fill="#181E27" stroke="none" points="128,258 168,238 206,258 168,278"/>
+                  <polygon fill="#08090D" stroke="none" points="168,278 206,258 206,402 168,422"/>
+                  <path class="sk-line" stroke-width="2.2" d="M128 402 L128 258 L168 238 L206 258 L206 402 L168 422 Z M128 258 L168 278 L206 258 M168 278 L168 422"/>
+                  <path class="sk-line" stroke="rgba(242,242,238,0.52)" stroke-width="1.2" d="M138 286 L160 297 M138 308 L160 319 M138 330 L160 341 M138 352 L160 363 M138 374 L160 385 M176 294 L198 283 M176 316 L198 305 M176 338 L198 327"/>
+
+                  <!-- Torre média interna direita -->
+                  <polygon fill="#0F1218" stroke="none" points="334,402 334,248 374,228 412,248 412,402 374,422"/>
+                  <polygon fill="#181E27" stroke="none" points="334,248 374,228 412,248 374,268"/>
+                  <polygon fill="#08090D" stroke="none" points="374,268 412,248 412,402 374,422"/>
+                  <path class="sk-line" stroke-width="2.2" d="M334 402 L334 248 L374 228 L412 248 L412 402 L374 422 Z M334 248 L374 268 L412 248 M374 268 L374 422"/>
+                  <path class="sk-line" stroke="rgba(242,242,238,0.52)" stroke-width="1.2" d="M344 276 L366 287 M344 298 L366 309 M344 320 L366 331 M344 342 L366 353 M344 364 L366 375 M382 284 L404 273 M382 306 L404 295 M382 328 L404 317"/>
+
+                  <!-- Torre média extrema direita -->
+                  <polygon fill="#0E1116" stroke="none" points="428,414 428,274 470,254 510,274 510,414 470,434"/>
+                  <polygon fill="#171C24" stroke="none" points="428,274 470,254 510,274 470,294"/>
+                  <polygon fill="#07090C" stroke="none" points="470,294 510,274 510,414 470,434"/>
+                  <path class="sk-line" stroke-width="2.1" d="M428 414 L428 274 L470 254 L510 274 L510 414 L470 434 Z M428 274 L470 294 L510 274 M470 294 L470 434"/>
+                  <path class="sk-line" stroke="rgba(242,242,238,0.48)" stroke-width="1.2" d="M438 304 L462 316 M438 326 L462 338 M438 348 L462 360 M438 370 L462 382"/>
+                </g>
+
+                <!-- 4. Quarteirões frontais + árvores minimalistas (profundidade de metrópole real) -->
+                <g class="sk-group sk-bldg-rise is-br3" data-step="4">
+                  <!-- Quarteirão frontal esquerdo -->
+                  <polygon fill="#11151C" stroke="none" points="90,452 90,378 134,356 178,378 178,452 134,474"/>
+                  <polygon fill="#1B212B" stroke="none" points="90,378 134,356 178,378 134,400"/>
+                  <polygon fill="#080A0E" stroke="none" points="134,400 178,378 178,452 134,474"/>
+                  <path class="sk-line" stroke-width="2.1" d="M90 452 L90 378 L134 356 L178 378 L178 452 L134 474 Z M90 378 L134 400 L178 378 M134 400 L134 474"/>
+                  <path class="sk-line" stroke="rgba(242,242,238,0.5)" stroke-width="1.2" d="M100 406 L124 418 M100 426 L124 438 M142 414 L168 402 M142 434 L168 422"/>
+
+                  <!-- Quarteirão frontal direito -->
+                  <polygon fill="#11151C" stroke="none" points="362,452 362,368 406,346 450,368 450,452 406,474"/>
+                  <polygon fill="#1B212B" stroke="none" points="362,368 406,346 450,368 406,390"/>
+                  <polygon fill="#080A0E" stroke="none" points="406,390 450,368 450,452 406,474"/>
+                  <path class="sk-line" stroke-width="2.1" d="M362 452 L362 368 L406 346 L450 368 L450 452 L406 474 Z M362 368 L406 390 L450 368 M406 390 L406 474"/>
+                  <path class="sk-line" stroke="rgba(242,242,238,0.5)" stroke-width="1.2" d="M372 396 L396 408 M372 418 L396 430 M414 404 L440 392 M414 426 L440 414"/>
+
+                  <!-- Bloco baixo sul (base frontal) -->
+                  <polygon fill="#10141A" stroke="none" points="224,492 224,458 270,436 316,458 316,492 270,514"/>
+                  <polygon fill="#192029" stroke="none" points="224,458 270,436 316,458 270,480"/>
+                  <polygon fill="#080A0E" stroke="none" points="270,480 316,458 316,492 270,514"/>
+                  <path class="sk-line" stroke-width="2" d="M224 492 L224 458 L270 436 L316 458 L316 492 L270 514 Z M224 458 L270 480 L316 458 M270 480 L270 514"/>
+
+                  <!-- Mini árvores geométricas ao redor da praça -->
+                  <circle class="sk-line" stroke-width="1.5" cx="198" cy="422" r="6" fill="#090C0F"/>
+                  <circle class="sk-line" stroke-width="1.5" cx="212" cy="434" r="5" fill="#090C0F"/>
+                  <circle class="sk-line" stroke-width="1.5" cx="342" cy="422" r="6" fill="#090C0F"/>
+                  <circle class="sk-line" stroke-width="1.5" cx="328" cy="434" r="5" fill="#090C0F"/>
+                </g>
+
+                <!-- 5. Ondas de impacto/radar no centro exato da rotatória -->
+                <ellipse class="sk-pin-radar" cx="270" cy="406" rx="30" ry="12" stroke="#1CF28B" stroke-width="1.9" fill="none"/>
+                <ellipse class="sk-pin-radar is-r2" cx="270" cy="406" rx="30" ry="12" stroke="#1CF28B" stroke-width="1.3" fill="none"/>
+
+                <!-- 6. ÍCONE DO CHECK-IN NO CORAÇÃO DA CIDADE (CORREDOR LIMPO + RELEVO 3D) -->
+                <g class="sk-group sk-pin-group" data-step="5">
+                  <!-- Sombra luminosa na praça -->
+                  <ellipse cx="270" cy="406" rx="18" ry="7" fill="rgba(28,242,139,0.26)" stroke="none"/>
+                  <!-- Corpo sólido do pino para leitura cristalina -->
+                  <path fill="#071A12" stroke="none" d="M270 156 C224 156 194 188 194 234 C194 294 270 392 270 392 C270 392 346 294 346 234 C346 188 316 156 270 156 Z"/>
+                  <!-- Contorno principal em verde esmeralda + relevo 3D em nanquim branco -->
+                  <path class="sk-line sk-accent" stroke="#1CF28B" stroke-width="3.6" d="M270 156 C224 156 194 188 194 234 C194 294 270 392 270 392 C270 392 346 294 346 234 C346 188 316 156 270 156 Z"/>
+                  <path class="sk-line" stroke="#F2F2EE" stroke-width="2.1" d="M279 158 C321 160 355 190 355 236 C355 294 279 392 279 392"/>
+                  <!-- Abertura circular do pino -->
+                  <circle class="sk-line sk-accent" fill="#050505" stroke="#1CF28B" stroke-width="3.4" cx="270" cy="232" r="30"/>
+                  <path class="sk-line" stroke="#F2F2EE" stroke-width="1.7" d="M279 206 C294 210 304 222 304 236 C304 250 294 260 279 262"/>
+                  <!-- Hachuras finas de nanquim na lateral 3D -->
+                  <path class="sk-line sk-accent" stroke="#1CF28B" stroke-width="1.4" d="M342 216 L351 220 M344 236 L353 240 M340 256 L349 260 M329 280 L338 284 M314 306 L323 310"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="mp-prod-info">
+            <div class="mp-prod-brand">
+              <img class="mp-prod-logo-img" src="/novo/scale-up-logo.png?v=65" alt="SC4LE.Up" decoding="async">
             </div>
-            <div class="mp-sol-entry-body">
-              <div class="mp-sol-entry-inner">
-                <p>Decida onde, como e com quem expandir sua operação ou rede de franquias sem colocar em risco o que você construiu.</p>
-                <div class="mp-sol-entry-media">
-                  <img src="/euro-expansion.jpg" alt="SC4LE.Up" loading="lazy">
-                </div>
-              </div>
-            </div>
-          </a>
+            <p class="mp-prod-desc">Mais informação e critério para decidir onde, como e com quem expandir — unindo metodologia de expansão, conhecimento de franchising, dados de mercado e inteligência artificial.</p>
+            <a class="mp-prod-link" href="scale.html">
+              <span>Conhecer SC4LE.UP</span>
+              <span class="mp-prod-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -211,139 +516,217 @@
       </div>
     </section>
 
-    <!-- 06. DOSSIÊS DE FRANQUIAS — MASTHEAD EDITORIAL + PALCO ARREDONDADO -->
-    <section class="mp-section mp-dossies-article" id="dossies" aria-label="Dossiês de Franquias">
+    <!-- 06. YOUTUBE — MARINHO PONCI -->
+    <section class="mp-section mp-yt-section" id="youtube" aria-label="YouTube de Marinho Ponci">
       <div class="mp-wrap">
-        <header class="mp-article-masthead reveal">
-          <h2 class="mp-article-word">DOSSIÊS</h2>
-          <div class="mp-article-aside">
-            <p class="mp-article-lead">Tudo sobre franquias<br>em dois dossiês.</p>
-            <a class="mp-article-cta-link" href="dossies.html">Ver todos os dossiês <span aria-hidden="true">↗</span></a>
-          </div>
+        <header class="mp-yt-head is-minimal reveal">
+          <span class="mp-eyebrow">YouTube · @MarinhoPonci</span>
+          <a class="mp-yt-channel-btn" href="https://www.youtube.com/@MarinhoPonci" target="_blank" rel="noopener noreferrer">
+            <span>Abrir canal no YouTube</span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </header>
 
-        <div class="mp-article-canvas">
-          <a class="mp-article-edition is-franqueado" href="dossie-franqueado.html">
-            <div class="mp-studio-scene" aria-hidden="true">
-              <span class="mp-studio-beam"></span>
-              <span class="mp-studio-rim"></span>
-              <span class="mp-studio-plinth"></span>
+        <div class="mp-yt-grid">
+          <button class="mp-yt-card" type="button" data-yt-id="dzRoW6WY5uU" data-yt-title="Workshop Brasil – Portugal" aria-label="Assistir: Workshop Brasil – Portugal">
+            <div class="mp-yt-thumb">
+              <img class="mp-yt-thumb-img" src="/hero-bg-marinho-europa.webp" alt="Workshop Brasil – Portugal — Marinho Ponci" loading="lazy">
+              <span class="mp-yt-scrim" aria-hidden="true"></span>
+              <span class="mp-yt-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              </span>
+              <span class="mp-yt-tag">@MarinhoPonci</span>
             </div>
-            <div class="mp-article-edition-stage" aria-hidden="true">
-              <div class="mp-mockup-book">
-                <span class="mp-mockup-pages"></span>
-                <div class="mp-mockup-cover">
-                  <span class="mp-mockup-spine"></span>
-                  <img src="/capa%20ebook%20docie.png" alt="Capa do Dossiê do Futuro Franqueado" loading="lazy">
-                  <span class="mp-mockup-gloss"></span>
-                </div>
-              </div>
-              <div class="mp-mockup-shadow"></div>
+            <div class="mp-yt-meta">
+              <h3>Workshop Brasil – Portugal</h3>
+              <p>Como estruturar sua empresa para atravessar fronteiras e expandir para a Europa.</p>
             </div>
-            <div class="mp-article-edition-foot">
-              <div class="mp-article-edition-copy">
-                <h3>Dossiê do Futuro Franqueado</h3>
-                <p>O que avaliar antes de assinar um contrato e colocar seu capital em jogo.</p>
-                <span class="mp-article-mobile-cta">Conhecer o Dossiê ↗</span>
-              </div>
-              <span class="mp-article-edition-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
+          </button>
 
-          <a class="mp-article-edition is-franqueador" href="dossie-franqueador.html">
-            <div class="mp-studio-scene is-alt" aria-hidden="true">
-              <span class="mp-studio-beam"></span>
-              <span class="mp-studio-rim"></span>
-              <span class="mp-studio-plinth"></span>
+          <button class="mp-yt-card" type="button" data-yt-id="_iUcS0r8Ct0" data-yt-title="Bate-papo com Jéssica França — CEO da Acium Europa" aria-label="Assistir: Bate-papo com Jéssica França — CEO da Acium Europa">
+            <div class="mp-yt-thumb">
+              <img class="mp-yt-thumb-img" src="/hero-bg-marinho-europa.webp" alt="Bate-papo com Jéssica França — CEO da Acium Europa" loading="lazy">
+              <span class="mp-yt-scrim" aria-hidden="true"></span>
+              <span class="mp-yt-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              </span>
+              <span class="mp-yt-tag">@MarinhoPonci</span>
             </div>
-            <div class="mp-article-edition-stage" aria-hidden="true">
-              <div class="mp-mockup-book is-png-edition">
-                <img src="/capa_franqueador.png" alt="Capa do Dossiê do Futuro Franqueador" loading="lazy">
-              </div>
-              <div class="mp-mockup-shadow"></div>
+            <div class="mp-yt-meta">
+              <h3>Bate-papo com Jéssica França — CEO da Acium Europa</h3>
+              <p>A jornada de expansão na Península Ibérica e os bastidores de crescer fora do Brasil.</p>
             </div>
-            <div class="mp-article-edition-foot">
-              <div class="mp-article-edition-copy">
-                <h3>Dossiê do Futuro Franqueador</h3>
-                <p>O caminho real para transformar sua operação em uma rede saudável e lucrativa.</p>
-                <span class="mp-article-mobile-cta">Conhecer o Dossiê ↗</span>
-              </div>
-              <span class="mp-article-edition-arrow" aria-hidden="true">↗</span>
+          </button>
+
+          <button class="mp-yt-card" type="button" data-yt-id="b-JSoYFrMXE" data-yt-title="Redes de Franquias: como criar e desenvolver bem estruturada" aria-label="Assistir: Redes de Franquias: como criar e desenvolver bem estruturada">
+            <div class="mp-yt-thumb">
+              <img class="mp-yt-thumb-img" src="/hero-bg-marinho-europa.webp" alt="Redes de Franquias — Marinho Ponci" loading="lazy">
+              <span class="mp-yt-scrim" aria-hidden="true"></span>
+              <span class="mp-yt-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              </span>
+              <span class="mp-yt-tag">@MarinhoPonci</span>
             </div>
-          </a>
+            <div class="mp-yt-meta">
+              <h3>Redes de Franquias: como criar e desenvolver</h3>
+              <p>Fundamentos para montar uma rede estruturada, saudável e capacitada para crescer.</p>
+            </div>
+          </button>
+
+          <button class="mp-yt-card" type="button" data-yt-id="Hw2qfnG-cfw" data-yt-title="Como escalar um negócio e saber se é a hora certa — Quebra Gelo Podcast #96" aria-label="Assistir: Como escalar um negócio e saber se é a hora certa">
+            <div class="mp-yt-thumb">
+              <img class="mp-yt-thumb-img" src="/hero-bg-marinho-europa.webp" alt="Quebra Gelo Podcast #96 — Marinho Ponci" loading="lazy">
+              <span class="mp-yt-scrim" aria-hidden="true"></span>
+              <span class="mp-yt-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              </span>
+              <span class="mp-yt-tag">Podcast #96</span>
+            </div>
+            <div class="mp-yt-meta">
+              <h3>Como escalar um negócio e saber se é a hora certa</h3>
+              <p>Os desafios reais de ampliar uma operação e decidir o momento exato de expandir.</p>
+            </div>
+          </button>
+
+          <button class="mp-yt-card" type="button" data-yt-id="c69kGP3HB_Q" data-yt-title="O mercado das franquias em Portugal — Capital Portugal" aria-label="Assistir: O mercado das franquias em Portugal">
+            <div class="mp-yt-thumb">
+              <img class="mp-yt-thumb-img" src="/hero-bg-marinho-europa.webp" alt="Capital Portugal — Franquias em Portugal com Marinho Ponci" loading="lazy">
+              <span class="mp-yt-scrim" aria-hidden="true"></span>
+              <span class="mp-yt-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              </span>
+              <span class="mp-yt-tag">Portugal</span>
+            </div>
+            <div class="mp-yt-meta">
+              <h3>O mercado das franquias em Portugal</h3>
+              <p>Análise de oportunidades, leitura local e critérios para investir com segurança na Europa.</p>
+            </div>
+          </button>
+
+          <button class="mp-yt-card" type="button" data-yt-id="v3lWWr0Chb8" data-yt-title="Cultura corporativa e expansão — Bastidores do Franchising (TV ABF)" aria-label="Assistir: Cultura corporativa e expansão — TV ABF">
+            <div class="mp-yt-thumb">
+              <img class="mp-yt-thumb-img" src="/hero-bg-marinho-europa.webp" alt="Bastidores do Franchising TV ABF — Marinho Ponci" loading="lazy">
+              <span class="mp-yt-scrim" aria-hidden="true"></span>
+              <span class="mp-yt-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              </span>
+              <span class="mp-yt-tag">TV ABF</span>
+            </div>
+            <div class="mp-yt-meta">
+              <h3>Cultura corporativa e expansão na Chilli Beans</h3>
+              <p>Como propagar cultura viva em uma rede de franquias em acelerado ritmo de crescimento.</p>
+            </div>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- 07. EM QUE EU POSSO TE AJUDAR AGORA? -->
-    <section class="mp-section" id="convergencia">
-      <div class="mp-wrap reveal">
-        <div class="mp-section-head is-centered">
-          <h2>EM QUE EU POSSO<span class="mp-highlight">TE AJUDAR AGORA?</span></h2>
+    <!-- 07. PALESTRANTE INTERNACIONAL — PALCO DE IMAGENS + EXPANSÃO SOB DEMANDA -->
+    <section class="mp-spk-section" id="palestrante" aria-label="Palestrante Internacional">
+      <div class="mp-spk-stage" id="mp-spk-stage">
+        <div class="mp-spk-wall" aria-label="Fotos reais de Marinho Ponci palestrando">
+          <figure class="mp-spk-panel" style="--spk-delay: 0ms;">
+            <img src="spk-1.jpg?v=58" alt="Marinho Ponci palestrando em Portugal — Pensar Diferente" decoding="async">
+            <span class="mp-spk-panel-shade" aria-hidden="true"></span>
+          </figure>
+          <figure class="mp-spk-panel" style="--spk-delay: 140ms;">
+            <img src="spk-2.jpg?v=58" alt="Marinho Ponci no palco do evento Descongela" decoding="async">
+            <span class="mp-spk-panel-shade" aria-hidden="true"></span>
+          </figure>
+          <figure class="mp-spk-panel" style="--spk-delay: 280ms;">
+            <img src="spk-3.jpg?v=58" alt="Marinho Ponci em palestra executiva para empresários" decoding="async">
+            <span class="mp-spk-panel-shade" aria-hidden="true"></span>
+          </figure>
+          <figure class="mp-spk-panel" style="--spk-delay: 420ms;">
+            <img src="spk-4.jpg?v=58" alt="Marinho Ponci conduzindo palestra corporativa em sala cheia" decoding="async">
+            <span class="mp-spk-panel-shade" aria-hidden="true"></span>
+          </figure>
         </div>
 
-        <div class="mp-help-list stagger-group">
-          <a class="mp-help-row reveal" href="organize.html">
-            <div class="mp-help-main">
-              <div class="mp-help-title-wrap"><span class="mp-up-3d" aria-hidden="true"><span class="mp-up-3d-spin"><span class="mp-up-layer is-back"></span><span class="mp-up-layer is-mid"></span><span class="mp-up-layer is-front"></span></span></span><h3>FINANÇAS NO CONTROLE</h3></div>
-              <p>Entenda para onde vai o dinheiro, ajuste suas margens e tenha previsibilidade real de caixa.</p>
-            </div>
-            <span class="mp-help-action">
-              <span>Ver ORG4NIZE.Up</span>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </span>
-          </a>
+        <div class="mp-spk-stage-vignette" aria-hidden="true"></div>
 
-          <a class="mp-help-row reveal" href="organize.html">
-            <div class="mp-help-main">
-              <div class="mp-help-title-wrap"><span class="mp-up-3d" aria-hidden="true"><span class="mp-up-3d-spin"><span class="mp-up-layer is-back"></span><span class="mp-up-layer is-mid"></span><span class="mp-up-layer is-front"></span></span></span><h3>OPERAÇÃO SEM DEPENDER DE VOCÊ</h3></div>
-              <p>Estruture processos e equipe para a empresa entregar resultado sem exigir sua presença o tempo todo.</p>
+        <div class="mp-spk-hero-overlay">
+          <div class="mp-spk-bar">
+            <div class="mp-spk-bar-title">
+              <span class="mp-spk-kicker">BRASIL · EUROPA · ESTADOS UNIDOS</span>
+              <h2 class="mp-spk-headline">PALESTRANTE <span class="mp-spk-headline-accent">INTERNACIONAL</span></h2>
             </div>
-            <span class="mp-help-action">
-              <span>Ver ORG4NIZE.Up</span>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </span>
-          </a>
-
-          <a class="mp-help-row reveal" href="dossies.html">
-            <div class="mp-help-main">
-              <div class="mp-help-title-wrap"><span class="mp-up-3d" aria-hidden="true"><span class="mp-up-3d-spin"><span class="mp-up-layer is-back"></span><span class="mp-up-layer is-mid"></span><span class="mp-up-layer is-front"></span></span></span><h3>DECISÃO SEGURA EM FRANQUIAS</h3></div>
-              <p>Avalie oportunidades com olho clínico, seja para investir em uma franquia ou formatar a sua rede.</p>
-            </div>
-            <span class="mp-help-action">
-              <span>Ver Dossiês</span>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </span>
-          </a>
-
-          <a class="mp-help-row reveal" href="scale.html">
-            <div class="mp-help-main">
-              <div class="mp-help-title-wrap"><span class="mp-up-3d" aria-hidden="true"><span class="mp-up-3d-spin"><span class="mp-up-layer is-back"></span><span class="mp-up-layer is-mid"></span><span class="mp-up-layer is-front"></span></span></span><h3>CRESCIMENTO COM DIREÇÃO</h3></div>
-              <p>Saiba a hora certa de dar o próximo passo, escolhendo onde e como expandir sem arriscar o que construiu.</p>
-            </div>
-            <span class="mp-help-action">
-              <span>Ver SC4LE.Up</span>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </span>
-          </a>
+            <button class="mp-spk-expand-btn" id="mp-spk-toggle" type="button" aria-expanded="false" aria-controls="mp-spk-drawer">
+              <span class="mp-spk-expand-label">Ver temas e onde já palestrou</span>
+              <span class="mp-spk-expand-icon" aria-hidden="true">+</span>
+            </button>
+          </div>
         </div>
+      </div>
 
-        <div class="mp-converge-bar mp-cta-reveal reveal">
-          <p>Ainda em dúvida sobre qual caminho faz mais sentido para o seu momento?</p>
-          <a class="mp-btn mp-btn-pulse" href="#contato">
-            <span>Conversar com a equipe</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </a>
+      <div class="mp-spk-drawer" id="mp-spk-drawer" aria-hidden="true">
+        <div class="mp-spk-drawer-inner">
+          <div class="mp-wrap">
+            <div class="mp-spk-drawer-top">
+              <div class="mp-spk-tabs" role="tablist" aria-label="Informações sobre palestras">
+                <button class="mp-spk-tab is-active" type="button" role="tab" aria-selected="true" data-spk-tab="temas">Temas das Palestras</button>
+                <button class="mp-spk-tab" type="button" role="tab" aria-selected="false" data-spk-tab="locais">Onde já palestrou</button>
+              </div>
+              <a class="mp-spk-cta" href="#contato">
+                <span>Convidar para seu evento</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="mp-spk-tabpanel is-active" data-spk-panel="temas" role="tabpanel">
+              <ul class="mp-spk-cards">
+                <li>
+                  <h3>Franchising e Expansão de Redes</h3>
+                  <p>Estruturação de modelos replicáveis, governança e os critérios reais para crescer sem perder a essência da marca.</p>
+                </li>
+                <li>
+                  <h3>Internacionalização de Marcas (Brasil :: Europa)</h3>
+                  <p>Estratégia de entrada em novos mercados, leitura cultural e preparação operacional para negócios atravessarem fronteiras.</p>
+                </li>
+                <li>
+                  <h3>Varejo, Branding e Experiência no Ponto de Venda</h3>
+                  <p>Construção de identidade forte, posicionamento e como transformar pontos de venda em territórios de marca.</p>
+                </li>
+                <li>
+                  <h3>Cultura Corporativa e Gestão de Pessoas</h3>
+                  <p>Como sustentar cultura viva, engajamento e alinhamento entre liderança, equipe e franqueados em escala.</p>
+                </li>
+                <li>
+                  <h3>Empreendedorismo, Criatividade e Decisão</h3>
+                  <p>Inovação aplicada, resiliência em ciclos de transformação e clareza para escolher o próximo passo do negócio.</p>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mp-spk-tabpanel" data-spk-panel="locais" role="tabpanel" hidden>
+              <ul class="mp-spk-cards">
+                <li>
+                  <h3>NRF Retail's Big Show — Nova Iorque (EUA)</h3>
+                  <p>Consultor e palestrante exclusivo da delegação brasileira ALSHOP.</p>
+                </li>
+                <li>
+                  <h3>ABF — Associação Brasileira de Franchising</h3>
+                  <p>Convenção Nacional, comitês, TV ABF e Missão de Internacionalização em Portugal (ABF &amp; Apex-Brasil).</p>
+                </li>
+                <li>
+                  <h3>ALSHOP — Associação Brasileira de Lojistas de Shopping</h3>
+                  <p>Comitês técnicos, congressos e encontros do varejo nacional.</p>
+                </li>
+                <li>
+                  <h3>FGV — Fundação Getulio Vargas</h3>
+                  <p>Professor convidado em MBAs de Gestão de Franquias e Varejo.</p>
+                </li>
+                <li>
+                  <h3>PROVAR FIA / USP</h3>
+                  <p>Aulas magnas, MBAs e encontros acadêmicos de Varejo e Franchising.</p>
+                </li>
+                <li>
+                  <h3>Eventos Internacionais — Portugal e Europa</h3>
+                  <p>Descongela, Grupo Recomendo Portugal, Workshops Brasil–Portugal, missões empresariais e convenções corporativas.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -352,8 +735,8 @@
     <section class="mp-section mp-section-alt" id="depoimentos">
       <div class="mp-wrap reveal">
         <div class="mp-section-head is-centered">
-          <h2>QUEM JÁ CAMINHOU<span class="mp-highlight">COMIGO</span></h2>
-          <p>Histórias reais de empresários, CEOs e franqueados.</p>
+          <h2>QUEM ME <span class="mp-highlight-inline">CONHECE</span></h2>
+          <p>Relatos de empresários e executivos sobre projetos conduzidos lado a lado.</p>
         </div>
 
         <div class="mp-testimonials-grid stagger-group">
@@ -385,7 +768,7 @@
             <span class="mp-testimonial-copy">
               <span class="mp-play-badge" aria-hidden="true">▶</span>
               <strong>João Ferrari</strong>
-              <small>CEO · Nutrafit</small>
+              <small>Founder HDITECH</small>
               <span class="mp-testimonial-watch">Assistir →</span>
             </span>
           </button>
@@ -423,41 +806,78 @@
       <video controls playsinline preload="none"></video>
     </dialog>
 
-    <!-- 09. CONTATO -->
-    <section class="mp-section" id="contato">
-      <div class="mp-wrap mp-contact-grid reveal">
-        <div class="mp-contact-copy">
-          <h2>VAMOS CONVERSAR<span class="mp-highlight">SOBRE O SEU NEGÓCIO?</span></h2>
-          <p>Conte brevemente o seu momento para encontrarmos juntos o melhor próximo passo.</p>
-        </div>
+    <!-- 09. CHAMADA FINAL (CTA) -->
+    <section class="mp-section mp-cta-final" id="contato">
+      <div class="mp-wrap mp-cta-final-inner reveal">
+        <h2 class="mp-cta-final-title">
+          SE VOCÊ QUISER BATER UM PAPO COMIGO,
+          <span class="mp-highlight">ESTÁ AQUI</span>
+        </h2>
 
-        <div class="mp-mock-form" aria-label="Exemplo visual do formulário, desativado">
-          <strong>Conte sobre sua empresa</strong>
-          <div class="mp-mock-field">Seu nome</div>
-          <div class="mp-mock-field">Seu e-mail</div>
-          <div class="mp-mock-field">Seu WhatsApp</div>
-          <div class="mp-mock-field">Qual é seu principal desafio?</div>
-          <span class="mp-mock-submit">Conversar com a equipe</span>
-          <small>Formulário ilustrativo: não coleta nem envia dados.</small>
+        <div class="mp-cta-final-actions">
+          <div class="mp-cta-final-row">
+            <a class="mp-cta-final-btn" data-whatsapp-cta href="#contato">
+              <svg class="mp-cta-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zm-8.46 18.32h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+              <span>Vamos conversar</span>
+            </a>
+            <a class="mp-cta-final-btn is-secondary" href="mailto:info@marinhoponci.com?subject=Bate-papo%20%E2%80%94%20Marinho%20Ponci">
+              <svg class="mp-cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="0"/><path d="m22 6-10 7L2 6"/></svg>
+              <span>Enviar e-mail</span>
+            </a>
+          </div>
+          <a class="mp-cta-final-mail" href="mailto:info@marinhoponci.com">info@marinhoponci.com</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="mp-footer">
-    <div class="mp-wrap mp-footer-inner">
-      <a class="mp-footer-logo" href="#inicio" aria-label="Voltar ao topo">
-        <img src="/marinho-ponci-logo.webp" alt="Marinho Ponci">
-      </a>
-      <nav class="mp-footer-nav" aria-label="Rodapé">
-        <a href="up-intelligence.html">Up.INTELLIG3NCE</a>
-        <a href="organize.html">ORG4NIZE.Up</a>
-        <a href="scale.html">SC4LE.Up</a>
-        <a href="dossies.html">Dossiês</a>
-        <a href="blog.html">Blog</a>
-        <a href="https://marinhoponci.com/membro/login">Área de membros</a>
-      </nav>
-      <p class="mp-footer-copy">© 2026 Marinho Ponci · Up.INTELLIG3NCE</p>
+    <div class="mp-wrap mp-footer-stack">
+      <div class="mp-footer-grid">
+        <div class="mp-footer-brand-col">
+          <a class="mp-footer-logo" href="#inicio" aria-label="Voltar ao topo">
+            <img src="/marinho-ponci-logo.webp" alt="Marinho Ponci">
+          </a>
+          <p class="mp-footer-tagline">Estratégia empresarial, branding, franchising e expansão de negócios.</p>
+        </div>
+
+        <div class="mp-footer-col">
+          <h3 class="mp-footer-col-title">Ecossistema</h3>
+          <ul class="mp-footer-list">
+            <li><a href="up-intelligence.html">Up.INTELLIG3NCE</a></li>
+            <li><a href="organize.html">ORG4NIZ.Up</a></li>
+            <li><a href="scale.html">SC4LE.UP</a></li>
+            <li><a href="dossies.html">Dossiês</a></li>
+          </ul>
+        </div>
+
+        <div class="mp-footer-col">
+          <h3 class="mp-footer-col-title">Navegação</h3>
+          <ul class="mp-footer-list">
+            <li><a href="#sobre">Trajetória</a></li>
+            <li><a href="#youtube">YouTube</a></li>
+            <li><a href="#palestrante">Palestras</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="https://marinhoponci.com/membro/login">Área de membros</a></li>
+          </ul>
+        </div>
+
+        <div class="mp-footer-col">
+          <h3 class="mp-footer-col-title">Contato &amp; Redes</h3>
+          <ul class="mp-footer-list">
+            <li><a href="mailto:info@marinhoponci.com">info@marinhoponci.com</a></li>
+            <li><a data-whatsapp-cta href="#contato">WhatsApp</a></li>
+            <li><a href="https://www.linkedin.com/in/marinhoponci/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://www.youtube.com/@MarinhoPonci" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://www.instagram.com/marinhoponci/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mp-footer-bottom">
+        <p class="mp-footer-copy">© 2026 Marinho Ponci · Up.INTELLIG3NCE</p>
+        <a class="mp-footer-top-link" href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+      </div>
     </div>
   </footer>
 
@@ -478,11 +898,11 @@
         <span>→</span>
       </a>
       <a class="ws-drawer-link" href="organize.html">
-        <span>ORG4NIZE.Up</span>
+        <span>ORG4NIZ.Up</span>
         <span>→</span>
       </a>
       <a class="ws-drawer-link" href="scale.html">
-        <span>SC4LE.Up</span>
+        <span>SC4LE.UP</span>
         <span>→</span>
       </a>
       <a class="ws-drawer-link" href="dossies.html">
@@ -564,7 +984,7 @@
     <div class="mp-modal-body">
       <div class="mp-quotes-grid">
         <article class="mp-quote-card">
-          <img class="mp-quote-cover" src="/0s 7 mandamentos.jpg" alt="Os 7 Franqueahábitos" loading="lazy">
+          <img class="mp-quote-cover" src="/novo/livro-7-franquehabitos.png" alt="Os 7 Franquehábitos" decoding="async">
           <div>
             <span class="mp-quote-meta">Livro · Os 7 Franqueahábitos</span>
             <p>“Lojas que crescem mais rápido e deslancham são aquelas que têm por trás um franqueado apaixonado pela marca... é mais fácil ensinar a fazer fluxo de caixa ou gestão de capital de giro do que ensinar alguém a gostar do negócio.”</p>
@@ -573,7 +993,7 @@
         </article>
 
         <article class="mp-quote-card">
-          <img class="mp-quote-cover" src="/bold.jpg" alt="Bold" loading="lazy">
+          <img class="mp-quote-cover" src="/novo/livro-bold.png" alt="Bold" decoding="async">
           <div>
             <span class="mp-quote-meta">Livro · Bold — How to be brave in business and win</span>
             <p>“The processes could not influence the person, the person needed to influence the process.”</p>
@@ -582,7 +1002,7 @@
         </article>
 
         <article class="mp-quote-card">
-          <img class="mp-quote-cover" src="/mkt para franquias .jpg" alt="Marketing para Franquias" loading="lazy">
+          <img class="mp-quote-cover" src="/novo/livro-mkt-franquias.png" alt="Marketing para Franquias" decoding="async">
           <div>
             <span class="mp-quote-meta">Livro · Marketing para Franquias</span>
             <p>“Precisamos pensar que temos dois clientes — o franqueado e o consumidor final — e o objetivo é satisfazer e gerar resultados para ambos.”</p>
@@ -591,7 +1011,7 @@
         </article>
 
         <article class="mp-quote-card">
-          <img class="mp-quote-cover" src="/bold.jpg" alt="Bold" loading="lazy">
+          <img class="mp-quote-cover" src="/novo/livro-bold.png" alt="Bold" decoding="async">
           <div>
             <span class="mp-quote-meta">Livro · Bold — How to be brave in business and win</span>
             <p>“We've always worked with the truth. We didn't want to sell the most expensive product; we wanted to sell what was really good for the customer.”</p>
@@ -608,7 +1028,7 @@
         </article>
 
         <article class="mp-quote-card">
-          <img class="mp-quote-cover" src="/bold.jpg" alt="Bold" loading="lazy">
+          <img class="mp-quote-cover" src="/novo/livro-bold.png" alt="Bold" decoding="async">
           <div>
             <span class="mp-quote-meta">Livro · Bold — How to be brave in business and win</span>
             <p>“When we advertise we don't show our products, we show our 'world' — our identity.”</p>
@@ -616,6 +1036,20 @@
           </div>
         </article>
       </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL PLAYER YOUTUBE — MARINHO PONCI -->
+  <dialog class="mp-yt-modal" id="mp-yt-modal" aria-label="Reprodutor de vídeo do YouTube">
+    <div class="mp-yt-modal-inner">
+      <div class="mp-yt-modal-bar">
+        <span class="mp-yt-modal-title" id="mp-yt-modal-title">Marinho Ponci no YouTube</span>
+        <div class="mp-yt-modal-actions">
+          <a class="mp-yt-modal-ext" id="mp-yt-modal-ext" href="https://www.youtube.com/@MarinhoPonci" target="_blank" rel="noopener noreferrer">Ver no YouTube ↗</a>
+          <button class="mp-yt-modal-close" id="mp-yt-modal-close" type="button" aria-label="Fechar vídeo">✕</button>
+        </div>
+      </div>
+      <div class="mp-yt-modal-frame" id="mp-yt-modal-frame"></div>
     </div>
   </dialog>
 </body>

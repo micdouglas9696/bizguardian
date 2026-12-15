@@ -1261,9 +1261,6 @@
       const runnable = Math.max(1, immersion.offsetHeight - window.innerHeight);
       const p = Math.min(Math.max(-rect.top / runnable, 0), 1);
 
-      const startScale = isMobile ? 1.55 : 2.15;
-      const endDrop = isMobile ? 0.32 : 0.42;
-
       let scale = 1;
       let op = 1;
       let y = 0;
@@ -1271,55 +1268,57 @@
       let capY = 18;
 
       if (isMobile) {
-        // Mobile: logo surge primeiro (0 -> 0.42) com CTA 100% oculta; CTA só aparece depois da logo pronta (0.42 -> 0.78)
-        if (p < 0.42) {
-          const t = p / 0.42;
+        if (p < 0.38) {
+          const t = p / 0.38;
           const ease = 1 - Math.pow(1 - t, 3);
-          scale = 0.68 + ease * 0.32;
-          op = ease;
-          y = (1 - ease) * 24;
+          scale = 0.78 + ease * 0.22;
+          op = 0.15 + ease * 0.85;
+          y = (1 - ease) * 20;
           capOp = 0;
-          capY = 20;
-        } else if (p < 0.78) {
-          const t = (p - 0.42) / 0.36;
-          scale = 1.0;
+          capY = 16;
+        } else if (p < 0.76) {
+          const t = (p - 0.38) / 0.38;
+          scale = 1.0 + t * 0.03;
           op = 1;
           y = 0;
-          const ctaEase = 1 - Math.pow(1 - Math.min(1, t / 0.45), 3);
+          const ctaEase = 1 - Math.pow(1 - Math.min(1, t / 0.42), 3);
           capOp = ctaEase;
-          capY = (1 - ctaEase) * 16;
+          capY = (1 - ctaEase) * 14;
         } else {
-          const t = (p - 0.78) / 0.22;
+          const t = (p - 0.76) / 0.24;
           const ease = t * t;
-          scale = 1.0 - ease * 0.18;
-          op = Math.max(0, 1 - ease * 1.15);
-          y = -ease * 24;
-          capOp = Math.max(0, 1 - t * 1.8);
+          scale = 1.03 - ease * 0.14;
+          op = Math.max(0, 1 - ease * 1.1);
+          y = -ease * 22;
+          capOp = Math.max(0, 1 - t * 1.7);
           capY = -t * 10;
         }
-      } else if (p < 0.32) {
-        const t = p / 0.32;
+      } else if (p < 0.34) {
+        // Entrada limpa enquadrada na viewport (0.78 -> 1.00, sem cortes laterais)
+        const t = p / 0.34;
         const ease = 1 - Math.pow(1 - t, 3);
-        scale = startScale - ease * (startScale - 1.0);
-        op = 0.2 + ease * 0.8;
-        y = (1 - ease) * 18;
-        capOp = Math.max(0, (t - 0.45) / 0.55);
+        scale = 0.78 + ease * 0.22;
+        op = 0.12 + ease * 0.88;
+        y = (1 - ease) * 26;
+        capOp = Math.max(0, (t - 0.55) / 0.45);
         capY = (1 - capOp) * 14;
-      } else if (p < 0.66) {
-        const t = (p - 0.32) / 0.34;
-        scale = 1.0 - t * 0.03;
+      } else if (p < 0.72) {
+        // Pausa imersiva com leve expansão controlada (1.00 -> 1.04)
+        const t = (p - 0.34) / 0.38;
+        scale = 1.0 + t * 0.04;
         op = 1;
         y = 0;
         capOp = 1;
         capY = 0;
       } else {
-        const t = (p - 0.66) / 0.34;
+        // Saída suave recuando para abrir a seção do YouTube
+        const t = (p - 0.72) / 0.28;
         const ease = t * t;
-        scale = 0.97 - ease * endDrop;
-        op = Math.max(0, 1 - ease * 1.15);
-        y = -ease * 38;
-        capOp = Math.max(0, 1 - t * 1.85);
-        capY = -t * 12;
+        scale = 1.04 - ease * 0.16;
+        op = Math.max(0, 1 - ease * 1.12);
+        y = -ease * 28;
+        capOp = Math.max(0, 1 - t * 1.8);
+        capY = -t * 10;
       }
 
       maskBox.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
@@ -1399,5 +1398,417 @@
         word.classList.remove('is-touched');
       }, 1400);
     }, { passive: true });
+  }
+})();
+
+/* =========================================================================
+   3.18 SEÇÃO 2 (#SOBRE): PAREDE FULL-BLEED DE LIVROS (TOQUE/TECLADO)
+   ========================================================================= */
+(() => {
+  const wall = document.getElementById('mp-books-strip');
+  if (!wall) return;
+
+  const panels = Array.from(wall.querySelectorAll('.mp-book-panel'));
+  if (!panels.length) return;
+
+  const setActive = (target) => {
+    panels.forEach((panel) => {
+      panel.classList.toggle('is-active', panel === target);
+    });
+  };
+
+  panels.forEach((panel) => {
+    panel.addEventListener('click', () => {
+      if (panel.classList.contains('is-active')) {
+        panel.classList.remove('is-active');
+      } else {
+        setActive(panel);
+      }
+    });
+
+    panel.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (panel.classList.contains('is-active')) panel.classList.remove('is-active');
+        else setActive(panel);
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!wall.contains(e.target)) {
+      panels.forEach((panel) => panel.classList.remove('is-active'));
+    }
+  });
+})();
+
+/* =========================================================================
+   3.19 SEÇÃO 2 (#SOBRE): CORTINA COM ASSINATURA RABISCANDO (DIR->ESQ) + BIO
+   ========================================================================= */
+(() => {
+  const cinema = document.getElementById('mp-about-cinema');
+  if (!cinema) return;
+
+  const header = document.getElementById('mp-header');
+  const targets = Array.from(cinema.querySelectorAll('.mp-type-target'));
+  const sig = cinema.querySelector('.mp-bio-sig-reveal');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const fillInstant = () => {
+    targets.forEach((el) => {
+      el.textContent = el.dataset.typeText || '';
+    });
+    cinema.classList.add('is-signing', 'is-opening');
+    if (sig) sig.classList.add('is-visible');
+  };
+
+  if (reduced || !('IntersectionObserver' in window)) {
+    fillInstant();
+    return;
+  }
+
+  let started = false;
+
+  const typeParagraphs = (index = 0) => {
+    if (index >= targets.length) {
+      if (sig) sig.classList.add('is-visible');
+      return;
+    }
+
+    const el = targets[index];
+    const fullText = el.dataset.typeText || '';
+    const words = fullText.split(' ');
+    let cursor = 0;
+
+    el.classList.add('is-typing');
+
+    const step = () => {
+      cursor += 1;
+      el.textContent = words.slice(0, cursor).join(' ');
+      if (cursor < words.length) {
+        setTimeout(step, index === 0 ? 34 : 20);
+      } else {
+        el.classList.remove('is-typing');
+        setTimeout(() => typeParagraphs(index + 1), 160);
+      }
+    };
+
+    step();
+  };
+
+  const runSequence = () => {
+    if (started) return;
+    started = true;
+
+    // 1. Esconde o topo durante a apresentação de cinema e inicia a escrita da direita para a esquerda
+    if (header) header.classList.add('is-cinema-hidden');
+    requestAnimationFrame(() => cinema.classList.add('is-signing'));
+
+    // 2. Depois que a assinatura termina de ser escrita (1.75s + respiro), abre as cortinas
+    setTimeout(() => {
+      cinema.classList.add('is-opening');
+    }, 2050);
+
+    // 3. Restaura suavemente o menu do topo e inicia a escrita da biografia na lateral
+    setTimeout(() => {
+      if (header) header.classList.remove('is-cinema-hidden');
+      typeParagraphs(0);
+    }, 2700);
+  };
+
+  // Dispara assim que o usuário começa a rolar para a 2ª sessão
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        runSequence();
+        obs.disconnect();
+      }
+    });
+  }, { threshold: 0.02 });
+
+  obs.observe(cinema);
+})();
+
+/* ==========================================================================
+   3.20 SEQUÊNCIA DE PRODUTOS EM TRAÇO MINIMALISTA (ORG4NIZ.Up -> SC4LE.UP)
+   Fase 1: Centro da página inteira desenhando/montando
+   Fase 2: Recolhe suavemente para a lateral esquerda + revela marca/descrição
+   Fase 3: Movimento contínuo vivo + re-sincroniza ao subir/voltar na página
+   ========================================================================== */
+(() => {
+  const scenes = Array.from(document.querySelectorAll('#sol-organize, #sol-scale'));
+  if (!scenes.length) return;
+
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) {
+    scenes.forEach((scene) => scene.classList.add('is-drawn', 'is-settled'));
+    return;
+  }
+
+  const stateMap = new WeakMap();
+
+  const armStrokes = (scene) => {
+    const lines = Array.from(scene.querySelectorAll('.sk-line'));
+    lines.forEach((el, idx) => {
+      try {
+        const len = typeof el.getTotalLength === 'function' ? el.getTotalLength() : 320;
+        const step = Number(el.dataset.step || el.closest('[data-step]')?.dataset.step || 1);
+        const delay = ((step - 1) * 0.16 + (idx % 5) * 0.035).toFixed(2);
+        el.style.transition = 'none';
+        el.style.strokeDasharray = `${len + 4}`;
+        el.style.strokeDashoffset = `${len + 4}`;
+        el.style.transitionDelay = `${delay}s`;
+      } catch (_) {}
+    });
+    scene.classList.add('js-sketch-armed');
+  };
+
+  scenes.forEach((scene) => {
+    stateMap.set(scene, { timers: [], playedOnce: false, active: false });
+    armStrokes(scene);
+  });
+
+  const clearTimers = (st) => {
+    st.timers.forEach((id) => clearTimeout(id));
+    st.timers = [];
+  };
+
+  const playScene = (scene) => {
+    const st = stateMap.get(scene);
+    if (!st || st.active) return;
+    st.active = true;
+    clearTimers(st);
+
+    // Restaura transições e inicia desenho no centro da página inteira
+    scene.querySelectorAll('.sk-line').forEach((el) => {
+      el.style.transition = '';
+    });
+    // Força reflow para garantir início limpo do traço
+    void scene.offsetWidth;
+
+    scene.classList.add('is-drawn');
+    scene.querySelectorAll('.sk-line').forEach((el) => {
+      el.style.strokeDashoffset = '0';
+    });
+
+    const isScale = scene.id === 'sol-scale';
+    // Primeira visita: apresentação completa no centro; retorno ao subir: ritmo um pouco mais ágil
+    const settleDelay = st.playedOnce ? 1050 : (isScale ? 1800 : 1600);
+    st.playedOnce = true;
+
+    st.timers.push(setTimeout(() => {
+      scene.classList.add('is-settled');
+    }, settleDelay));
+
+    st.timers.push(setTimeout(() => {
+      scene.classList.add('is-alive');
+    }, settleDelay + 520));
+  };
+
+  const resetScene = (scene) => {
+    const st = stateMap.get(scene);
+    if (!st || !st.active) return;
+    st.active = false;
+    clearTimers(st);
+    scene.classList.remove('is-drawn', 'is-settled', 'is-alive');
+    armStrokes(scene);
+  };
+
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+          playScene(entry.target);
+        } else if (!entry.isIntersecting) {
+          resetScene(entry.target);
+        }
+      });
+    }, { threshold: [0, 0.2] });
+
+    scenes.forEach((scene) => obs.observe(scene));
+  } else {
+    scenes.forEach(playScene);
+  }
+
+  // Micro-parallax contínuo na rolagem (sobe/desce) para manter a cena viva em sintonia com o usuário
+  let ticking = false;
+  const updateParallax = () => {
+    ticking = false;
+    const vh = window.innerHeight || 900;
+    scenes.forEach((scene) => {
+      const r = scene.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh) {
+        const centerOffset = ((r.top + r.height * 0.5) - vh * 0.5) / vh;
+        const shift = Math.max(-18, Math.min(18, centerOffset * 26));
+        scene.style.setProperty('--scroll-parallax', `${shift.toFixed(1)}px`);
+        if (r.top < vh * 0.78 && r.bottom > vh * 0.22) {
+          playScene(scene);
+        }
+      }
+    });
+  };
+
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateParallax);
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  updateParallax();
+})();
+
+/* =========================================================================
+   3.21 YOUTUBE MODAL PLAYER & PALESTRANTE INTERNACIONAL COREOGRAFIA
+   ========================================================================= */
+(() => {
+  // 1. Player inline YouTube (<dialog>) + hidratação das miniaturas oficiais
+  const modal = document.getElementById('mp-yt-modal');
+  const frameHost = document.getElementById('mp-yt-modal-frame');
+  const modalTitle = document.getElementById('mp-yt-modal-title');
+  const modalExt = document.getElementById('mp-yt-modal-ext');
+  const closeBtn = document.getElementById('mp-yt-modal-close');
+  const cards = Array.from(document.querySelectorAll('.mp-yt-card[data-yt-id]'));
+
+  if (cards.length) {
+    cards.forEach((card) => {
+      const id = card.getAttribute('data-yt-id');
+      const img = card.querySelector('.mp-yt-thumb-img');
+      if (id && img) {
+        const hq = `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
+        img.addEventListener('error', () => {
+          if (img.src !== hq) img.src = hq;
+        }, { once: true });
+        img.src = `https://i.ytimg.com/vi/${encodeURIComponent(id)}/sddefault.jpg`;
+      }
+    });
+  }
+
+  if (modal && frameHost && cards.length) {
+    const closeModal = () => {
+      frameHost.innerHTML = '';
+      if (modal.open) modal.close();
+    };
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const id = card.getAttribute('data-yt-id');
+        const title = card.getAttribute('data-yt-title') || 'Marinho Ponci no YouTube';
+        if (!id) return;
+        if (modalTitle) modalTitle.textContent = title;
+        if (modalExt) modalExt.href = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+        frameHost.innerHTML = '';
+        const iframe = document.createElement('iframe');
+        iframe.title = title;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+        frameHost.appendChild(iframe);
+        if (typeof modal.showModal === 'function') {
+          modal.showModal();
+        } else {
+          window.open(`https://www.youtube.com/watch?v=${encodeURIComponent(id)}`, '_blank', 'noopener,noreferrer');
+        }
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('cancel', () => { frameHost.innerHTML = ''; });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+  }
+
+  // 2. Palestrante Internacional — fotos chegam em sequência -> depois revela o título monumental
+  const stage = document.getElementById('mp-spk-stage');
+  if (!stage) return;
+
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) {
+    stage.classList.add('is-entered', 'is-titled');
+    return;
+  }
+
+  stage.classList.add('js-spk-armed');
+  let titleTimer = null;
+
+  const playStage = () => {
+    if (stage.classList.contains('is-entered')) return;
+    stage.classList.add('is-entered');
+    clearTimeout(titleTimer);
+    titleTimer = setTimeout(() => {
+      stage.classList.add('is-titled');
+    }, 680);
+  };
+
+  const resetStage = () => {
+    clearTimeout(titleTimer);
+    stage.classList.remove('is-entered', 'is-titled');
+  };
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          playStage();
+        } else {
+          const r = stage.getBoundingClientRect();
+          if (r.top > window.innerHeight * 1.15 || r.bottom < -200) {
+            resetStage();
+          }
+        }
+      });
+    }, { threshold: 0.05 });
+    io.observe(stage);
+  } else {
+    playStage();
+  }
+
+  const checkStage = () => {
+    const r = stage.getBoundingClientRect();
+    const vh = window.innerHeight || 900;
+    if (r.top < vh * 0.94 && r.bottom > 40) {
+      playStage();
+    }
+  };
+
+  window.addEventListener('scroll', checkStage, { passive: true });
+  window.addEventListener('resize', checkStage, { passive: true });
+  checkStage();
+
+  // 3. Gaveta expansível de Temas & Onde já palestrou + abas
+  const toggleBtn = document.getElementById('mp-spk-toggle');
+  const drawer = document.getElementById('mp-spk-drawer');
+  if (toggleBtn && drawer) {
+    const labelEl = toggleBtn.querySelector('.mp-spk-expand-label');
+    toggleBtn.addEventListener('click', () => {
+      const open = !drawer.classList.contains('is-open');
+      drawer.classList.toggle('is-open', open);
+      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (labelEl) {
+        labelEl.textContent = open ? 'Fechar temas e locais' : 'Ver temas e onde já palestrou';
+      }
+    });
+
+    const tabs = Array.from(drawer.querySelectorAll('.mp-spk-tab[data-spk-tab]'));
+    const panels = Array.from(drawer.querySelectorAll('.mp-spk-tabpanel[data-spk-panel]'));
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-spk-tab');
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach((p) => {
+          const active = p.getAttribute('data-spk-panel') === target;
+          p.classList.toggle('is-active', active);
+          p.hidden = !active;
+        });
+      });
+    });
   }
 })();
