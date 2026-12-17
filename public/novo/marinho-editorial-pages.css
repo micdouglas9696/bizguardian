@@ -1,503 +1,861 @@
-/* =========================================================================
-   MARINHO PONCI · EDITORIAL INNER PAGES (100% Native Home Design System)
-   Exact tokens from Home: #050505 obsidian, #0A0A0C surfaces, #1CF28B emerald,
-   Syne 800 display uppercase, Inter body, border-radius: 0 cards, 999px pills.
-   ========================================================================= */
+/* ==========================================================================
+   MARINHO PONCI — PÁGINAS INTERNAS NO DESIGN SYSTEM NATIVO DA HOME (v79)
+   Carregado após /novo/marinho-ds.css
+   Tipografia: Plus Jakarta Sans (Display 800 + Body) + Instrument Serif
+   Estética: Editorial aberto em #050505, hairlines sutis, zero caixas SaaS
+   ========================================================================== */
 
-html,
-body.mp-page {
-  background: #050505;
-  color: #f4f4f0;
-  font-family: var(--mp-font-sans, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
-  margin: 0;
-  padding: 0;
+body.mp-subpage {
+  background: var(--mp-bg);
+  color: var(--mp-ink);
+  font-family: var(--mp-font-sans);
   overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
 }
 
-.mp-nav a.is-active,
-.mp-nav a[aria-current="page"] {
-  color: #1CF28B !important;
-}
-
-/* =========================================================================
-   1. MONUMENTAL EDITORIAL HERO (MATCHES HOME SCALE & RHYTHM)
-   ========================================================================= */
-.mp-pg-hero {
+.mp-subpage main {
   position: relative;
-  padding: clamp(132px, 15vw, 188px) 0 clamp(76px, 9vw, 120px);
-  background:
-    radial-gradient(ellipse 68% 54% at 50% 0%, rgba(28, 242, 139, 0.08) 0%, transparent 72%),
-    #050505;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 1;
+}
+
+.mp-subpage .mp-nav a[aria-current="page"] {
+  color: var(--mp-ink);
+}
+.mp-subpage .mp-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   01. HERO DA HUB.INTELLIG3NCE — LOGO MONUMENTAL CENTRALIZADA NO MEIO
+   -------------------------------------------------------------------------- */
+.mp-hub-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(112px, 14vh, 148px) 24px clamp(56px, 8vh, 84px);
+  background: var(--mp-bg);
+  overflow: hidden;
+  text-align: center;
+}
+
+.mp-hub-hero .mp-up-tech-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.mp-hub-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: min(1040px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 4.5vh, 44px);
+}
+
+.mp-hub-hero .mp-up-video-mask {
+  width: min(860px, 88vw);
+  margin: 0 auto;
+  animation: mpHubLogoEnter 1.1s var(--mp-ease) both;
+}
+
+@keyframes mpHubLogoEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.mp-hub-hero-sub {
+  margin: 0;
+  max-width: 56ch;
+  font-family: var(--mp-font-sans);
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
+  line-height: 1.65;
+  font-weight: 400;
+  color: var(--mp-ink-muted);
+  animation: mpHubFadeUp 1s var(--mp-ease) 0.25s both;
+}
+
+.mp-hub-hero-sub strong {
+  color: var(--mp-ink);
+  font-weight: 600;
+}
+
+.mp-hub-scroll-cue {
+  position: absolute;
+  bottom: clamp(22px, 3.5vh, 36px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mp-ink-dim);
+  text-decoration: none;
+  transition: color 0.3s var(--mp-ease);
+}
+
+.mp-hub-scroll-cue:hover {
+  color: var(--mp-accent);
+}
+
+@keyframes mpHubFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   02. HERO DE PRODUTO COM ANIMAÇÃO NATIVA DA HOME (ORG4NIZ.Up & SC4LE.UP)
+   -------------------------------------------------------------------------- */
+.mp-prod-scene.is-page-hero {
+  min-height: 100svh;
+  padding-top: clamp(110px, 13vh, 148px);
+  padding-bottom: clamp(56px, 8vh, 92px);
+  border-top: none;
+}
+
+.mp-prod-scene.is-page-hero .mp-prod-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mp-accent);
+}
+
+.mp-prod-scene.is-page-hero .mp-prod-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mp-accent);
+}
+
+.mp-prod-scene.is-page-hero .mp-prod-headline {
+  margin: 18px 0 14px;
+  font-family: var(--mp-font-display);
+  font-size: clamp(1.65rem, 2.8vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--mp-ink);
+}
+
+.mp-prod-scene.is-page-hero .mp-prod-headline em {
+  font-family: var(--mp-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--mp-accent);
+}
+
+.mp-prod-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+/* --------------------------------------------------------------------------
+   03. HERO EDITORIAL ABERTO (DOSSIÊS)
+   -------------------------------------------------------------------------- */
+.mp-ed-hero {
+  position: relative;
+  padding: clamp(128px, 16vh, 176px) 0 clamp(64px, 9vh, 104px);
+  background: var(--mp-bg);
   overflow: hidden;
 }
 
-.mp-pg-hero-grid {
+.mp-ed-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 72% 28%, rgba(28, 242, 139, 0.08), transparent 54%);
+  pointer-events: none;
+}
+
+.mp-ed-hero-grid {
+  position: relative;
+  z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: clamp(36px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(40px, 6vw, 88px);
   align-items: center;
 }
 
-.mp-pg-hero-single {
-  max-width: 920px;
+.mp-ed-hero-grid.is-single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 960px;
 }
 
-.mp-pg-logo {
-  display: block;
-  height: clamp(46px, 5.2vw, 72px);
-  width: auto;
-  max-width: min(440px, 86vw);
-  object-fit: contain;
-  margin-bottom: clamp(22px, 2.8vw, 32px);
-}
-
-.mp-pg-kicker {
-  display: inline-block;
-  font-family: var(--mp-font-sans);
+.mp-ed-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #1CF28B;
-  margin-bottom: 16px;
+  color: var(--mp-accent);
 }
 
-.mp-pg-hero h1 {
-  margin: 0;
+.mp-ed-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mp-accent);
+}
+
+.mp-ed-title {
+  margin: 0 0 22px;
   font-family: var(--mp-font-display);
+  font-size: clamp(2.4rem, 5.4vw, 4.9rem);
   font-weight: 800;
-  font-size: clamp(2.2rem, 5vw, 4.35rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  line-height: 0.96;
+  letter-spacing: -0.042em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: var(--mp-ink);
 }
 
-.mp-pg-hero h1 .mp-accent {
-  color: #1CF28B;
-  display: block;
+.mp-ed-title em {
+  font-family: var(--mp-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--mp-accent);
 }
 
-.mp-pg-lead {
-  margin: clamp(20px, 2.5vw, 28px) 0 0;
-  max-width: 58ch;
-  font-size: clamp(1rem, 1.25vw, 1.18rem);
+.mp-ed-lead {
+  margin: 0 0 32px;
+  max-width: 56ch;
+  font-size: clamp(1.02rem, 1.35vw, 1.18rem);
   line-height: 1.65;
-  color: rgba(244, 244, 240, 0.76);
+  color: var(--mp-ink-muted);
 }
 
-.mp-pg-actions {
-  margin-top: clamp(28px, 3.2vw, 40px);
+.mp-ed-lead strong {
+  color: var(--mp-ink);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   04. BOTÕES FIÉIS AO DESIGN SYSTEM DA HOME
+   -------------------------------------------------------------------------- */
+.mp-ed-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 14px;
-  align-items: center;
 }
 
-/* Standardized Pill Buttons (exact Home match) */
-.mp-pill-primary {
+.mp-ed-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 15px 30px;
-  border-radius: 999px;
-  background: #1CF28B;
-  border: 1px solid #1CF28B;
-  color: #050505;
-  font-family: var(--mp-font-sans);
-  font-size: 0.84rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-}
-
-.mp-pill-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 34px rgba(28, 242, 139, 0.28);
-}
-
-.mp-pill-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
+  gap: 10px;
   padding: 15px 28px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #ffffff;
+  background: var(--mp-accent);
+  color: #050505;
+  border: 1px solid var(--mp-accent);
   font-family: var(--mp-font-sans);
-  font-size: 0.84rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+  transition: transform 0.3s var(--mp-ease), background 0.3s var(--mp-ease), color 0.3s var(--mp-ease), border-color 0.3s var(--mp-ease);
 }
 
-.mp-pill-ghost:hover {
-  border-color: #1CF28B;
-  color: #1CF28B;
-  background: rgba(28, 242, 139, 0.06);
+.mp-ed-btn:hover {
+  background: var(--mp-accent-hover);
+  border-color: var(--mp-accent-hover);
   transform: translateY(-2px);
 }
 
-/* =========================================================================
-   2. EDITORIAL SECTIONS & HEADINGS (EXACT HOME STYLE)
-   ========================================================================= */
-.mp-pg-section {
-  padding: clamp(72px, 8.5vw, 124px) 0;
-  background: #050505;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+.mp-ed-btn.is-ghost {
+  background: transparent;
+  color: var(--mp-ink);
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
-.mp-pg-section.is-alt {
-  background: #08080A;
+.mp-ed-btn.is-ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--mp-ink);
+  color: var(--mp-ink);
 }
 
-.mp-pg-head {
-  max-width: 780px;
-  margin-bottom: clamp(40px, 4.8vw, 60px);
-}
-
-.mp-pg-head h2 {
-  margin: 0;
-  font-family: var(--mp-font-display);
-  font-weight: 800;
-  font-size: clamp(1.65rem, 3.2vw, 2.85rem);
-  line-height: 1.06;
-  letter-spacing: -0.028em;
-  text-transform: uppercase;
-  color: #ffffff;
-}
-
-.mp-pg-head h2 .mp-accent {
-  color: #1CF28B;
-}
-
-.mp-pg-head p {
-  margin: 16px 0 0;
-  font-size: clamp(0.96rem, 1.1vw, 1.08rem);
-  line-height: 1.65;
-  color: rgba(244, 244, 240, 0.72);
-}
-
-/* =========================================================================
-   3. ARCHITECTURAL GRIDS & SHARP CARDS (border-radius: 0)
-   ========================================================================= */
-.mp-pg-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(18px, 2.2vw, 28px);
-}
-
-.mp-pg-grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 2.2vw, 28px);
-}
-
-.mp-pg-card {
+/* --------------------------------------------------------------------------
+   05. SEÇÕES EDITORIAIS ABERTAS + LINHAS HAIRLINE (ZERO CAIXAS SAAS)
+   -------------------------------------------------------------------------- */
+.mp-ed-section {
   position: relative;
-  background: #0A0A0C;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 0;
-  padding: clamp(26px, 2.8vw, 38px);
+  padding: clamp(72px, 10vw, 128px) 0;
+  border-top: 1px solid var(--mp-line);
+  background: var(--mp-bg);
+}
+
+.mp-ed-section.is-alt {
+  background: var(--mp-bg-elevated);
+}
+
+.mp-ed-head {
+  max-width: 780px;
+  margin-bottom: clamp(40px, 6vw, 68px);
+}
+
+.mp-ed-head h2 {
+  margin: 0 0 14px;
+  font-family: var(--mp-font-display);
+  font-size: clamp(1.9rem, 3.8vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--mp-ink);
+}
+
+.mp-ed-head h2 em {
+  font-family: var(--mp-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--mp-accent);
+}
+
+.mp-ed-head p {
+  margin: 0;
+  max-width: 58ch;
+  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
+  line-height: 1.65;
+  color: var(--mp-ink-muted);
+}
+
+/* Lista aberta com hairlines (fiel ao .mp-help-list / .mp-help-row da Home) */
+.mp-ed-rows {
   display: flex;
   flex-direction: column;
-  transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  border-top: 1px solid var(--mp-line);
 }
 
-.mp-pg-card:hover {
-  border-color: rgba(28, 242, 139, 0.45);
-  transform: translateY(-3px);
+.mp-ed-row {
+  display: grid;
+  grid-template-columns: 76px minmax(220px, 0.95fr) minmax(0, 1.35fr) auto;
+  gap: 24px 36px;
+  align-items: baseline;
+  padding: clamp(26px, 3.6vw, 40px) 0;
+  border-bottom: 1px solid var(--mp-line);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.35s var(--mp-ease), padding-left 0.35s var(--mp-ease);
 }
 
-.mp-pg-card.is-accent {
-  border-color: rgba(28, 242, 139, 0.32);
-  background: linear-gradient(180deg, rgba(28, 242, 139, 0.05) 0%, #0A0A0C 60%);
+.mp-ed-row.is-3col {
+  grid-template-columns: 76px minmax(220px, 0.95fr) minmax(0, 1.45fr);
 }
 
-.mp-pg-num {
+a.mp-ed-row:hover {
+  border-bottom-color: rgba(28, 242, 139, 0.45);
+  padding-left: 10px;
+}
+
+.mp-ed-row-num {
   font-family: var(--mp-font-display);
   font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  color: #1CF28B;
-  margin-bottom: 16px;
-}
-
-.mp-pg-card h3 {
-  margin: 0 0 12px;
-  font-family: var(--mp-font-display);
-  font-weight: 800;
-  font-size: clamp(1.14rem, 1.5vw, 1.42rem);
-  line-height: 1.18;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-}
-
-.mp-pg-card p {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: rgba(244, 244, 240, 0.74);
-}
-
-.mp-pg-list {
-  list-style: none;
-  padding: 0;
-  margin: 18px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
-
-.mp-pg-list li {
-  position: relative;
-  padding-left: 22px;
-  font-size: 0.94rem;
-  line-height: 1.55;
-  color: rgba(244, 244, 240, 0.84);
-}
-
-.mp-pg-list li::before {
-  content: '—';
-  position: absolute;
-  left: 0;
-  color: #1CF28B;
   font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--mp-accent);
 }
 
-.mp-pg-list.is-negative li::before {
-  content: '×';
-  color: rgba(255, 110, 110, 0.85);
+.mp-ed-row-title {
+  margin: 0;
+  font-family: var(--mp-font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--mp-ink);
+  transition: color 0.3s var(--mp-ease);
 }
 
-.mp-pg-card-logo {
-  display: block;
-  height: 44px;
+a.mp-ed-row:hover .mp-ed-row-title {
+  color: var(--mp-accent);
+}
+
+.mp-ed-row-logo {
+  height: clamp(26px, 3vw, 38px);
   width: auto;
   max-width: 240px;
   object-fit: contain;
-  margin-bottom: 22px;
-}
-
-.mp-pg-card-foot {
-  margin-top: auto;
-  padding-top: 26px;
-}
-
-/* =========================================================================
-   4. AUTHORITY / FOUNDER SPLIT BLOCK
-   ========================================================================= */
-.mp-pg-split {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(32px, 4.5vw, 64px);
-  align-items: center;
-}
-
-.mp-pg-photo {
-  position: relative;
-  background: #0A0A0C;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-}
-
-.mp-pg-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
   display: block;
 }
 
-.mp-pg-stats {
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+.mp-ed-row-desc {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--mp-ink-muted);
 }
 
-.mp-pg-stat strong {
+.mp-ed-row-meta {
   display: block;
-  font-family: var(--mp-font-display);
-  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
-  font-weight: 800;
-  color: #1CF28B;
-  line-height: 1.05;
-}
-
-.mp-pg-stat span {
-  display: block;
-  margin-top: 6px;
-  font-size: 0.8rem;
-  color: rgba(244, 244, 240, 0.65);
-  line-height: 1.4;
-}
-
-/* =========================================================================
-   5. DOSSIÊ COVER, PRICING & OFFER BOX
-   ========================================================================= */
-.mp-pg-cover-box {
-  background: radial-gradient(ellipse at 50% 45%, #17171B 0%, #070709 84%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: clamp(24px, 3vw, 40px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.mp-pg-cover-box img {
-  width: 100%;
-  max-width: 340px;
-  height: auto;
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.82));
-}
-
-.mp-pg-price-box {
-  margin-top: 24px;
-  background: #0A0A0C;
-  border: 1px solid rgba(28, 242, 139, 0.35);
-  padding: 22px 26px;
-}
-
-.mp-pg-price-old {
+  margin-top: 8px;
   font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(244, 244, 240, 0.56);
+  color: var(--mp-ink-dim);
 }
 
-.mp-pg-price-old s {
-  color: rgba(244, 244, 240, 0.42);
-}
-
-.mp-pg-price-now {
-  margin-top: 6px;
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.mp-pg-price-now strong {
+.mp-ed-row-arrow {
   font-family: var(--mp-font-display);
-  font-size: clamp(1.9rem, 3vw, 2.5rem);
-  font-weight: 800;
-  color: #ffffff;
-  line-height: 1;
-}
-
-.mp-pg-price-now span {
-  font-size: 0.88rem;
-  color: rgba(244, 244, 240, 0.65);
-}
-
-.mp-pg-module-val {
-  display: inline-block;
-  margin-top: 14px;
   font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(244, 244, 240, 0.52);
+  color: var(--mp-ink);
+  white-space: nowrap;
+  transition: color 0.3s var(--mp-ease), transform 0.3s var(--mp-ease);
 }
 
-/* =========================================================================
-   6. FAQ ACCORDION (CLEAN ARCHITECTURAL LINES)
-   ========================================================================= */
-.mp-pg-faq {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+a.mp-ed-row:hover .mp-ed-row-arrow {
+  color: var(--mp-accent);
+  transform: translateX(4px);
 }
 
-.mp-pg-faq details {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+/* Comparativo aberto em 2 colunas (Antes x Depois, sem caixas fechadas) */
+.mp-ed-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(36px, 6vw, 84px);
+  border-top: 1px solid var(--mp-line);
+  padding-top: clamp(32px, 4vw, 48px);
+}
+
+.mp-ed-compare-col h3 {
+  margin: 0 0 22px;
+  font-family: var(--mp-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mp-ink-dim);
+}
+
+.mp-ed-compare-col.is-after h3 {
+  color: var(--mp-accent);
+}
+
+.mp-ed-compare-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mp-ed-compare-list li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--mp-line);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--mp-ink-muted);
+}
+
+.mp-ed-compare-col.is-after .mp-ed-compare-list li {
+  color: var(--mp-ink);
+}
+
+/* --------------------------------------------------------------------------
+   06. RETRATO SOLTO DE MARINHO PONCI (ZERO QUADRADO — SOMBRAS LATERAIS DA HOME)
+   -------------------------------------------------------------------------- */
+.mp-ed-author {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: center;
+}
+
+.mp-ed-portrait {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
   background: transparent;
 }
 
-.mp-pg-faq summary {
+.mp-ed-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #050505 0%, transparent 18%, transparent 72%, #050505 100%),
+    linear-gradient(90deg, #050505 0%, transparent 18%, transparent 82%, #050505 100%);
+}
+
+.mp-ed-section.is-alt .mp-ed-portrait::after {
+  background:
+    linear-gradient(180deg, #0B0B0B 0%, transparent 18%, transparent 72%, #0B0B0B 100%),
+    linear-gradient(90deg, #0B0B0B 0%, transparent 18%, transparent 82%, #0B0B0B 100%);
+}
+
+.mp-ed-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  filter: contrast(1.06) brightness(0.95);
+  -webkit-mask-image: radial-gradient(ellipse 62% 64% at 50% 45%, #000 38%, rgba(0, 0, 0, 0.72) 58%, rgba(0, 0, 0, 0.16) 78%, transparent 94%);
+  mask-image: radial-gradient(ellipse 62% 64% at 50% 45%, #000 38%, rgba(0, 0, 0, 0.72) 58%, rgba(0, 0, 0, 0.16) 78%, transparent 94%);
+}
+
+.mp-ed-author-copy h2 {
+  margin: 0 0 18px;
+  font-family: var(--mp-font-display);
+  font-size: clamp(1.8rem, 3.3vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--mp-ink);
+}
+
+.mp-ed-author-copy h2 em {
+  font-family: var(--mp-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--mp-accent);
+}
+
+.mp-ed-author-copy p {
+  margin: 0 0 16px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--mp-ink-muted);
+}
+
+.mp-ed-author-copy p strong {
+  color: var(--mp-ink);
+  font-weight: 600;
+}
+
+.mp-ed-signature {
+  display: block;
+  height: 44px;
+  width: auto;
+  margin-top: 24px;
+  opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   07. PALCO ABERTO PARA OS LIVROS 3D (DOSSIÊS) + BLOCO DE OFERTA LIMPO
+   -------------------------------------------------------------------------- */
+.mp-ed-book-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0 36px;
+}
+
+.mp-ed-book-stage::before {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(28, 242, 139, 0.14) 0%, transparent 70%);
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.mp-ed-book-stage .mp-studio-scene {
+  position: relative;
+  z-index: 2;
+}
+
+.mp-ed-dossier-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(44px, 6vw, 96px);
+  align-items: start;
+}
+
+.mp-ed-dossier-item {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--mp-line);
+}
+
+.mp-ed-dossier-item h3 {
+  margin: 0;
+  font-family: var(--mp-font-display);
+  font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--mp-ink);
+}
+
+.mp-ed-dossier-item p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--mp-ink-muted);
+}
+
+.mp-ed-price-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px;
+  padding: 18px 0;
+  border-top: 1px solid var(--mp-line);
+  border-bottom: 1px solid var(--mp-line);
+}
+
+.mp-ed-price-old {
+  font-size: 0.92rem;
+  color: var(--mp-ink-dim);
+  text-decoration: line-through;
+}
+
+.mp-ed-price-now {
+  font-family: var(--mp-font-display);
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--mp-accent);
+  line-height: 1;
+}
+
+.mp-ed-price-note {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mp-ink-muted);
+}
+
+/* Oferta final limpa (sem caixa fechada — linha superior em verde esmeralda) */
+.mp-ed-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(36px, 6vw, 84px);
+  align-items: center;
+  padding-top: clamp(32px, 5vw, 52px);
+  border-top: 2px solid var(--mp-accent);
+}
+
+.mp-ed-offer-bullets {
   list-style: none;
-  cursor: pointer;
-  padding: 22px 0;
+  margin: 22px 0 0;
+  padding: 0;
+}
+
+.mp-ed-offer-bullets li {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--mp-line);
+  font-size: 0.96rem;
+  color: var(--mp-ink);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.mp-ed-offer-bullets li::before {
+  content: "—";
+  color: var(--mp-accent);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   08. FAQ EDITORIAL COM HAIRLINES (SEM CAIXAS)
+   -------------------------------------------------------------------------- */
+.mp-ed-faq {
+  border-top: 1px solid var(--mp-line);
+}
+
+.mp-ed-faq-item {
+  border-bottom: 1px solid var(--mp-line);
+}
+
+.mp-ed-faq-item summary {
+  list-style: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
+  padding: 24px 0;
+  cursor: pointer;
   font-family: var(--mp-font-display);
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
   font-weight: 700;
-  font-size: clamp(1rem, 1.3vw, 1.18rem);
-  color: #ffffff;
+  letter-spacing: -0.02em;
+  color: var(--mp-ink);
+  transition: color 0.25s var(--mp-ease);
 }
 
-.mp-pg-faq summary::-webkit-details-marker {
+.mp-ed-faq-item summary::-webkit-details-marker {
   display: none;
 }
 
-.mp-pg-faq summary::after {
-  content: '+';
-  color: #1CF28B;
+.mp-ed-faq-item summary::after {
+  content: "+";
   font-size: 1.4rem;
   font-weight: 400;
-  line-height: 1;
-  transition: transform 0.25s ease;
+  color: var(--mp-accent);
+  transition: transform 0.25s var(--mp-ease);
+  flex-shrink: 0;
 }
 
-.mp-pg-faq details[open] summary::after {
+.mp-ed-faq-item[open] summary {
+  color: var(--mp-accent);
+}
+
+.mp-ed-faq-item[open] summary::after {
   transform: rotate(45deg);
 }
 
-.mp-pg-faq details p {
-  margin: 0 0 22px;
-  max-width: 72ch;
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: rgba(244, 244, 240, 0.74);
+.mp-ed-faq-body {
+  padding: 0 0 26px;
+  max-width: 68ch;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--mp-ink-muted);
 }
 
-/* =========================================================================
-   7. RESPONSIVE MOBILE (SPACIOUS, CENTERED HERO, ZERO EDGE COLLISION)
-   ========================================================================= */
+/* --------------------------------------------------------------------------
+   09. CITAÇÃO EDITORIAL DE IMPACTO (MANIFESTO)
+   -------------------------------------------------------------------------- */
+.mp-ed-quote {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--mp-font-serif);
+  font-style: italic;
+  font-size: clamp(1.9rem, 4.2vw, 3.5rem);
+  line-height: 1.12;
+  color: var(--mp-ink);
+}
+
+.mp-ed-quote span {
+  color: var(--mp-accent);
+}
+
+/* --------------------------------------------------------------------------
+   10. RESPONSIVIDADE MOBILE (CONSISTENTE E CENTRALIZADA)
+   -------------------------------------------------------------------------- */
 @media (max-width: 960px) {
-  .mp-pg-hero-grid,
-  .mp-pg-grid-2,
-  .mp-pg-grid-3,
-  .mp-pg-split {
+  .mp-ed-hero-grid,
+  .mp-ed-author,
+  .mp-ed-compare,
+  .mp-ed-dossier-split,
+  .mp-ed-offer {
     grid-template-columns: 1fr;
   }
 
-  .mp-pg-hero {
-    padding: 112px 0 64px;
-  }
-
-  .mp-pg-stats {
+  .mp-ed-row,
+  .mp-ed-row.is-3col {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 10px;
+    padding: 24px 0;
   }
 
-  .mp-pg-actions {
-    flex-direction: column;
-    align-items: stretch;
+  a.mp-ed-row:hover {
+    padding-left: 0;
   }
 
-  .mp-pill-primary,
-  .mp-pill-ghost {
+  .mp-prod-scene.is-page-hero {
+    min-height: auto;
+    padding-top: 96px;
+    padding-bottom: 56px;
+  }
+
+  .mp-prod-scene.is-page-hero .mp-prod-info {
+    text-align: center;
+    align-items: center;
+    padding-inline: 8px;
+  }
+
+  .mp-prod-hero-actions {
+    justify-content: center;
+  }
+
+  .mp-ed-hero {
+    padding-top: 108px;
+    text-align: center;
+  }
+
+  .mp-ed-eyebrow {
+    justify-content: center;
+  }
+
+  .mp-ed-lead {
+    margin-inline: auto;
+  }
+
+  .mp-ed-actions {
+    justify-content: center;
+  }
+
+  .mp-ed-portrait {
+    max-width: 340px;
+  }
+
+  .mp-ed-author-copy {
+    text-align: center;
+  }
+
+  .mp-ed-signature {
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .mp-ed-btn {
     width: 100%;
+  }
+
+  .mp-hub-hero {
+    min-height: 88svh;
+    padding: 96px 20px 56px;
+  }
+
+  .mp-hub-hero .mp-up-video-mask {
+    width: 92vw;
   }
 }
