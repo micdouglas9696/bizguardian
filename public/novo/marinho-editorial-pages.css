@@ -1,0 +1,503 @@
+/* =========================================================================
+   MARINHO PONCI · EDITORIAL INNER PAGES (100% Native Home Design System)
+   Exact tokens from Home: #050505 obsidian, #0A0A0C surfaces, #1CF28B emerald,
+   Syne 800 display uppercase, Inter body, border-radius: 0 cards, 999px pills.
+   ========================================================================= */
+
+html,
+body.mp-page {
+  background: #050505;
+  color: #f4f4f0;
+  font-family: var(--mp-font-sans, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mp-nav a.is-active,
+.mp-nav a[aria-current="page"] {
+  color: #1CF28B !important;
+}
+
+/* =========================================================================
+   1. MONUMENTAL EDITORIAL HERO (MATCHES HOME SCALE & RHYTHM)
+   ========================================================================= */
+.mp-pg-hero {
+  position: relative;
+  padding: clamp(132px, 15vw, 188px) 0 clamp(76px, 9vw, 120px);
+  background:
+    radial-gradient(ellipse 68% 54% at 50% 0%, rgba(28, 242, 139, 0.08) 0%, transparent 72%),
+    #050505;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.mp-pg-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(36px, 5vw, 72px);
+  align-items: center;
+}
+
+.mp-pg-hero-single {
+  max-width: 920px;
+}
+
+.mp-pg-logo {
+  display: block;
+  height: clamp(46px, 5.2vw, 72px);
+  width: auto;
+  max-width: min(440px, 86vw);
+  object-fit: contain;
+  margin-bottom: clamp(22px, 2.8vw, 32px);
+}
+
+.mp-pg-kicker {
+  display: inline-block;
+  font-family: var(--mp-font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #1CF28B;
+  margin-bottom: 16px;
+}
+
+.mp-pg-hero h1 {
+  margin: 0;
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 4.35rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.mp-pg-hero h1 .mp-accent {
+  color: #1CF28B;
+  display: block;
+}
+
+.mp-pg-lead {
+  margin: clamp(20px, 2.5vw, 28px) 0 0;
+  max-width: 58ch;
+  font-size: clamp(1rem, 1.25vw, 1.18rem);
+  line-height: 1.65;
+  color: rgba(244, 244, 240, 0.76);
+}
+
+.mp-pg-actions {
+  margin-top: clamp(28px, 3.2vw, 40px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+/* Standardized Pill Buttons (exact Home match) */
+.mp-pill-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 30px;
+  border-radius: 999px;
+  background: #1CF28B;
+  border: 1px solid #1CF28B;
+  color: #050505;
+  font-family: var(--mp-font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.mp-pill-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(28, 242, 139, 0.28);
+}
+
+.mp-pill-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-family: var(--mp-font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.mp-pill-ghost:hover {
+  border-color: #1CF28B;
+  color: #1CF28B;
+  background: rgba(28, 242, 139, 0.06);
+  transform: translateY(-2px);
+}
+
+/* =========================================================================
+   2. EDITORIAL SECTIONS & HEADINGS (EXACT HOME STYLE)
+   ========================================================================= */
+.mp-pg-section {
+  padding: clamp(72px, 8.5vw, 124px) 0;
+  background: #050505;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mp-pg-section.is-alt {
+  background: #08080A;
+}
+
+.mp-pg-head {
+  max-width: 780px;
+  margin-bottom: clamp(40px, 4.8vw, 60px);
+}
+
+.mp-pg-head h2 {
+  margin: 0;
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  font-size: clamp(1.65rem, 3.2vw, 2.85rem);
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.mp-pg-head h2 .mp-accent {
+  color: #1CF28B;
+}
+
+.mp-pg-head p {
+  margin: 16px 0 0;
+  font-size: clamp(0.96rem, 1.1vw, 1.08rem);
+  line-height: 1.65;
+  color: rgba(244, 244, 240, 0.72);
+}
+
+/* =========================================================================
+   3. ARCHITECTURAL GRIDS & SHARP CARDS (border-radius: 0)
+   ========================================================================= */
+.mp-pg-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 28px);
+}
+
+.mp-pg-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 28px);
+}
+
+.mp-pg-card {
+  position: relative;
+  background: #0A0A0C;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  padding: clamp(26px, 2.8vw, 38px);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mp-pg-card:hover {
+  border-color: rgba(28, 242, 139, 0.45);
+  transform: translateY(-3px);
+}
+
+.mp-pg-card.is-accent {
+  border-color: rgba(28, 242, 139, 0.32);
+  background: linear-gradient(180deg, rgba(28, 242, 139, 0.05) 0%, #0A0A0C 60%);
+}
+
+.mp-pg-num {
+  font-family: var(--mp-font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #1CF28B;
+  margin-bottom: 16px;
+}
+
+.mp-pg-card h3 {
+  margin: 0 0 12px;
+  font-family: var(--mp-font-display);
+  font-weight: 800;
+  font-size: clamp(1.14rem, 1.5vw, 1.42rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.mp-pg-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: rgba(244, 244, 240, 0.74);
+}
+
+.mp-pg-list {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.mp-pg-list li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: rgba(244, 244, 240, 0.84);
+}
+
+.mp-pg-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: #1CF28B;
+  font-weight: 700;
+}
+
+.mp-pg-list.is-negative li::before {
+  content: '×';
+  color: rgba(255, 110, 110, 0.85);
+}
+
+.mp-pg-card-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+  margin-bottom: 22px;
+}
+
+.mp-pg-card-foot {
+  margin-top: auto;
+  padding-top: 26px;
+}
+
+/* =========================================================================
+   4. AUTHORITY / FOUNDER SPLIT BLOCK
+   ========================================================================= */
+.mp-pg-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 4.5vw, 64px);
+  align-items: center;
+}
+
+.mp-pg-photo {
+  position: relative;
+  background: #0A0A0C;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+
+.mp-pg-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.mp-pg-stats {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.mp-pg-stat strong {
+  display: block;
+  font-family: var(--mp-font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  font-weight: 800;
+  color: #1CF28B;
+  line-height: 1.05;
+}
+
+.mp-pg-stat span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: rgba(244, 244, 240, 0.65);
+  line-height: 1.4;
+}
+
+/* =========================================================================
+   5. DOSSIÊ COVER, PRICING & OFFER BOX
+   ========================================================================= */
+.mp-pg-cover-box {
+  background: radial-gradient(ellipse at 50% 45%, #17171B 0%, #070709 84%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: clamp(24px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mp-pg-cover-box img {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.82));
+}
+
+.mp-pg-price-box {
+  margin-top: 24px;
+  background: #0A0A0C;
+  border: 1px solid rgba(28, 242, 139, 0.35);
+  padding: 22px 26px;
+}
+
+.mp-pg-price-old {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(244, 244, 240, 0.56);
+}
+
+.mp-pg-price-old s {
+  color: rgba(244, 244, 240, 0.42);
+}
+
+.mp-pg-price-now {
+  margin-top: 6px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mp-pg-price-now strong {
+  font-family: var(--mp-font-display);
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.mp-pg-price-now span {
+  font-size: 0.88rem;
+  color: rgba(244, 244, 240, 0.65);
+}
+
+.mp-pg-module-val {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(244, 244, 240, 0.52);
+}
+
+/* =========================================================================
+   6. FAQ ACCORDION (CLEAN ARCHITECTURAL LINES)
+   ========================================================================= */
+.mp-pg-faq {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mp-pg-faq details {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+}
+
+.mp-pg-faq summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-family: var(--mp-font-display);
+  font-weight: 700;
+  font-size: clamp(1rem, 1.3vw, 1.18rem);
+  color: #ffffff;
+}
+
+.mp-pg-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.mp-pg-faq summary::after {
+  content: '+';
+  color: #1CF28B;
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.mp-pg-faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.mp-pg-faq details p {
+  margin: 0 0 22px;
+  max-width: 72ch;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: rgba(244, 244, 240, 0.74);
+}
+
+/* =========================================================================
+   7. RESPONSIVE MOBILE (SPACIOUS, CENTERED HERO, ZERO EDGE COLLISION)
+   ========================================================================= */
+@media (max-width: 960px) {
+  .mp-pg-hero-grid,
+  .mp-pg-grid-2,
+  .mp-pg-grid-3,
+  .mp-pg-split {
+    grid-template-columns: 1fr;
+  }
+
+  .mp-pg-hero {
+    padding: 112px 0 64px;
+  }
+
+  .mp-pg-stats {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .mp-pg-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mp-pill-primary,
+  .mp-pill-ghost {
+    width: 100%;
+  }
+}

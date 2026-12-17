@@ -1,389 +1,18 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HUB.INTELLIG3NCE · Estratégia de Negócios &amp; IA | Marinho Ponci</title>
-
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            obsidian: '#030504',
-            deepEmerald: '#062016',
-            emeraldNeon: '#10E88A',
-            crispWhite: '#F4F7F5',
-            slateMuted: '#8E9E96',
-          },
-        },
-      },
-    };
-  </script>
-
-  <!-- Three.js r128 -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-  <style>
-    :root {
-      --bg-obsidian: #030504;
-      --deep-emerald: #062016;
-      --neon-emerald: #10E88A;
-      --crisp-white: #F4F7F5;
-      --slate-muted: #8E9E96;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg-obsidian);
-      color: var(--crisp-white);
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      overflow-x: hidden;
-    }
-
-    /* Minimalist dark scrollbar */
-    ::-webkit-scrollbar {
-      width: 5px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #030504;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(16, 232, 138, 0.35);
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(16, 232, 138, 0.75);
-    }
-
-    /* Fullscreen fixed 3D WebGL Canvas */
-    #webgl-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      transition: opacity 0.6s ease;
-    }
-
-    /* Dim 3D canvas cleanly on mobile/tablet so text has 100% legibility */
-    @media (max-width: 1023px) {
-      #webgl-canvas {
-        opacity: 0.16;
-      }
-      body.interactive-3d-mode #webgl-canvas {
-        opacity: 1;
-      }
-    }
-
-    /* Interactive 3D Orbit Exploration Mode */
-    body.interactive-3d-mode #webgl-canvas {
-      pointer-events: auto;
-      cursor: grab;
-      z-index: 40;
-    }
-    body.interactive-3d-mode #webgl-canvas:active {
-      cursor: grabbing;
-    }
-    body.interactive-3d-mode main,
-    body.interactive-3d-mode header,
-    body.interactive-3d-mode #section-hud {
-      opacity: 0.08;
-      pointer-events: none;
-      filter: blur(3px);
-      transition: opacity 0.4s ease, filter 0.4s ease;
-    }
-    main,
-    header,
-    #section-hud {
-      transition: opacity 0.4s ease, filter 0.4s ease;
-    }
-
-    /* Ambient atmospheric lighting */
-    .ambient-emerald-glow {
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 65% 45% at 72% 28%, rgba(16, 232, 138, 0.09) 0%, rgba(6, 32, 22, 0.06) 45%, transparent 75%),
-        radial-gradient(ellipse 55% 40% at 22% 78%, rgba(6, 32, 22, 0.28) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .architectural-grid {
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(16, 232, 138, 0.028) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(16, 232, 138, 0.028) 1px, transparent 1px);
-      background-size: 72px 72px;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* Emerald Text Glow */
-    .text-emerald-glow {
-      color: #10E88A;
-      text-shadow: 0 0 28px rgba(16, 232, 138, 0.42), 0 0 56px rgba(16, 232, 138, 0.16);
-    }
-
-    /* Buttons */
-    .btn-emerald {
-      background: linear-gradient(135deg, #10E88A 0%, #05D67B 100%);
-      color: #030504;
-      box-shadow: 0 0 24px rgba(16, 232, 138, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-    }
-    .btn-emerald:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 38px rgba(16, 232, 138, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-    }
-
-    .btn-outline {
-      background: rgba(5, 9, 7, 0.75);
-      border: 1px solid rgba(244, 247, 245, 0.2);
-      color: #F4F7F5;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      transition: all 0.25s ease;
-    }
-    .btn-outline:hover {
-      border-color: rgba(16, 232, 138, 0.65);
-      background: rgba(16, 232, 138, 0.08);
-      box-shadow: 0 0 22px rgba(16, 232, 138, 0.18);
-      transform: translateY(-2px);
-    }
-
-    /* Solid Dark Glassmorphic Surfaces (Guaranteed Readability) */
-    .safe-surface {
-      background: rgba(5, 10, 8, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-    }
-
-    /* Subtle "Up" Geometric Pattern Tile for Section 02 Card */
-    .up-pattern-bg {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%2300E58B' fill-opacity='0.045'%3E%3Cpath d='M10 18h6v18c0 4.5 3 7.5 7.5 7.5S31 40.5 31 36v-6.5l6-3.4V36c0 7.8-5.7 13.5-13.5 13.5S10 43.8 10 36V18z'/%3E%3Cpath d='M31 26.8V19h-6l9-12 9 12h-6v4.4l-6 3.4z'/%3E%3Cpath fill-rule='evenodd' d='M40 27h5.5v3c1.6-2.1 4-3.4 7-3.4 5.5 0 9.5 4.4 9.5 10.4s-4 10.4-9.5 10.4c-3 0-5.4-1.3-7-3.4v11H40V27zm11.2 15.2c2.9 0 5-2.2 5-5.2s-2.1-5.2-5-5.2-5 2.2-5 5.2 2.1 5.2 5 5.2z'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 56px 56px;
-    }
-
-    .safe-surface-subtle {
-      background: rgba(5, 9, 7, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-
-    /* Navbar Active Pill */
-    .nav-pill {
-      color: #8E9E96;
-      transition: all 0.25s ease;
-    }
-    .nav-pill:hover {
-      color: #F4F7F5;
-    }
-    .nav-pill.active {
-      background: rgba(16, 232, 138, 0.14);
-      color: #10E88A;
-      box-shadow: inset 0 0 0 1px rgba(16, 232, 138, 0.28), 0 0 18px rgba(16, 232, 138, 0.16);
-    }
-
-    /* ===================================================================== */
-    /* 6 UNIQUE SECTION UI ANIMATIONS                                        */
-    /* ===================================================================== */
-
-    /* SECTION 1 (HERO): Staggered clip-path mask-up headline reveal */
-    .clip-mask-line {
-      display: block;
-      overflow: hidden;
-    }
-    .clip-reveal {
-      display: block;
-      clip-path: inset(100% 0 0 0);
-      transform: translateY(36px);
-      opacity: 0;
-      transition:
-        clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.7s ease;
-    }
-    .section-visible .clip-reveal {
-      clip-path: inset(0 0 0 0);
-      transform: translateY(0);
-      opacity: 1;
-    }
-    .delay-1 { transition-delay: 0.12s; }
-    .delay-2 { transition-delay: 0.24s; }
-    .delay-3 { transition-delay: 0.36s; }
-    .delay-4 { transition-delay: 0.48s; }
-
-    /* SECTION 2 (ORIGEM): Horizontal editorial slide-in + SVG hairline draw */
-    .slide-editorial {
-      opacity: 0;
-      transform: translateX(42px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .section-visible .slide-editorial {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    .svg-hairline {
-      stroke-dasharray: 420;
-      stroke-dashoffset: 420;
-      transition: stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .section-visible .svg-hairline {
-      stroke-dashoffset: 0;
-    }
-
-    /* SECTION 3 (SOLUÇÕES): 3D Magnetic Tilt Card + Luminous Emerald Border Trace */
-    .tilt-card {
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.2s ease-out, border-color 0.35s ease, box-shadow 0.35s ease;
-      overflow: hidden;
-    }
-    .tilt-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(125deg, transparent 20%, rgba(16, 232, 138, 0.75) 50%, transparent 80%);
-      background-size: 250% 250%;
-      background-position: 100% 100%;
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0;
-      transition: opacity 0.35s ease, background-position 0.8s ease;
-      pointer-events: none;
-    }
-    .tilt-card:hover::before,
-    .tilt-card.active-solution::before {
-      opacity: 1;
-      background-position: 0% 0%;
-    }
-    .tilt-card:hover,
-    .tilt-card.active-solution {
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.75), 0 0 42px rgba(16, 232, 138, 0.16);
-    }
-
-    /* SECTION 4 (VISÃO): Blur-to-sharp cinematic focus + animated vertical quote bar */
-    .blur-focus {
-      opacity: 0;
-      filter: blur(14px);
-      transform: scale(0.98);
-      transition: opacity 0.95s ease, filter 0.95s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .section-visible .blur-focus {
-      opacity: 1;
-      filter: blur(0);
-      transform: scale(1);
-    }
-    .quote-bar {
-      transform-origin: top;
-      transform: scaleY(0);
-      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
-    }
-    .section-visible .quote-bar {
-      transform: scaleY(1);
-    }
-
-    /* SECTION 5 (MÉTODO): Cascading timeline + animated vertical progress beam */
-    .cascade-step {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background-color 0.3s ease;
-    }
-    .section-visible .cascade-step {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .method-step-active {
-      border-color: rgba(16, 232, 138, 0.55) !important;
-      background: rgba(16, 232, 138, 0.06) !important;
-      box-shadow: 0 0 32px rgba(16, 232, 138, 0.14);
-    }
-    .progress-beam-fill {
-      transition: height 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    /* SECTION 6 (CTA): Ambient emerald pulse + magnetic button container */
-    @keyframes emeraldBreath {
-      0%, 100% { opacity: 0.45; transform: scale(1); }
-      50% { opacity: 0.85; transform: scale(1.06); }
-    }
-    .cta-pulse-halo {
-      animation: emeraldBreath 4.5s ease-in-out infinite;
-    }
-
-    /* Duotone Minimalist Editorial Photography Treatment */
-    .duotone-editorial {
-      filter: grayscale(100%) contrast(1.22) brightness(0.68);
-      mix-blend-mode: luminosity;
-    }
-
-    /* Modal transitions */
-    .modal-backdrop {
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.28s ease;
-    }
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .modal-panel {
-      transform: translateY(16px) scale(0.96);
-      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .modal-backdrop.open .modal-panel {
-      transform: translateY(0) scale(1);
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/jpeg" href="/assinatura marinho  favcon.jpg">
+  <title>HUb.INTELLIG3NCE | Decisões Mais Bem Fundamentadas — Marinho Ponci</title>
+  <meta name="description" content="HUb.INTELLIG3NCE — O ecossistema criado por Marinho Ponci que une experiência de campo, metodologia empresarial, dados de mercado e inteligência artificial.">
+  <meta name="author" content="Marinho Ponci">
   <link rel="stylesheet" href="/novo/fonts.css">
-  <link rel="stylesheet" href="/novo/marinho-ds.css?v=77">
-  <link rel="stylesheet" href="/novo/marinho-subpages.css?v=77">
-  <script src="/novo/marinho.js?v=77" defer></script>
+  <link rel="stylesheet" href="/novo/marinho-ds.css?v=78">
+  <link rel="stylesheet" href="/novo/marinho-editorial-pages.css?v=78">
+  <script src="/novo/marinho.js?v=78" defer></script>
 </head>
-
-<body class="bg-obsidian text-crispWhite antialiased selection:bg-emeraldNeon/30 selection:text-emeraldNeon mp-subpage" id="top">
-  <!-- Fullscreen Interactive 3D WebGL Stage -->
-  <canvas id="webgl-canvas" aria-label="Escultura 3D interativa do ecossistema HUB.INTELLIG3NCE"></canvas>
-
-  <!-- Subtle Atmospheric Glows & Architectural Grid -->
-  <div class="ambient-emerald-glow"></div>
-  <div class="architectural-grid"></div>
-
-  <!-- ===================================================================== -->
-  <!-- FIXED TOP NAVIGATION BAR (SAME ITEMS AS HOME / HUB.INTELLIG3NCE LOGO)  -->
-  <!-- ===================================================================== -->
-    <!-- HEADER EDITORIAL UNIFICADO (HOME DESIGN SYSTEM) -->
+<body class="mp-page">
   <header class="mp-header" id="mp-header">
     <div class="mp-header-inner">
       <a class="mp-brand mp-brand-signature" href="/" aria-label="Marinho Ponci, início">
@@ -392,581 +21,203 @@
 
       <nav class="mp-nav" aria-label="Navegação principal">
         <a href="/#sobre">Trajetória</a>
-        <a href="/novo/up-intelligence.html" class="is-active" aria-current="page">HUb.INTELLIG3NCE</a>
-        <a href="/novo/organize.html">ORG4NIZ.Up</a>
-        <a href="/novo/scale.html">SC4LE.UP</a>
-        <a href="/novo/dossies.html" class="mp-nav-dossies-pulse">Dossiês</a>
+        <a class="is-active" aria-current="page" href="/hub-intelligence">HUb.INTELLIG3NCE</a>
+        <a href="/organize">ORG4NIZ.Up</a>
+        <a href="/scale">SC4LE.UP</a>
+        <a class="mp-nav-dossies-pulse" href="/dossies">Dossiês</a>
         <a href="/#youtube">YouTube</a>
         <a href="/#palestrante">Palestras</a>
         <a href="/novo/blog.html">Blog</a>
       </nav>
 
       <div class="mp-header-right">
-        <a class="mp-header-pill" href="/#contato">Fale conosco</a>
+        <a class="mp-header-pill" href="#contato">Fale conosco</a>
+        <a class="mp-nav-mobile-link" href="/#solucoes">Soluções</a>
         <button class="mp-menu-btn ws-menu-toggle-btn" type="button" aria-label="Abrir menu">MENU</button>
       </div>
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- RIGHT-EDGE SECTION PROGRESS HUD (01 / 06)                             -->
-  <!-- ===================================================================== -->
-  <aside
-    id="section-hud"
-    aria-label="Progresso das seções"
-    class="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-3"
-  >
-    <div class="font-mono text-[11px] tracking-[0.22em] text-emeraldNeon font-semibold mb-1">
-      <span id="hud-index">01</span><span class="text-white/25"> / 06</span>
-    </div>
-
-    <div class="flex flex-col items-end gap-2.5">
-      <button onclick="scrollToId('inicio')" data-hud="0" class="hud-btn group flex items-center gap-2.5 cursor-pointer">
-        <span class="hud-txt text-[10px] font-mono uppercase tracking-widest text-emeraldNeon opacity-100 transition-opacity">Início</span>
-        <span class="hud-bar w-6 h-1.5 rounded-full bg-emeraldNeon shadow-[0_0_12px_#10E88A] transition-all"></span>
-      </button>
-      <button onclick="scrollToId('origem')" data-hud="1" class="hud-btn group flex items-center gap-2.5 cursor-pointer">
-        <span class="hud-txt text-[10px] font-mono uppercase tracking-widest text-slateMuted opacity-0 group-hover:opacity-100 transition-opacity">Origem</span>
-        <span class="hud-bar w-2 h-1.5 rounded-full bg-white/25 group-hover:bg-white/60 transition-all"></span>
-      </button>
-      <button onclick="scrollToId('solucoes')" data-hud="2" class="hud-btn group flex items-center gap-2.5 cursor-pointer">
-        <span class="hud-txt text-[10px] font-mono uppercase tracking-widest text-slateMuted opacity-0 group-hover:opacity-100 transition-opacity">Soluções</span>
-        <span class="hud-bar w-2 h-1.5 rounded-full bg-white/25 group-hover:bg-white/60 transition-all"></span>
-      </button>
-      <button onclick="scrollToId('visao')" data-hud="3" class="hud-btn group flex items-center gap-2.5 cursor-pointer">
-        <span class="hud-txt text-[10px] font-mono uppercase tracking-widest text-slateMuted opacity-0 group-hover:opacity-100 transition-opacity">Visão</span>
-        <span class="hud-bar w-2 h-1.5 rounded-full bg-white/25 group-hover:bg-white/60 transition-all"></span>
-      </button>
-      <button onclick="scrollToId('metodo')" data-hud="4" class="hud-btn group flex items-center gap-2.5 cursor-pointer">
-        <span class="hud-txt text-[10px] font-mono uppercase tracking-widest text-slateMuted opacity-0 group-hover:opacity-100 transition-opacity">Método</span>
-        <span class="hud-bar w-2 h-1.5 rounded-full bg-white/25 group-hover:bg-white/60 transition-all"></span>
-      </button>
-      <button onclick="scrollToId('contato')" data-hud="5" class="hud-btn group flex items-center gap-2.5 cursor-pointer">
-        <span class="hud-txt text-[10px] font-mono uppercase tracking-widest text-slateMuted opacity-0 group-hover:opacity-100 transition-opacity">Contato</span>
-        <span class="hud-bar w-2 h-1.5 rounded-full bg-white/25 group-hover:bg-white/60 transition-all"></span>
-      </button>
-    </div>
-  </aside>
-
-  <!-- ===================================================================== -->
-  <!-- BOTTOM-RIGHT "EXPLORAR 3D" ORBIT TOGGLE (DESKTOP ONLY)                -->
-  <!-- ===================================================================== -->
-  <div class="hidden lg:flex fixed bottom-5 right-5 z-50 items-center gap-2.5">
-    <div
-      id="orbit-hint"
-      class="hidden items-center gap-2 px-3.5 py-2 rounded-full safe-surface border-emeraldNeon/40 text-xs font-mono text-emeraldNeon"
-    >
-      <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-pulse"></span>
-      <span>Arraste para orbitar</span>
-    </div>
-
-    <button
-      id="explore-3d-btn"
-      type="button"
-      onclick="toggleInteractive3D()"
-      class="flex items-center gap-2 px-4 py-2.5 rounded-full safe-surface hover:border-emeraldNeon/60 text-xs font-mono tracking-wider uppercase text-crispWhite hover:text-emeraldNeon transition-all cursor-pointer"
-    >
-      <svg class="w-4 h-4 text-emeraldNeon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
-        <path stroke-linecap="round" stroke-linejoin="round" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" />
-      </svg>
-      <span id="explore-3d-label">Modo Interativo 3D</span>
-    </button>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MAIN SCROLLYTELLING CONTAINER                                         -->
-  <!-- ===================================================================== -->
-  <main class="relative z-10">
-
-    <!-- =================================================================== -->
-    <!-- SECTION 01: HERO (TEXT STRICTLY LEFT / 3D "Up" STRICTLY RIGHT)      -->
-    <!-- =================================================================== -->
-    <section
-      id="inicio"
-      data-section="0"
-      class="lg:min-h-screen flex items-center pt-24 pb-10 sm:pt-28 sm:pb-14 lg:py-24 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto section-visible"
-    >
-      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <!-- 5-Column Safe Zone (LEFT) -->
-        <div class="lg:col-span-5 max-w-[520px] safe-surface-subtle lg:bg-transparent lg:border-0 lg:backdrop-blur-none rounded-3xl p-6 sm:p-8 lg:p-0">
-          <!-- Eyebrow -->
-          <div class="clip-mask-line mb-5">
-            <div class="clip-reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emeraldNeon/[0.08] border border-emeraldNeon/25">
-              <span class="w-1.5 h-1.5 rounded-full bg-emeraldNeon shadow-[0_0_10px_#10E88A]"></span>
-              <span class="font-mono text-[11px] font-medium tracking-[0.2em] uppercase text-emeraldNeon">
-                ESTRATÉGIA DE NEGÓCIOS · TECNOLOGIA
-              </span>
-            </div>
-          </div>
-
-          <!-- Staggered Clip-Path Headline -->
-          <h1 class="text-4xl sm:text-5xl xl:text-[3.55rem] font-extrabold tracking-[-0.035em] leading-[1.06] text-crispWhite mb-6">
-            <span class="clip-mask-line"><span class="clip-reveal delay-1">Decisões</span></span>
-            <span class="clip-mask-line"><span class="clip-reveal delay-2">mais bem</span></span>
-            <span class="clip-mask-line"><span class="clip-reveal delay-3 text-emerald-glow">fundamentadas.</span></span>
-          </h1>
-
-          <!-- Executive Subtitle -->
-          <p class="clip-reveal delay-3 text-base sm:text-lg text-slateMuted leading-relaxed mb-8">
-            Décadas de experiência em gestão e expansão de empresas, apoiadas por tecnologia e inteligência artificial.
+  <main>
+    <section class="mp-pg-hero" id="inicio">
+      <div class="mp-wrap">
+        <div class="mp-pg-hero-single reveal">
+          <img class="mp-pg-logo" src="/novo/hub-intelligence-logo.png?v=75" alt="HUb.INTELLIG3NCE">
+          <span class="mp-pg-kicker">Ecossistema · Inteligência Empresarial</span>
+          <h1>DECISÕES MAIS BEM <span class="mp-accent">FUNDAMENTADAS.</span></h1>
+          <p class="mp-pg-lead">
+            A <strong>HUb.INTELLIG3NCE</strong> é a empresa por trás de cada solução do ecossistema Marinho Ponci — unindo quase 40 anos de vivência real em negócios, metodologia de gestão e expansão, dados de mercado e inteligência artificial aplicada.
           </p>
-
-          <!-- CTAs -->
-          <div class="clip-reveal delay-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10">
-            <a
-              href="#solucoes"
-              class="btn-emerald px-7 py-3.5 rounded-full text-sm font-extrabold tracking-tight text-center inline-flex items-center justify-center gap-2"
-            >
-              <span>Explorar Soluções</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </a>
-            <button
-              type="button"
-              onclick="openContactModal('Diagnóstico Completo')"
-              class="btn-outline px-7 py-3.5 rounded-full text-sm font-bold tracking-tight cursor-pointer"
-            >
-              Falar com Especialistas
-            </button>
-          </div>
-
-          <!-- Compact Metrics Strip -->
-          <div class="clip-reveal delay-4 grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-3 pt-6 border-t border-white/10">
-            <div class="flex sm:block items-center justify-between">
-              <div class="text-base sm:text-xl font-extrabold text-crispWhite tracking-tight">+38 Anos</div>
-              <div class="text-[11px] font-mono text-slateMuted sm:mt-0.5">Experiência de mercado</div>
-            </div>
-            <div class="flex sm:block items-center justify-between pt-2.5 sm:pt-0 border-t sm:border-t-0 sm:border-l border-white/10 sm:pl-3">
-              <div class="text-base sm:text-xl font-extrabold text-emeraldNeon tracking-tight">Informação</div>
-              <div class="text-[11px] font-mono text-slateMuted sm:mt-0.5">Base para decidir</div>
-            </div>
-            <div class="flex sm:block items-center justify-between pt-2.5 sm:pt-0 border-t sm:border-t-0 sm:border-l border-white/10 sm:pl-3">
-              <div class="text-base sm:text-xl font-extrabold text-crispWhite tracking-tight">100% Critério</div>
-              <div class="text-[11px] font-mono text-slateMuted sm:mt-0.5">Foco na decisão</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 7-Column Dedicated Empty 3D Stage (RIGHT) -->
-        <div class="hidden lg:block lg:col-span-7 h-[560px]" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SECTION 02: A ORIGEM (3D EXPLODED VIEW LEFT / PROPORTIONAL TEXT)    -->
-    <!-- =================================================================== -->
-    <section
-      id="origem"
-      data-section="1"
-      class="lg:min-h-[84vh] flex items-center py-16 sm:py-20 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto"
-    >
-      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <!-- 5-Column Dedicated Empty 3D Stage (LEFT) -->
-        <div class="hidden lg:block lg:col-span-5 h-[440px]" aria-hidden="true"></div>
-
-        <!-- 7-Column Safe Zone (RIGHT) — Comfortable reading width & balanced height -->
-        <div class="lg:col-span-7 max-w-2xl lg:ml-auto safe-surface up-pattern-bg rounded-3xl p-6 sm:p-8">
-          <div class="slide-editorial font-mono text-xs tracking-[0.24em] uppercase text-emeraldNeon mb-2.5">
-            01 · A ORIGEM
-          </div>
-
-          <h2 class="slide-editorial delay-1 text-2xl sm:text-4xl font-extrabold tracking-[-0.03em] leading-[1.12] text-crispWhite mb-4">
-            O ponto de partida é <span class="text-emerald-glow">quem vive negócios.</span>
-          </h2>
-
-          <div class="slide-editorial delay-2 space-y-3 text-sm sm:text-[15px] text-slateMuted leading-relaxed mb-6">
-            <p>
-              A HUb.INTELLIG3NCE nasceu da experiência de quem passou décadas a trabalhar com empresas, a desenvolver negócios e a estruturar operações e processos de crescimento e expansão.
-            </p>
-            <p>
-              Aprendemos que grande parte dos problemas não está na falta de esforço, mas na dificuldade de organizar a informação, perceber o que realmente se passa e decidir bem.
-            </p>
-            <p>
-              Com a evolução da inteligência artificial, passou a ser possível juntar esse conhecimento de negócio a uma capacidade de análise e acompanhamento que antes era difícil e cara para muitas empresas.
-            </p>
-          </div>
-
-          <!-- 3 Crisp Pillars in Balanced Horizontal Strip -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 border-t border-emeraldNeon/20">
-            <div class="slide-editorial delay-2">
-              <h3 class="text-xs sm:text-sm font-bold text-crispWhite tracking-wide flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-emeraldNeon shrink-0"></span>
-                Experiência de campo
-              </h3>
-              <p class="text-xs text-slateMuted mt-1 leading-relaxed">
-                Décadas a estruturar operações e expansões reais.
-              </p>
-            </div>
-
-            <div class="slide-editorial delay-3 sm:border-l sm:border-white/10 sm:pl-4">
-              <h3 class="text-xs sm:text-sm font-bold text-crispWhite tracking-wide flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-emeraldNeon shrink-0"></span>
-                Informação organizada
-              </h3>
-              <p class="text-xs text-slateMuted mt-1 leading-relaxed">
-                Dados e indicadores claros para decidir com segurança.
-              </p>
-            </div>
-
-            <div class="slide-editorial delay-4 sm:border-l sm:border-white/10 sm:pl-4">
-              <h3 class="text-xs sm:text-sm font-bold text-crispWhite tracking-wide flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-emeraldNeon shrink-0"></span>
-                Pessoas no centro
-              </h3>
-              <p class="text-xs text-slateMuted mt-1 leading-relaxed">
-                A tecnologia é a ferramenta; a liderança é o motor.
-              </p>
-            </div>
+          <div class="mp-pg-actions">
+            <a class="mp-pill-primary" href="#solucoes">Explorar soluções <span aria-hidden="true">→</span></a>
+            <a class="mp-pill-ghost" data-whatsapp-cta href="/#contato">Conversar com a equipe</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- SECTION 03: SOLUÇÕES (SOLID DARK GLASS CARDS / 3D PERIPHERY)        -->
-    <!-- =================================================================== -->
-    <section
-      id="solucoes"
-      data-section="2"
-      class="lg:min-h-screen flex flex-col justify-center py-12 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto"
-    >
-      <!-- Top Header (Left-aligned so upper-right 3D periphery stays airy) -->
-      <div class="max-w-xl mb-12">
-        <div class="font-mono text-xs tracking-[0.24em] uppercase text-emeraldNeon mb-3">
-          02 · ECOSSISTEMA INTEGRADO
-        </div>
-        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.08] text-crispWhite mb-4">
-          Soluções para cada <span class="text-emerald-glow">fase do negócio.</span>
-        </h2>
-        <p class="text-base text-slateMuted leading-relaxed">
-          Cada solução responde a uma necessidade específica, todas com o mesmo propósito: ajudar as empresas a gerir melhor, identificar oportunidades e decidir com mais fundamento.
-        </p>
-      </div>
+    <section class="mp-pg-section is-alt">
+      <div class="mp-wrap">
+        <header class="mp-pg-head reveal">
+          <span class="mp-pg-kicker">01 · Fundamento</span>
+          <h2>O PONTO DE PARTIDA É <span class="mp-accent">QUEM VIVE NEGÓCIOS.</span></h2>
+          <p>Tecnologia sem critério apenas acelera decisões ruins. Nossa arquitetura nasce do chão de operação, da mesa de diretoria e da leitura real de redes e mercados.</p>
+        </header>
 
-      <!-- Two Side-by-Side Solid Dark Glassmorphic Solution Cards -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-        <!-- CARD 01: ORG4NIZE.Up -->
-        <article
-          id="card-organize"
-          data-tilt
-          onmouseenter="setSolutionCluster('organize')"
-          onmouseleave="setSolutionCluster('none')"
-          class="tilt-card safe-surface rounded-3xl p-6 sm:p-8 flex flex-col justify-between"
-        >
+        <div class="mp-pg-grid-3 reveal">
+          <article class="mp-pg-card">
+            <span class="mp-pg-num">01</span>
+            <h3>Experiência de campo</h3>
+            <p>Quase quatro décadas estruturando marcas, operações e redes de franquias no Brasil, na Europa e nos Estados Unidos — transformadas em método replicável.</p>
+          </article>
+
+          <article class="mp-pg-card is-accent">
+            <span class="mp-pg-num">02</span>
+            <h3>Informação organizada</h3>
+            <p>Transformamos dados dispersos de operação, finanças, território e mercado em leitura executiva clara para reduzir o ruído e o risco na hora de decidir.</p>
+          </article>
+
+          <article class="mp-pg-card">
+            <span class="mp-pg-num">03</span>
+            <h3>Pessoas no centro</h3>
+            <p>Ferramentas ampliam a visão, mas quem assume o risco e lidera a empresa é o empresário. A inteligência existe para fortalecer o seu julgamento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mp-pg-section" id="solucoes">
+      <div class="mp-wrap">
+        <header class="mp-pg-head reveal">
+          <span class="mp-pg-kicker">02 · Ecossistema</span>
+          <h2>SOLUÇÕES PARA CADA <span class="mp-accent">FASE DO NEGÓCIO.</span></h2>
+          <p>Da arrumação da casa até a expansão estruturada e a decisão segura antes de investir ou franquear.</p>
+        </header>
+
+        <div class="mp-pg-grid-3 reveal">
+          <article class="mp-pg-card">
+            <img class="mp-pg-card-logo" src="/novo/organize-up-logo.png?v=64" alt="ORG4NIZ.Up">
+            <h3>Organização e base sólida</h3>
+            <p>Para empresas que precisam organizar rotina administrativa, caixa, processos e operação antes de dar o próximo passo.</p>
+            <div class="mp-pg-card-foot">
+              <a class="mp-pill-ghost" href="/organize">Conhecer ORG4NIZ.Up →</a>
+            </div>
+          </article>
+
+          <article class="mp-pg-card is-accent">
+            <img class="mp-pg-card-logo" src="/novo/scale-up-logo.png?v=65" alt="SC4LE.UP">
+            <h3>Expansão com critério</h3>
+            <p>Inteligência de mercado, análise territorial e avaliação de parceiros para redes que querem crescer sem improvisação.</p>
+            <div class="mp-pg-card-foot">
+              <a class="mp-pill-primary" href="/scale">Conhecer SC4LE.UP →</a>
+            </div>
+          </article>
+
+          <article class="mp-pg-card">
+            <span class="mp-pg-num">BIBLIOTECA ESTRATÉGICA</span>
+            <h3>Dossiês de Decisão</h3>
+            <p>Programas práticos com método e checklists para quem vai investir em uma franquia ou formatar sua empresa para expandir.</p>
+            <div class="mp-pg-card-foot">
+              <a class="mp-pill-ghost" href="/dossies">Explorar Dossiês →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mp-pg-section is-alt">
+      <div class="mp-wrap">
+        <div class="mp-pg-split reveal">
+          <div class="mp-pg-photo">
+            <img src="/cartao/marinho-cartao-hero.webp" alt="Marinho Ponci — Fundador da HUb.INTELLIG3NCE" loading="lazy">
+          </div>
+
           <div>
-            <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-crispWhite mb-3">
-              ORG<span class="text-emeraldNeon">4</span>NIZE<span class="text-emeraldNeon">.Up</span>
-            </h3>
-
-            <p class="text-base text-slateMuted leading-relaxed mb-7">
-              Para PMEs que precisam de pôr as finanças, a rotina administrativa e os indicadores em ordem antes de acelerar.
-            </p>
-
-            <ul class="space-y-3.5 mb-8">
-              <li class="flex items-center gap-3 text-sm sm:text-base text-crispWhite/90">
-                <span class="w-5 h-5 rounded-full bg-emeraldNeon/15 border border-emeraldNeon/45 text-emeraldNeon flex items-center justify-center text-xs font-bold shrink-0">✓</span>
-                <span>Tesouraria e margens sob controlo</span>
-              </li>
-              <li class="flex items-center gap-3 text-sm sm:text-base text-crispWhite/90">
-                <span class="w-5 h-5 rounded-full bg-emeraldNeon/15 border border-emeraldNeon/45 text-emeraldNeon flex items-center justify-center text-xs font-bold shrink-0">✓</span>
-                <span>Rotina administrativa previsível</span>
-              </li>
-              <li class="flex items-center gap-3 text-sm sm:text-base text-crispWhite/90">
-                <span class="w-5 h-5 rounded-full bg-emeraldNeon/15 border border-emeraldNeon/45 text-emeraldNeon flex items-center justify-center text-xs font-bold shrink-0">✓</span>
-                <span>Base fiável para crescer</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="pt-5 border-t border-white/[0.08] flex flex-wrap items-center gap-3">
-            <a
-              href="/novo/organize.html"
-              class="btn-emerald w-full sm:w-auto px-7 py-3.5 rounded-full text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <span>Conhecer ORG4NIZE.Up</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-              </svg>
-            </a>
-            <button
-              type="button"
-              onclick="openContactModal('ORG4NIZE.Up')"
-              class="btn-outline w-full sm:w-auto px-5 py-3.5 rounded-full text-sm font-bold inline-flex items-center justify-center cursor-pointer"
-            >
-              Diagnóstico Rápido
-            </button>
-          </div>
-        </article>
-
-        <!-- CARD 02: SC4LE.Up -->
-        <article
-          id="card-scale"
-          data-tilt
-          onmouseenter="setSolutionCluster('scale')"
-          onmouseleave="setSolutionCluster('none')"
-          class="tilt-card safe-surface rounded-3xl p-6 sm:p-8 flex flex-col justify-between"
-        >
-          <div>
-            <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-crispWhite mb-3">
-              SC<span class="text-emeraldNeon">4</span>LE<span class="text-emeraldNeon">.Up</span>
-            </h3>
-
-            <p class="text-base text-slateMuted leading-relaxed mb-7">
-              Critério técnico, com apoio de inteligência artificial, para decidir onde, como e com quem expandir a sua rede.
-            </p>
-
-            <ul class="space-y-3.5 mb-8">
-              <li class="flex items-center gap-3 text-sm sm:text-base text-crispWhite/90">
-                <span class="w-5 h-5 rounded-full bg-emeraldNeon/15 border border-emeraldNeon/45 text-emeraldNeon flex items-center justify-center text-xs font-bold shrink-0">✓</span>
-                <span>Estudo de território e de consumo</span>
-              </li>
-              <li class="flex items-center gap-3 text-sm sm:text-base text-crispWhite/90">
-                <span class="w-5 h-5 rounded-full bg-emeraldNeon/15 border border-emeraldNeon/45 text-emeraldNeon flex items-center justify-center text-xs font-bold shrink-0">✓</span>
-                <span>Validação técnica da localização</span>
-              </li>
-              <li class="flex items-center gap-3 text-sm sm:text-base text-crispWhite/90">
-                <span class="w-5 h-5 rounded-full bg-emeraldNeon/15 border border-emeraldNeon/45 text-emeraldNeon flex items-center justify-center text-xs font-bold shrink-0">✓</span>
-                <span>Qualificação de franquiados</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="pt-5 border-t border-white/[0.08] flex flex-wrap items-center gap-3">
-            <a
-              href="/novo/scale.html"
-              class="btn-emerald w-full sm:w-auto px-7 py-3.5 rounded-full text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <span>Conhecer SC4LE.Up</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-              </svg>
-            </a>
-            <button
-              type="button"
-              onclick="openContactModal('SC4LE.Up')"
-              class="btn-outline w-full sm:w-auto px-5 py-3.5 rounded-full text-sm font-bold inline-flex items-center justify-center cursor-pointer"
-            >
-              Diagnóstico Rápido
-            </button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SECTION 04: A VISÃO DO FUNDADOR (EDITORIAL FRAME LEFT / QUOTE RIGHT)-->
-    <!-- =================================================================== -->
-    <section
-      id="visao"
-      data-section="3"
-      class="lg:min-h-screen flex items-center py-12 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto"
-    >
-      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <!-- LEFT (5 Cols): Clean Unboxed Portrait of Marinho Ponci -->
-        <div class="lg:col-span-5 flex justify-center lg:justify-start">
-          <div class="blur-focus relative w-full max-w-[440px] flex items-end justify-center">
-            <img
-              src="/sobre.webp"
-              alt="Marinho Ponci — Fundador HUb.INTELLIG3NCE"
-              onerror="this.src='https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80'"
-              class="w-full h-auto max-h-[540px] object-contain object-bottom"
-              style="mask-image: radial-gradient(ellipse 76% 74% at 50% 46%, #000 50%, transparent 98%); -webkit-mask-image: radial-gradient(ellipse 76% 74% at 50% 46%, #000 50%, transparent 98%);"
-            />
-          </div>
-        </div>
-
-        <!-- RIGHT (6 Cols, Offset 1): Quote & Copy Safe Zone -->
-        <div class="lg:col-start-7 lg:col-span-6 max-w-[540px] safe-surface rounded-3xl p-7 sm:p-10">
-          <div class="blur-focus font-mono text-xs tracking-[0.24em] uppercase text-emeraldNeon mb-4">
-            03 · A VISÃO DO FUNDADOR
-          </div>
-
-          <h2 class="blur-focus delay-1 text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-[-0.03em] leading-[1.1] text-crispWhite mb-8">
-            Tecnologia como meio. <span class="text-emerald-glow block mt-1">Negócio como essência.</span>
-          </h2>
-
-          <!-- Quote with Animated Vertical Emerald Bar -->
-          <blockquote class="blur-focus delay-2 relative pl-6 sm:pl-7 mb-8">
-            <span
-              aria-hidden="true"
-              class="quote-bar absolute left-0 top-0 bottom-0 w-1 rounded-full bg-gradient-to-b from-emeraldNeon via-emeraldNeon/70 to-emeraldNeon/10 shadow-[0_0_16px_#10E88A]"
-            ></span>
-
-            <p class="text-lg sm:text-xl lg:text-2xl font-semibold text-crispWhite leading-relaxed tracking-tight">
-              “A tecnologia é uma parte importante do que fazemos. Mas o ponto de partida continua a ser o conhecimento de negócio e das pessoas que estão à frente dele.”
-            </p>
-          </blockquote>
-
-          <footer class="blur-focus delay-3 pt-5 border-t border-white/10 flex items-center justify-between gap-4">
-            <span class="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-emeraldNeon">
-              MARINHO PONCI · FUNDADOR
-            </span>
-            <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-slateMuted">
-              HUB.INTELLIG3NCE
-            </span>
-          </footer>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SECTION 05: MÉTODO APLICADO (TIMELINE LEFT / 3D "Up" PIECES RIGHT)  -->
-    <!-- =================================================================== -->
-    <section
-      id="metodo"
-      data-section="4"
-      class="lg:min-h-screen flex items-center py-12 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto"
-    >
-      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <!-- 5-Column Safe Zone (LEFT) -->
-        <div class="lg:col-span-5 max-w-[520px] safe-surface rounded-3xl p-6 sm:p-8">
-          <div class="font-mono text-xs tracking-[0.24em] uppercase text-emeraldNeon mb-3">
-            04 · MÉTODO APLICADO
-          </div>
-
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] leading-[1.1] text-crispWhite mb-3">
-            Três etapas para <span class="text-emerald-glow">decidir com critério.</span>
-          </h2>
-          <p class="text-xs font-mono text-slateMuted mb-7">
-            Passe o rato ou clique em cada etapa para destacar a peça correspondente no 3D.
-          </p>
-
-          <!-- Interactive 3-Step Vertical Timeline with Progress Beam -->
-          <div class="relative pl-6">
-            <div class="absolute left-1.5 top-3 bottom-3 w-[2px] bg-white/10 rounded-full"></div>
-            <div
-              id="method-progress-beam"
-              class="progress-beam-fill absolute left-1.5 top-3 w-[2px] bg-emeraldNeon shadow-[0_0_12px_#10E88A] rounded-full"
-              style="height: 33%;"
-            ></div>
-
-            <div class="space-y-4">
-              <!-- Step 01 -> Highlights U Base -->
-              <div
-                data-method-step="0"
-                onmouseenter="selectMethodLayer(0)"
-                onclick="selectMethodLayer(0)"
-                class="cascade-step delay-1 method-step-active relative rounded-2xl border border-white/10 bg-[#050A08]/85 p-5 cursor-pointer"
-              >
-                <span class="absolute -left-[25px] top-6 w-3 h-3 rounded-full bg-emeraldNeon shadow-[0_0_12px_#10E88A] border-2 border-[#030504]"></span>
-                <div class="flex items-center justify-between mb-1.5">
-                  <span class="font-mono text-xs font-semibold tracking-[0.18em] text-emeraldNeon">01 · DIAGNÓSTICO</span>
-                  <span class="font-mono text-[10px] text-crispWhite/50 uppercase">BASE U</span>
-                </div>
-                <p class="text-sm text-slateMuted leading-relaxed">
-                  Identificamos os constrangimentos reais, a rotina operacional e a saúde financeira, diretamente com a liderança.
-                </p>
-              </div>
-
-              <!-- Step 02 -> Highlights p -->
-              <div
-                data-method-step="1"
-                onmouseenter="selectMethodLayer(1)"
-                onclick="selectMethodLayer(1)"
-                class="cascade-step delay-2 relative rounded-2xl border border-white/10 bg-[#050A08]/85 p-5 cursor-pointer"
-              >
-                <span class="absolute -left-[25px] top-6 w-3 h-3 rounded-full bg-emeraldNeon/60 border-2 border-[#030504]"></span>
-                <div class="flex items-center justify-between mb-1.5">
-                  <span class="font-mono text-xs font-semibold tracking-[0.18em] text-emeraldNeon">02 · ESTRUTURAÇÃO &amp; ANÁLISE</span>
-                  <span class="font-mono text-[10px] text-crispWhite/50 uppercase">ESTRUTURA p</span>
-                </div>
-                <p class="text-sm text-slateMuted leading-relaxed">
-                  Organizamos a informação dispersa e analisamos o cenário, com apoio de inteligência artificial, para revelar oportunidades.
-                </p>
-              </div>
-
-              <!-- Step 03 -> Highlights & Elevates Arrow -->
-              <div
-                data-method-step="2"
-                onmouseenter="selectMethodLayer(2)"
-                onclick="selectMethodLayer(2)"
-                class="cascade-step delay-3 relative rounded-2xl border border-white/10 bg-[#050A08]/85 p-5 cursor-pointer"
-              >
-                <span class="absolute -left-[25px] top-6 w-3 h-3 rounded-full bg-emeraldNeon/60 border-2 border-[#030504]"></span>
-                <div class="flex items-center justify-between mb-1.5">
-                  <span class="font-mono text-xs font-semibold tracking-[0.18em] text-emeraldNeon">03 · DECISÃO &amp; ACOMPANHAMENTO</span>
-                  <span class="font-mono text-[10px] text-crispWhite/50 uppercase">SETA UP</span>
-                </div>
-                <p class="text-sm text-slateMuted leading-relaxed">
-                  Entregamos instrumentos claros para reorganizar custos ou abrir novos mercados com segurança.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 7-Column Dedicated Empty 3D Stage (RIGHT) -->
-        <div class="hidden lg:block lg:col-span-7 h-[560px]" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SECTION 06: PRÓXIMO PASSO (CENTERED CLEAN CARD / 3D UPPER HALO)     -->
-    <!-- =================================================================== -->
-    <section
-      id="contato"
-      data-section="5"
-      class="lg:min-h-[88vh] flex flex-col justify-between pt-12 pb-8 sm:pt-16 lg:pt-24 lg:pb-10 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto"
-    >
-      <div class="flex-1 flex items-center justify-center">
-        <div class="relative w-full max-w-3xl">
-          <!-- Ambient Emerald Breathing Pulse Behind Card -->
-          <div
-            aria-hidden="true"
-            class="cta-pulse-halo absolute -inset-6 rounded-[2.5rem] bg-[radial-gradient(circle,rgba(16,232,138,0.18)_0%,transparent_70%)] blur-2xl pointer-events-none"
-          ></div>
-
-          <!-- High-Contrast Dark Scrim Glassmorphic Card -->
-          <div class="relative z-10 rounded-[2rem] bg-[#040806]/94 border border-white/10 backdrop-blur-2xl p-8 sm:p-14 text-center shadow-[0_30px_80px_rgba(0,0,0,0.85)]">
-            <div class="inline-flex items-center gap-2 font-mono text-xs tracking-[0.24em] uppercase text-emeraldNeon mb-4">
-              <span class="w-1.5 h-1.5 rounded-full bg-emeraldNeon shadow-[0_0_10px_#10E88A]"></span>
-              <span>05 · PRÓXIMO PASSO</span>
-            </div>
-
-            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.08] text-crispWhite mb-5">
-              Em que momento está <span class="text-emerald-glow block sm:inline">a sua empresa?</span>
+            <span class="mp-pg-kicker">03 · Visão</span>
+            <h2 style="margin:0;font-family:var(--mp-font-display);font-weight:800;font-size:clamp(1.65rem,3vw,2.6rem);line-height:1.06;letter-spacing:-0.028em;text-transform:uppercase;color:#fff;">
+              TECNOLOGIA COMO MEIO.<br><span style="color:#1CF28B;">NEGÓCIO COMO ESSÊNCIA.</span>
             </h2>
-
-            <p class="text-base sm:text-lg text-slateMuted max-w-xl mx-auto leading-relaxed mb-8">
-              Fale com a nossa equipa e perceba qual das soluções do ecossistema Up acompanha o seu próximo passo.
+            <p class="mp-pg-lead" style="margin-top:20px;">
+              A inteligência artificial entra onde o olhar humano perde tempo: cruzar variáveis, organizar indicadores e estruturar cenários. A direção estratégica continua guiada pela experiência real de quem construiu e escalou operações no Brasil e na Europa.
             </p>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-              <button
-                type="button"
-                data-magnetic
-                onclick="openContactModal('Diagnóstico Completo')"
-                class="btn-emerald w-full sm:w-auto px-9 py-4 rounded-full text-sm sm:text-base font-extrabold tracking-tight cursor-pointer"
-              >
-                Vamos Conversar
-              </button>
-              <a
-                href="/novo/scale.html"
-                data-magnetic
-                class="btn-outline w-full sm:w-auto px-9 py-4 rounded-full text-sm sm:text-base font-bold tracking-tight inline-flex items-center justify-center cursor-pointer"
-              >
-                Conhecer SC4LE.Up
-              </a>
-            </div>
-
-            <!-- Leadership Principle Callout -->
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs text-slateMuted">
-              <span class="w-1.5 h-1.5 rounded-full bg-emeraldNeon"></span>
-              <span><strong>Liderança no comando:</strong> A tecnologia ajuda a analisar o cenário; quem decide continua a ser você.</span>
+            <div class="mp-pg-stats">
+              <div class="mp-pg-stat">
+                <strong>+38 anos</strong>
+                <span>Em gestão, varejo e franchising</span>
+              </div>
+              <div class="mp-pg-stat">
+                <strong>850+</strong>
+                <span>Unidades estruturadas em escala global</span>
+              </div>
+              <div class="mp-pg-stat">
+                <strong>3 etapas</strong>
+                <span>Organizar, analisar e expandir com critério</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Minimal Obsidian Footer with Ecosystem Navigation -->
-        <!-- RODAPÉ EDITORIAL UNIFICADO (HOME DESIGN SYSTEM) -->
+    <section class="mp-pg-section">
+      <div class="mp-wrap">
+        <header class="mp-pg-head reveal">
+          <span class="mp-pg-kicker">04 · Como atuamos</span>
+          <h2>TRÊS ETAPAS PARA <span class="mp-accent">DECIDIR COM CRITÉRIO.</span></h2>
+        </header>
+
+        <div class="mp-pg-grid-3 reveal">
+          <article class="mp-pg-card">
+            <span class="mp-pg-num">ETAPA 01</span>
+            <h3>Diagnóstico da realidade</h3>
+            <p>Enxergar a empresa, os números e o momento atual sem maquiagem, identificando gargalos reais e riscos ocultos.</p>
+          </article>
+
+          <article class="mp-pg-card">
+            <span class="mp-pg-num">ETAPA 02</span>
+            <h3>Estruturação e inteligência</h3>
+            <p>Aplicar método, rotinas e leitura analítica de dados para transformar percepção em decisões documentadas.</p>
+          </article>
+
+          <article class="mp-pg-card is-accent">
+            <span class="mp-pg-num">ETAPA 03</span>
+            <h3>Execução e expansão</h3>
+            <p>Avançar para novos pontos, mercados ou formatos com governança, parceiros alinhados e previsibilidade.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mp-section mp-cta-final" id="contato">
+      <div class="mp-wrap mp-cta-final-inner reveal">
+        <h2 class="mp-cta-final-title">
+          QUER CONHECER A HUb.INTELLIG3NCE
+          <span class="mp-highlight">NO SEU NEGÓCIO?</span>
+        </h2>
+
+        <div class="mp-cta-final-actions">
+          <div class="mp-cta-final-row">
+            <a class="mp-cta-final-btn" data-whatsapp-cta href="/#contato">
+              <svg class="mp-cta-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zm-8.46 18.32h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+              <span>Vamos conversar</span>
+            </a>
+            <a class="mp-cta-final-btn is-secondary" href="mailto:info@marinhoponci.com?subject=HUb.INTELLIG3NCE%20%E2%80%94%20Contato">
+              <svg class="mp-cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="0"/><path d="m22 6-10 7L2 6"/></svg>
+              <span>Enviar e-mail</span>
+            </a>
+          </div>
+          <a class="mp-cta-final-mail" href="mailto:info@marinhoponci.com">info@marinhoponci.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <footer class="mp-footer">
     <div class="mp-wrap mp-footer-stack">
       <div class="mp-footer-grid">
         <div class="mp-footer-brand-col">
-          <a class="mp-footer-logo" href="/" aria-label="Marinho Ponci, início">
+          <a class="mp-footer-logo" href="/" aria-label="Voltar à página inicial">
             <img src="/marinho-ponci-logo.webp" alt="Marinho Ponci">
           </a>
           <p class="mp-footer-tagline">Estratégia empresarial, branding, franchising e expansão de negócios.</p>
@@ -975,10 +226,10 @@
         <div class="mp-footer-col">
           <h3 class="mp-footer-col-title">Ecossistema</h3>
           <ul class="mp-footer-list">
-            <li><a href="/novo/up-intelligence.html">HUb.INTELLIG3NCE</a></li>
-            <li><a href="/novo/organize.html">ORG4NIZ.Up</a></li>
-            <li><a href="/novo/scale.html">SC4LE.UP</a></li>
-            <li><a href="/novo/dossies.html">Dossiês</a></li>
+            <li><a href="/hub-intelligence">HUb.INTELLIG3NCE</a></li>
+            <li><a href="/organize">ORG4NIZ.Up</a></li>
+            <li><a href="/scale">SC4LE.UP</a></li>
+            <li><a href="/dossies">Dossiês</a></li>
           </ul>
         </div>
 
@@ -1007,12 +258,11 @@
 
       <div class="mp-footer-bottom">
         <p class="mp-footer-copy">© 2026 Marinho Ponci · HUb.INTELLIG3NCE</p>
-        <a class="mp-footer-top-link" href="#top">Voltar ao topo <span aria-hidden="true">↑</span></a>
+        <a class="mp-footer-top-link" href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
 
-  <!-- DRAWER LATERAL OFF-CANVAS (HOME DESIGN SYSTEM) -->
   <div class="ws-side-backdrop" aria-hidden="true"></div>
   <aside class="ws-side-drawer" aria-label="Navegação Lateral">
     <div class="ws-drawer-header">
@@ -1020,842 +270,16 @@
       <button class="ws-drawer-close" type="button" aria-label="Fechar menu">✕</button>
     </div>
     <nav class="ws-drawer-nav">
-      <a class="ws-drawer-link" href="/">
-        <span>Início</span>
-        <span>→</span>
-      </a>
-      <a class="ws-drawer-link" href="/novo/up-intelligence.html">
-        <span>HUb.INTELLIG3NCE</span>
-        <span>→</span>
-      </a>
-      <a class="ws-drawer-link" href="/novo/organize.html">
-        <span>ORG4NIZ.Up</span>
-        <span>→</span>
-      </a>
-      <a class="ws-drawer-link" href="/novo/scale.html">
-        <span>SC4LE.UP</span>
-        <span>→</span>
-      </a>
-      <a class="ws-drawer-link" href="/novo/dossies.html">
-        <span>Dossiês</span>
-        <span>→</span>
-      </a>
-      <a class="ws-drawer-link" href="/novo/blog.html">
-        <span>Blog</span>
-        <span>→</span>
-      </a>
+      <a class="ws-drawer-link" href="/"><span>Início</span><span>→</span></a>
+      <a class="ws-drawer-link" href="/hub-intelligence"><span>HUb.INTELLIG3NCE</span><span>→</span></a>
+      <a class="ws-drawer-link" href="/organize"><span>ORG4NIZ.Up</span><span>→</span></a>
+      <a class="ws-drawer-link" href="/scale"><span>SC4LE.UP</span><span>→</span></a>
+      <a class="ws-drawer-link" href="/dossies"><span>Dossiês</span><span>→</span></a>
+      <a class="ws-drawer-link" href="/novo/blog.html"><span>Blog</span><span>→</span></a>
     </nav>
     <div class="ws-drawer-footer">
-      <a class="mp-btn" style="width:100%;" href="/#contato">Vamos Conversar</a>
+      <a class="mp-btn" style="width:100%;" href="#contato">Vamos Conversar</a>
     </div>
   </aside>
-    </section>
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- INTERACTIVE CONTACT MODAL                                             -->
-  <!-- ===================================================================== -->
-  <div
-    id="contact-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-title"
-    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
-    onclick="if (event.target === this) closeContactModal()"
-  >
-    <div class="modal-panel relative w-full max-w-lg rounded-3xl safe-surface p-6 sm:p-8 border border-emeraldNeon/25">
-      <button
-        type="button"
-        onclick="closeContactModal()"
-        aria-label="Fechar janela"
-        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slateMuted hover:text-crispWhite transition-colors cursor-pointer"
-      >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-
-      <!-- Form View -->
-      <div id="modal-form-view">
-        <div class="font-mono text-[11px] tracking-[0.22em] uppercase text-emeraldNeon mb-2">
-          FORMULÁRIO · ATENDIMENTO EXECUTIVO
-        </div>
-        <h3 id="modal-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-crispWhite mb-2">
-          Vamos conversar
-        </h3>
-        <p class="text-sm text-slateMuted mb-6">
-          Preencha os seus dados e encaminhamos a sua empresa para o especialista mais adequado do ecossistema Up.
-        </p>
-
-        <form id="lead-form" onsubmit="submitContactForm(event)" class="space-y-4">
-          <div>
-            <label for="input-name" class="block text-xs font-mono uppercase tracking-wider text-slateMuted mb-1.5">
-              O seu nome
-            </label>
-            <input
-              id="input-name"
-              type="text"
-              required
-              placeholder="Ex.: Carlos Eduardo"
-              class="w-full px-4 py-3 rounded-xl bg-[#030504]/80 border border-white/15 focus:border-emeraldNeon focus:outline-none text-sm text-crispWhite placeholder:text-slateMuted/50"
-            />
-          </div>
-
-          <div>
-            <label for="input-company" class="block text-xs font-mono uppercase tracking-wider text-slateMuted mb-1.5">
-              Empresa / Rede
-            </label>
-            <input
-              id="input-company"
-              type="text"
-              required
-              placeholder="Nome da sua empresa"
-              class="w-full px-4 py-3 rounded-xl bg-[#030504]/80 border border-white/15 focus:border-emeraldNeon focus:outline-none text-sm text-crispWhite placeholder:text-slateMuted/50"
-            />
-          </div>
-
-          <div>
-            <label for="interest-select" class="block text-xs font-mono uppercase tracking-wider text-slateMuted mb-1.5">
-              Frente de interesse
-            </label>
-            <select
-              id="interest-select"
-              class="w-full px-4 py-3 rounded-xl bg-[#030504] border border-white/15 focus:border-emeraldNeon focus:outline-none text-sm text-crispWhite"
-            >
-              <option value="Diagnóstico completo">Diagnóstico completo · HUB.INTELLIG3NCE</option>
-              <option value="ORG4NIZE.Up">ORG4NIZE.Up · Gestão, Finanças &amp; Rotina</option>
-              <option value="SC4LE.Up">SC4LE.Up · Expansão de Redes &amp; Franchising</option>
-            </select>
-          </div>
-
-          <button
-            type="submit"
-            class="btn-emerald w-full py-3.5 rounded-full text-sm font-extrabold tracking-tight mt-2 cursor-pointer"
-          >
-            Pedir Contacto
-          </button>
-        </form>
-      </div>
-
-      <!-- Success View -->
-      <div id="modal-success-view" class="hidden text-center py-6">
-        <div class="w-14 h-14 mx-auto mb-5 rounded-full bg-emeraldNeon/15 border border-emeraldNeon/50 flex items-center justify-center text-emeraldNeon shadow-[0_0_24px_rgba(16,232,138,0.3)]">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-        <h3 class="text-2xl font-extrabold text-crispWhite mb-3">Solicitação recebida</h3>
-        <p id="modal-success-copy" class="text-sm text-slateMuted leading-relaxed mb-7"></p>
-        <button
-          type="button"
-          onclick="closeContactModal()"
-          class="btn-outline px-8 py-3 rounded-full text-sm font-bold cursor-pointer"
-        >
-          Voltar para a página
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT: 3D "Up" SCULPTURE ENGINE + SAFE-ZONE CHOREOGRAPHY + UI    -->
-  <!-- ===================================================================== -->
-  <script>
-    // =========================================================================
-    // 1. GLOBAL APPLICATION STATE
-    // =========================================================================
-    const appState = {
-      activeSection: 0,
-      mouseX: 0,
-      mouseY: 0,
-      interactive3D: false,
-      isDragging: false,
-      dragStartX: 0,
-      dragStartY: 0,
-      orbitYaw: -0.35,
-      orbitPitch: 0.12,
-      targetOrbitYaw: -0.35,
-      targetOrbitPitch: 0.12,
-      solutionHover: 'none', // 'none' | 'organize' | 'scale'
-      activeMethodLayer: 0,  // 0 (U Base) | 1 (p) | 2 (Arrow)
-    };
-
-    // Three.js Scene Objects
-    let scene, camera, renderer, clock;
-    let masterGroup;
-    let uBaseGroup, arrowGroup, pGroup;
-    let uPieceMats, arrowPieceMats, pPieceMats;
-    let uWireBack, arrowWireBack, pWireBack;
-    let uEdgeMat, arrowEdgeMat, pEdgeMat;
-    let haloRing, particles, particleVelocities;
-
-    function lerp(a, b, t) {
-      return a + (b - a) * t;
-    }
-
-    // =========================================================================
-    // 2. BUILD EXACT 3D "Up" ICON GEOMETRY (3 INDEPENDENT EXTRUDED PIECES)
-    // =========================================================================
-    function createUpSculpturePieces() {
-      const extrudeSettings = {
-        depth: 0.52,
-        bevelEnabled: true,
-        bevelThickness: 0.065,
-        bevelSize: 0.05,
-        bevelOffset: 0,
-        bevelSegments: 5,
-        curveSegments: 32,
-      };
-
-      // Helper to build luxury [faceMaterial, sideMaterial] per independent piece
-      function createLuxuryMaterialPair() {
-        const faceMat = new THREE.MeshPhysicalMaterial({
-          color: 0x0be086,
-          emissive: 0x045e37,
-          emissiveIntensity: 0.42,
-          metalness: 0.32,
-          roughness: 0.18,
-          clearcoat: 1.0,
-          clearcoatRoughness: 0.12,
-        });
-        const sideMat = new THREE.MeshPhysicalMaterial({
-          color: 0x06291b,
-          emissive: 0x02170e,
-          emissiveIntensity: 0.25,
-          metalness: 0.88,
-          roughness: 0.22,
-          clearcoat: 0.65,
-          clearcoatRoughness: 0.2,
-        });
-        return [faceMat, sideMat];
-      }
-
-      // Helper to assemble Solid Mesh + Subtle Technical Edge Contour + Exploded Wireframe Back-Layer
-      function assemblePiece(shape, mats) {
-        const geo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
-        // Center extrusion depth around z = 0 and nudge X slightly for optical center
-        geo.translate(-0.04, 0.02, -extrudeSettings.depth / 2);
-
-        const group = new THREE.Group();
-        const solidMesh = new THREE.Mesh(geo, mats);
-        group.add(solidMesh);
-
-        const edgesGeo = new THREE.EdgesGeometry(geo, 22);
-        const edgeMat = new THREE.LineBasicMaterial({
-          color: 0x10e88a,
-          transparent: true,
-          opacity: 0.28,
-        });
-        const edgeLines = new THREE.LineSegments(edgesGeo, edgeMat);
-        group.add(edgeLines);
-
-        // Wireframe architectural ghost layer revealed during Section 02 Exploded View
-        const wireBackMat = new THREE.LineBasicMaterial({
-          color: 0x10e88a,
-          transparent: true,
-          opacity: 0.0,
-        });
-        const wireBack = new THREE.LineSegments(edgesGeo, wireBackMat);
-        group.add(wireBack);
-
-        return { group, edgeMat, wireBack, wireBackMat };
-      }
-
-      // -----------------------------------------------------------------------
-      // PIECE 1: "U" BASE (up to ascending diagonal cut on right vertical stem)
-      // -----------------------------------------------------------------------
-      const uShape = new THREE.Shape();
-      uShape.moveTo(-1.86, 0.82);
-      uShape.lineTo(-1.86, -0.22);
-      uShape.absarc(-0.93, -0.22, 0.93, Math.PI, 0, false); // outer bottom arc
-      uShape.lineTo(0.0, 0.26);     // outer right edge up to diagonal cut
-      uShape.lineTo(-0.53, -0.04);  // ascending diagonal cut
-      uShape.lineTo(-0.53, -0.22);
-      uShape.absarc(-0.93, -0.22, 0.40, 0, Math.PI, true);  // inner bottom arc
-      uShape.lineTo(-1.33, 0.82);
-      uShape.closePath();
-
-      uPieceMats = createLuxuryMaterialPair();
-      const uBuilt = assemblePiece(uShape, uPieceMats);
-      uBaseGroup = uBuilt.group;
-      uEdgeMat = uBuilt.edgeMat;
-      uWireBack = uBuilt.wireBack;
-      uWireBack.userData.mat = uBuilt.wireBackMat;
-      masterGroup.add(uBaseGroup);
-
-      // -----------------------------------------------------------------------
-      // PIECE 2: UPWARD ARROW (shaft above diagonal cut + bold triangle head)
-      // -----------------------------------------------------------------------
-      const arrowShape = new THREE.Shape();
-      arrowShape.moveTo(-0.53, 0.18);
-      arrowShape.lineTo(0.0, 0.48);
-      arrowShape.lineTo(0.0, 0.80);
-      arrowShape.lineTo(0.38, 0.80);
-      arrowShape.lineTo(-0.265, 1.66); // crisp arrow apex
-      arrowShape.lineTo(-0.91, 0.80);
-      arrowShape.lineTo(-0.53, 0.80);
-      arrowShape.closePath();
-
-      arrowPieceMats = createLuxuryMaterialPair();
-      const arrowBuilt = assemblePiece(arrowShape, arrowPieceMats);
-      arrowGroup = arrowBuilt.group;
-      arrowEdgeMat = arrowBuilt.edgeMat;
-      arrowWireBack = arrowBuilt.wireBack;
-      arrowWireBack.userData.mat = arrowBuilt.wireBackMat;
-      masterGroup.add(arrowGroup);
-
-      // -----------------------------------------------------------------------
-      // PIECE 3: LOWERCASE "p" (bold geometric stem + circular bowl + hole)
-      // -----------------------------------------------------------------------
-      const pCx = 1.18;
-      const pCy = -0.42;
-      const pRout = 0.78;
-      const pRin = 0.35;
-      const dxStem = 0.77 - pCx;
-      const dyStem = Math.sqrt(pRout * pRout - dxStem * dxStem);
-      const aTop = Math.atan2(dyStem, dxStem);
-      const aBot = Math.atan2(-dyStem, dxStem);
-
-      const pShape = new THREE.Shape();
-      pShape.moveTo(0.24, 0.34);
-      pShape.lineTo(0.24, -1.62);
-      pShape.lineTo(0.77, -1.62);
-      pShape.lineTo(0.77, pCy - dyStem);
-      pShape.absarc(pCx, pCy, pRout, aBot, aTop, false); // outer bowl CCW
-      pShape.lineTo(0.77, 0.34);
-      pShape.closePath();
-
-      // Circular counter hole (CW)
-      const pHole = new THREE.Path();
-      pHole.absarc(pCx, pCy, pRin, 0, Math.PI * 2, true);
-      pShape.holes.push(pHole);
-
-      pPieceMats = createLuxuryMaterialPair();
-      const pBuilt = assemblePiece(pShape, pPieceMats);
-      pGroup = pBuilt.group;
-      pEdgeMat = pBuilt.edgeMat;
-      pWireBack = pBuilt.wireBack;
-      pWireBack.userData.mat = pBuilt.wireBackMat;
-      masterGroup.add(pGroup);
-    }
-
-    // =========================================================================
-    // 3. THREE.JS STUDIO INITIALIZATION
-    // =========================================================================
-    function initThreeScene() {
-      try {
-        const canvas = document.getElementById('webgl-canvas');
-        if (!canvas || typeof THREE === 'undefined') return;
-
-        scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(0x030504, 0.036);
-
-        camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-        camera.position.set(0, 0.15, 8.6);
-
-        renderer = new THREE.WebGLRenderer({
-          canvas,
-          antialias: true,
-          alpha: true,
-          powerPreference: 'high-performance',
-        });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.15;
-
-        clock = new THREE.Clock();
-
-        // Studio Lighting: Cool white key + Emerald rim lights
-        scene.add(new THREE.AmbientLight(0x0b261b, 1.35));
-
-        const keyLight = new THREE.DirectionalLight(0xe8fff6, 2.1);
-        keyLight.position.set(5, 7, 8);
-        scene.add(keyLight);
-
-        const emeraldRim1 = new THREE.DirectionalLight(0x10e88a, 2.6);
-        emeraldRim1.position.set(-6, 4, -4);
-        scene.add(emeraldRim1);
-
-        const emeraldRim2 = new THREE.DirectionalLight(0x00e58b, 1.8);
-        emeraldRim2.position.set(6, -5, -3);
-        scene.add(emeraldRim2);
-
-        // Master Group holding the 3-piece "Up" sculpture
-        masterGroup = new THREE.Group();
-        scene.add(masterGroup);
-
-        const localGlow = new THREE.PointLight(0x10e88a, 2.4, 14);
-        localGlow.position.set(0, 0.4, 2.2);
-        masterGroup.add(localGlow);
-
-        createUpSculpturePieces();
-
-        // Subtle Precision Halo Ring behind sculpture
-        haloRing = new THREE.Mesh(
-          new THREE.TorusGeometry(2.65, 0.012, 12, 120),
-          new THREE.MeshBasicMaterial({ color: 0x10e88a, transparent: true, opacity: 0.22 })
-        );
-        haloRing.position.z = -0.65;
-        masterGroup.add(haloRing);
-
-        // Discreet Emerald Micro-Particle Field
-        const pCount = 240;
-        const pPos = new Float32Array(pCount * 3);
-        particleVelocities = new Float32Array(pCount);
-        for (let i = 0; i < pCount; i++) {
-          pPos[i * 3] = (Math.random() - 0.5) * 16;
-          pPos[i * 3 + 1] = (Math.random() - 0.5) * 11;
-          pPos[i * 3 + 2] = (Math.random() - 0.5) * 8 - 2;
-          particleVelocities[i] = 0.004 + Math.random() * 0.008;
-        }
-        const pGeo = new THREE.BufferGeometry();
-        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-        particles = new THREE.Points(
-          pGeo,
-          new THREE.PointsMaterial({
-            color: 0x10e88a,
-            size: 0.038,
-            transparent: true,
-            opacity: 0.46,
-            blending: THREE.AdditiveBlending,
-            depthWrite: false,
-          })
-        );
-        scene.add(particles);
-
-        window.addEventListener('resize', onResize);
-      } catch (err) {
-        console.warn('WebGL fallback:', err);
-      }
-    }
-
-    function onResize() {
-      if (!camera || !renderer) return;
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    }
-
-    // =========================================================================
-    // 4. SAFE-ZONE CHOREOGRAPHY FOR ALL 6 SECTIONS (ZERO TEXT OVERLAP)
-    // =========================================================================
-    function getSectionChoreography(sec, t) {
-      const isDesktop = window.innerWidth >= 1024;
-      const base = {
-        gx: 0, gy: 0, gz: -1.5, scale: 0.65,
-        rotX: 0.08, rotY: -0.35, rotZ: 0,
-        uPos: [0, 0, 0], arrowPos: [0, 0, 0], pPos: [0, 0, 0],
-        uEmissive: 0.42, arrowEmissive: 0.45, pEmissive: 0.42,
-        wireOpacity: 0.0, wireOffsetZ: 0.0,
-        haloOpacity: 0.18,
-      };
-
-      if (isDesktop) {
-        switch (sec) {
-          case 0: // Hero: Text LEFT, 3D "Up" imposing RIGHT at 3/4 executive angle
-            base.gx = 2.65; base.gy = 0.08 + Math.sin(t * 1.3) * 0.14; base.gz = 0.2; base.scale = 1.04;
-            base.rotX = 0.08; base.rotY = -0.38 + Math.sin(t * 0.5) * 0.1;
-            base.haloOpacity = 0.24;
-            break;
-
-          case 1: // Origem ("O ponto de partida é quem vive negócios"): smaller & discreet LEFT
-            base.gx = -2.65; base.gy = 0.12; base.gz = -1.35; base.scale = 0.56;
-            base.rotX = 0.12; base.rotY = 0.36 + Math.sin(t * 0.45) * 0.08;
-            base.uPos = [-0.08, -0.04, -0.22];
-            base.arrowPos = [0.0, 0.18, 0.32];
-            base.pPos = [0.14, -0.02, 0.1];
-            base.uEmissive = 0.26; base.arrowEmissive = 0.32; base.pEmissive = 0.26;
-            base.wireOpacity = 0.32;
-            base.wireOffsetZ = -0.35;
-            base.haloOpacity = 0.08;
-            break;
-
-          case 2: // Soluções: Discreet upper-right periphery outside cards + Interactive Hover
-            base.gx = 3.25; base.gy = 2.15; base.gz = -2.45; base.scale = 0.44;
-            base.rotX = 0.1; base.rotY = -0.28;
-            base.uEmissive = 0.28; base.arrowEmissive = 0.32; base.pEmissive = 0.28;
-            base.haloOpacity = 0.08;
-            if (appState.solutionHover === 'organize') {
-              base.rotX = 0.02; base.rotY = -0.08;
-              base.uPos = [0.04, 0, 0];
-              base.arrowPos = [0, -0.04, 0];
-              base.pPos = [-0.04, 0, 0];
-              base.uEmissive = 0.55; base.arrowEmissive = 0.45; base.pEmissive = 0.55;
-            } else if (appState.solutionHover === 'scale') {
-              base.rotY = -0.22;
-              base.arrowPos = [0, 0.42 + Math.sin(t * 5) * 0.06, 0.2];
-              base.arrowEmissive = 1.25;
-              base.uEmissive = 0.22; base.pEmissive = 0.22;
-            }
-            break;
-
-          case 3: // Visão: Tuck 3D smoothly away so Marinho's portrait and quote stay 100% clean
-            base.gx = 0; base.gy = 4.6; base.gz = -5.5; base.scale = 0.001;
-            base.uEmissive = 0.05; base.arrowEmissive = 0.05; base.pEmissive = 0.05;
-            base.haloOpacity = 0.0;
-            break;
-
-          case 4: // Método: Timeline LEFT, discreet 3D "Up" RIGHT — highlights U, p, or Arrow
-            base.gx = 2.75; base.gy = 0.08; base.gz = -1.15; base.scale = 0.6;
-            base.rotX = 0.1; base.rotY = -0.34 + Math.sin(t * 0.45) * 0.07;
-            base.haloOpacity = 0.08;
-            if (appState.activeMethodLayer === 0) {
-              base.uPos = [0, 0.04, 0.24];
-              base.uEmissive = 0.95; base.arrowEmissive = 0.16; base.pEmissive = 0.16;
-            } else if (appState.activeMethodLayer === 1) {
-              base.pPos = [0.08, 0.04, 0.28];
-              base.uEmissive = 0.16; base.arrowEmissive = 0.16; base.pEmissive = 0.95;
-            } else {
-              base.arrowPos = [0, 0.3 + Math.sin(t * 3.5) * 0.05, 0.32];
-              base.uEmissive = 0.18; base.arrowEmissive = 1.1; base.pEmissive = 0.18;
-            }
-            break;
-
-          case 5: // Próximo Passo: Discreet upper-center peripheral halo
-            base.gx = 0; base.gy = 2.35; base.gz = -2.9; base.scale = 0.46;
-            base.rotX = 0.16; base.rotY = Math.sin(t * 0.45) * 0.22;
-            base.uEmissive = 0.24; base.arrowEmissive = 0.3; base.pEmissive = 0.24;
-            base.haloOpacity = 0.14;
-            break;
-        }
-      } else {
-        // Mobile/Tablet: compact hero, extra discreet & smaller from 2nd scroll onwards
-        base.gx = 0; base.gy = 0.12; base.gz = sec === 0 ? -1.2 : -2.2;
-        base.scale = sec === 0 ? 0.68 : 0.42;
-        base.rotY = Math.sin(t * 0.45) * 0.35;
-        base.uEmissive = sec === 0 ? 0.42 : 0.22;
-        base.arrowEmissive = sec === 0 ? 0.45 : 0.25;
-        base.pEmissive = sec === 0 ? 0.42 : 0.22;
-        base.haloOpacity = sec === 0 ? 0.18 : 0.06;
-        if (sec === 1) {
-          base.uPos = [-0.06, 0, -0.2]; base.arrowPos = [0, 0.16, 0.28]; base.pPos = [0.1, 0, 0.08];
-          base.wireOpacity = 0.28; base.wireOffsetZ = -0.3;
-        } else if (sec === 3) {
-          base.gy = 4.5; base.gz = -5.5; base.scale = 0.001;
-          base.haloOpacity = 0.0;
-        }
-      }
-
-      return base;
-    }
-
-    // =========================================================================
-    // 5. 60FPS ANIMATION LOOP
-    // =========================================================================
-    function animate() {
-      requestAnimationFrame(animate);
-      if (!renderer || !scene || !camera || !masterGroup) return;
-
-      const t = clock.getElapsedTime();
-      const sec = appState.activeSection;
-      const cfg = getSectionChoreography(sec, t);
-
-      appState.orbitYaw = lerp(appState.orbitYaw, appState.targetOrbitYaw, 0.08);
-      appState.orbitPitch = lerp(appState.orbitPitch, appState.targetOrbitPitch, 0.08);
-
-      if (appState.interactive3D) {
-        // Free 360° Orbit Inspection Mode
-        const radius = 6.8;
-        camera.position.x = lerp(camera.position.x, Math.sin(appState.orbitYaw) * Math.cos(appState.orbitPitch) * radius, 0.09);
-        camera.position.y = lerp(camera.position.y, Math.sin(appState.orbitPitch) * radius, 0.09);
-        camera.position.z = lerp(camera.position.z, Math.cos(appState.orbitYaw) * Math.cos(appState.orbitPitch) * radius, 0.09);
-        camera.lookAt(0, 0, 0);
-
-        masterGroup.position.x = lerp(masterGroup.position.x, 0, 0.08);
-        masterGroup.position.y = lerp(masterGroup.position.y, 0, 0.08);
-        masterGroup.position.z = lerp(masterGroup.position.z, 0, 0.08);
-        masterGroup.scale.setScalar(lerp(masterGroup.scale.x, 1.05, 0.08));
-        masterGroup.rotation.x = lerp(masterGroup.rotation.x, 0, 0.08);
-        masterGroup.rotation.y = lerp(masterGroup.rotation.y, 0, 0.08);
-      } else {
-        // Smooth Scrollytelling Safe-Zone Interpolation
-        camera.position.x = lerp(camera.position.x, appState.mouseX * 0.28, 0.06);
-        camera.position.y = lerp(camera.position.y, 0.15 - appState.mouseY * 0.2, 0.06);
-        camera.position.z = lerp(camera.position.z, 8.6, 0.06);
-        camera.lookAt(0, 0, 0);
-
-        masterGroup.position.x = lerp(masterGroup.position.x, cfg.gx, 0.065);
-        masterGroup.position.y = lerp(masterGroup.position.y, cfg.gy, 0.065);
-        masterGroup.position.z = lerp(masterGroup.position.z, cfg.gz, 0.065);
-        masterGroup.scale.setScalar(lerp(masterGroup.scale.x, cfg.scale, 0.065));
-
-        masterGroup.rotation.x = lerp(masterGroup.rotation.x, cfg.rotX + appState.mouseY * 0.1, 0.065);
-        masterGroup.rotation.y = lerp(masterGroup.rotation.y, cfg.rotY + appState.mouseX * 0.16, 0.065);
-        masterGroup.rotation.z = lerp(masterGroup.rotation.z, cfg.rotZ, 0.065);
-      }
-
-      // Interpolate the 3 independent "Up" pieces (U Base, Arrow, p)
-      uBaseGroup.position.x = lerp(uBaseGroup.position.x, cfg.uPos[0], 0.08);
-      uBaseGroup.position.y = lerp(uBaseGroup.position.y, cfg.uPos[1], 0.08);
-      uBaseGroup.position.z = lerp(uBaseGroup.position.z, cfg.uPos[2], 0.08);
-
-      arrowGroup.position.x = lerp(arrowGroup.position.x, cfg.arrowPos[0], 0.09);
-      arrowGroup.position.y = lerp(arrowGroup.position.y, cfg.arrowPos[1], 0.09);
-      arrowGroup.position.z = lerp(arrowGroup.position.z, cfg.arrowPos[2], 0.09);
-
-      pGroup.position.x = lerp(pGroup.position.x, cfg.pPos[0], 0.08);
-      pGroup.position.y = lerp(pGroup.position.y, cfg.pPos[1], 0.08);
-      pGroup.position.z = lerp(pGroup.position.z, cfg.pPos[2], 0.08);
-
-      // Independent Emissive Highlights
-      uPieceMats[0].emissiveIntensity = lerp(uPieceMats[0].emissiveIntensity, cfg.uEmissive, 0.1);
-      arrowPieceMats[0].emissiveIntensity = lerp(arrowPieceMats[0].emissiveIntensity, cfg.arrowEmissive, 0.1);
-      pPieceMats[0].emissiveIntensity = lerp(pPieceMats[0].emissiveIntensity, cfg.pEmissive, 0.1);
-
-      // Technical Wireframe Back-Layers (Exploded View in Section 02)
-      [uWireBack, arrowWireBack, pWireBack].forEach((wb) => {
-        wb.position.z = lerp(wb.position.z, cfg.wireOffsetZ, 0.08);
-        wb.userData.mat.opacity = lerp(wb.userData.mat.opacity, cfg.wireOpacity, 0.08);
-      });
-
-      // Subtle Halo Ring
-      if (haloRing) {
-        haloRing.rotation.z = t * 0.12;
-        haloRing.material.opacity = lerp(haloRing.material.opacity, cfg.haloOpacity, 0.07);
-      }
-
-      // Micro-Particles (accelerate upward when hovering SC4LE.Up)
-      if (particles && particleVelocities) {
-        const posAttr = particles.geometry.attributes.position;
-        const speedMult = sec === 2 && appState.solutionHover === 'scale' ? 6.5 : 1.0;
-        for (let i = 0; i < particleVelocities.length; i++) {
-          let y = posAttr.getY(i) + particleVelocities[i] * speedMult;
-          if (y > 5.5) y = -5.5;
-          posAttr.setY(i, y);
-        }
-        posAttr.needsUpdate = true;
-        particles.rotation.y = t * 0.015;
-      }
-
-      renderer.render(scene, camera);
-    }
-
-    // =========================================================================
-    // 6. SECTION OBSERVERS & UNIQUE UI INTERACTIONS
-    // =========================================================================
-    function setupSectionTracking() {
-      const sections = document.querySelectorAll('section[data-section]');
-      const hudBtns = document.querySelectorAll('.hud-btn');
-      const hudIndex = document.getElementById('hud-index');
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const idx = Number(entry.target.getAttribute('data-section'));
-              appState.activeSection = idx;
-              entry.target.classList.add('section-visible');
-
-              // Update HUD
-              if (hudIndex) hudIndex.textContent = String(idx + 1).padStart(2, '0');
-              hudBtns.forEach((btn, bIdx) => {
-                const bar = btn.querySelector('.hud-bar');
-                const txt = btn.querySelector('.hud-txt');
-                if (bIdx === idx) {
-                  bar.className = 'hud-bar w-6 h-1.5 rounded-full bg-emeraldNeon shadow-[0_0_12px_#10E88A] transition-all';
-                  txt.classList.remove('opacity-0', 'text-slateMuted');
-                  txt.classList.add('opacity-100', 'text-emeraldNeon');
-                } else {
-                  bar.className = 'hud-bar w-2 h-1.5 rounded-full bg-white/25 group-hover:bg-white/60 transition-all';
-                  txt.classList.add('opacity-0', 'text-slateMuted');
-                  txt.classList.remove('opacity-100', 'text-emeraldNeon');
-                }
-              });
-            }
-          });
-        },
-        { threshold: 0.45 }
-      );
-
-      sections.forEach((s) => observer.observe(s));
-    }
-
-    // Section 3: 3D Magnetic Card Tilt + Solution Cluster Hover
-    function setupTiltCards() {
-      const cards = document.querySelectorAll('[data-tilt]');
-      cards.forEach((card) => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = 'perspective(900px) rotateX(' + (-y * 6).toFixed(2) + 'deg) rotateY(' + (x * 6).toFixed(2) + 'deg) translateY(-3px)';
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-        });
-      });
-    }
-
-    function setSolutionCluster(mode) {
-      appState.solutionHover = mode;
-      const org = document.getElementById('card-organize');
-      const scl = document.getElementById('card-scale');
-      if (org) org.classList.toggle('active-solution', mode === 'organize');
-      if (scl) scl.classList.toggle('active-solution', mode === 'scale');
-    }
-
-    // Section 5: Interactive Method Layer Selection
-    function selectMethodLayer(layerIdx) {
-      appState.activeMethodLayer = layerIdx;
-      const steps = document.querySelectorAll('[data-method-step]');
-      steps.forEach((el, idx) => {
-        el.classList.toggle('method-step-active', idx === layerIdx);
-      });
-      const beam = document.getElementById('method-progress-beam');
-      if (beam) {
-        beam.style.height = (((layerIdx + 1) / 3) * 100) + '%';
-      }
-    }
-
-    // Section 6: Subtle Magnetic CTA Button Pull
-    function setupMagneticButtons() {
-      const buttons = document.querySelectorAll('[data-magnetic]');
-      buttons.forEach((btn) => {
-        btn.addEventListener('mousemove', (e) => {
-          const rect = btn.getBoundingClientRect();
-          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
-          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
-          btn.style.transform = 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px)';
-        });
-        btn.addEventListener('mouseleave', () => {
-          btn.style.transform = 'translate(0px, 0px)';
-        });
-      });
-    }
-
-    // Pointer Events for Parallax & Interactive 3D Orbit
-    function setupPointerControls() {
-      const canvas = document.getElementById('webgl-canvas');
-
-      window.addEventListener('mousemove', (e) => {
-        appState.mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-        appState.mouseY = (e.clientY / window.innerHeight) * 2 - 1;
-
-        if (appState.interactive3D && appState.isDragging) {
-          const dx = e.clientX - appState.dragStartX;
-          const dy = e.clientY - appState.dragStartY;
-          appState.dragStartX = e.clientX;
-          appState.dragStartY = e.clientY;
-          appState.targetOrbitYaw -= dx * 0.008;
-          appState.targetOrbitPitch = Math.max(-1.05, Math.min(1.05, appState.targetOrbitPitch + dy * 0.008));
-        }
-      });
-
-      canvas.addEventListener('mousedown', (e) => {
-        if (!appState.interactive3D) return;
-        appState.isDragging = true;
-        appState.dragStartX = e.clientX;
-        appState.dragStartY = e.clientY;
-      });
-      window.addEventListener('mouseup', () => { appState.isDragging = false; });
-
-      // Touch Orbit Support
-      canvas.addEventListener('touchstart', (e) => {
-        if (!appState.interactive3D || !e.touches.length) return;
-        appState.isDragging = true;
-        appState.dragStartX = e.touches[0].clientX;
-        appState.dragStartY = e.touches[0].clientY;
-      }, { passive: true });
-      canvas.addEventListener('touchmove', (e) => {
-        if (!appState.interactive3D || !appState.isDragging || !e.touches.length) return;
-        const dx = e.touches[0].clientX - appState.dragStartX;
-        const dy = e.touches[0].clientY - appState.dragStartY;
-        appState.dragStartX = e.touches[0].clientX;
-        appState.dragStartY = e.touches[0].clientY;
-        appState.targetOrbitYaw -= dx * 0.009;
-        appState.targetOrbitPitch = Math.max(-1.05, Math.min(1.05, appState.targetOrbitPitch + dy * 0.009));
-      }, { passive: true });
-      window.addEventListener('touchend', () => { appState.isDragging = false; });
-    }
-
-    function toggleInteractive3D() {
-      appState.interactive3D = !appState.interactive3D;
-      document.body.classList.toggle('interactive-3d-mode', appState.interactive3D);
-      document.getElementById('explore-3d-label').textContent = appState.interactive3D ? 'Sair do Modo 3D' : 'Modo Interativo 3D';
-      const hint = document.getElementById('orbit-hint');
-      hint.classList.toggle('hidden', !appState.interactive3D);
-      hint.classList.toggle('flex', appState.interactive3D);
-    }
-
-    function scrollToId(id) {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // =========================================================================
-    // 7. MOBILE MENU & INTERACTIVE CONTACT MODAL
-    // =========================================================================
-    function setupMobileMenu() {
-      const btn = document.getElementById('mobile-menu-btn');
-      const menu = document.getElementById('mobile-menu');
-      const ham = document.getElementById('ham-icon');
-      const xIcon = document.getElementById('x-icon');
-      const links = document.querySelectorAll('.mobile-link');
-
-      function setOpen(open) {
-        menu.classList.toggle('hidden', !open);
-        ham.classList.toggle('hidden', open);
-        xIcon.classList.toggle('hidden', !open);
-        btn.setAttribute('aria-expanded', String(open));
-      }
-
-      btn.addEventListener('click', () => setOpen(menu.classList.contains('hidden')));
-      links.forEach((l) => l.addEventListener('click', () => setOpen(false)));
-    }
-
-    function openContactModal(interest) {
-      const modal = document.getElementById('contact-modal');
-      const select = document.getElementById('interest-select');
-      document.getElementById('modal-form-view').classList.remove('hidden');
-      document.getElementById('modal-success-view').classList.add('hidden');
-      if (interest && select) select.value = interest;
-      modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeContactModal() {
-      document.getElementById('contact-modal').classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    function submitContactForm(e) {
-      e.preventDefault();
-      const name = document.getElementById('input-name').value.trim();
-      const company = document.getElementById('input-company').value.trim();
-      const interest = document.getElementById('interest-select').value;
-
-      document.getElementById('modal-success-copy').innerHTML =
-        'Obrigado, <strong class="text-crispWhite">' + name + '</strong>. Encaminhamos o seu interesse na empresa <strong class="text-crispWhite">' + company + '</strong> para o especialista adequado em <span class="text-emeraldNeon font-semibold">' + interest + '</span>. Entraremos em contacto brevemente.';
-
-      document.getElementById('modal-form-view').classList.add('hidden');
-      document.getElementById('modal-success-view').classList.remove('hidden');
-      document.getElementById('lead-form').reset();
-    }
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeContactModal();
-        if (appState.interactive3D) toggleInteractive3D();
-      }
-    });
-
-    // =========================================================================
-    // 8. BOOTSTRAP
-    // =========================================================================
-    window.onload = function () {
-      const yearEl = document.getElementById('year-el');
-      if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-      initThreeScene();
-      setupSectionTracking();
-      setupTiltCards();
-      setupMagneticButtons();
-      setupPointerControls();
-      setupMobileMenu();
-      animate();
-    };
-  </script>
 </body>
 </html>

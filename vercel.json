@@ -31,19 +31,48 @@
   "redirects": [
     {
       "source": "/novo",
-      "destination": "/novo/index.html",
+      "destination": "/",
       "permanent": false
     },
     {
       "source": "/novo/",
-      "destination": "/novo/index.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/novo/index.html",
+      "destination": "/",
       "permanent": false
     }
   ],
   "rewrites": [
     {
-      "source": "/",
-      "destination": "/novo/index.html"
+      "source": "/hub-intelligence",
+      "destination": "/novo/up-intelligence.html"
+    },
+    {
+      "source": "/up-intelligence",
+      "destination": "/novo/up-intelligence.html"
+    },
+    {
+      "source": "/organize",
+      "destination": "/novo/organize.html"
+    },
+    {
+      "source": "/scale",
+      "destination": "/novo/scale.html"
+    },
+    {
+      "source": "/dossies",
+      "destination": "/novo/dossies.html"
+    },
+    {
+      "source": "/dossie-franqueado",
+      "destination": "/novo/dossie-franqueado.html"
+    },
+    {
+      "source": "/dossie-franqueador",
+      "destination": "/novo/dossie-franqueador.html"
     },
     {
       "source": "/blog",
@@ -59,7 +88,7 @@
     },
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/app.html"
     }
   ]
 }
