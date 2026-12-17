@@ -1,13 +1,15 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const isMobile = matchMedia('(max-width: 960px)').matches;
   const elements = document.querySelectorAll('.reveal');
   if (reduced.matches || !('IntersectionObserver' in window)) return;
 
-  // Stagger delays within stagger-groups for fluid cascading reveals
+  // Stagger delays within stagger-groups (mais ágil no mobile para evitar sensação de tela vazia)
   document.querySelectorAll('.stagger-group').forEach((group) => {
     const reveals = group.querySelectorAll('.reveal');
     reveals.forEach((el, index) => {
-      el.style.transitionDelay = `${index * 110}ms`;
+      const delay = isMobile ? Math.min(index * 40, 160) : index * 110;
+      el.style.transitionDelay = `${delay}ms`;
     });
   });
 
@@ -19,8 +21,8 @@
       }
     });
   }, {
-    threshold: 0.06,
-    rootMargin: '0px 0px -30px 0px'
+    threshold: 0.01,
+    rootMargin: isMobile ? '160px 0px 160px 0px' : '40px 0px 60px 0px'
   });
 
   elements.forEach(element => {
@@ -1268,31 +1270,15 @@
       let capY = 18;
 
       if (isMobile) {
-        if (p < 0.38) {
-          const t = p / 0.38;
-          const ease = 1 - Math.pow(1 - t, 3);
-          scale = 0.78 + ease * 0.22;
-          op = 0.15 + ease * 0.85;
-          y = (1 - ease) * 20;
-          capOp = 0;
-          capY = 16;
-        } else if (p < 0.76) {
-          const t = (p - 0.38) / 0.38;
-          scale = 1.0 + t * 0.03;
-          op = 1;
-          y = 0;
-          const ctaEase = 1 - Math.pow(1 - Math.min(1, t / 0.42), 3);
-          capOp = ctaEase;
-          capY = (1 - ctaEase) * 14;
-        } else {
-          const t = (p - 0.76) / 0.24;
-          const ease = t * t;
-          scale = 1.03 - ease * 0.14;
-          op = Math.max(0, 1 - ease * 1.1);
-          y = -ease * 22;
-          capOp = Math.max(0, 1 - t * 1.7);
-          capY = -t * 10;
-        }
+        // Mobile: sempre visível sem tela preta ou sticky 210vh, com leve zoom suave na entrada
+        const vh = window.innerHeight || 800;
+        const enterP = Math.min(Math.max((vh - rect.top) / (vh * 0.75), 0), 1);
+        const ease = 1 - Math.pow(1 - enterP, 3);
+        scale = 0.92 + ease * 0.08;
+        op = 0.85 + ease * 0.15;
+        y = (1 - ease) * 14;
+        capOp = 1;
+        capY = 0;
       } else if (p < 0.34) {
         // Entrada limpa enquadrada na viewport (0.78 -> 1.00, sem cortes laterais)
         const t = p / 0.34;
@@ -1496,9 +1482,24 @@
     step();
   };
 
+  const isMobileCinema = matchMedia('(max-width: 960px)').matches;
+
   const runSequence = () => {
     if (started) return;
     started = true;
+
+    if (isMobileCinema) {
+      // Mobile: abertura rápida sem travar em cortina preta nem esconder o menu
+      targets.forEach((el) => {
+        el.textContent = el.dataset.typeText || '';
+      });
+      requestAnimationFrame(() => cinema.classList.add('is-signing'));
+      setTimeout(() => {
+        cinema.classList.add('is-opening');
+        if (sig) sig.classList.add('is-visible');
+      }, 650);
+      return;
+    }
 
     // 1. Esconde o topo durante a apresentação de cinema e inicia a escrita da direita para a esquerda
     if (header) header.classList.add('is-cinema-hidden');
@@ -1516,7 +1517,7 @@
     }, 2700);
   };
 
-  // Dispara assim que o usuário começa a rolar para a 2ª sessão
+  // Dispara assim que o usuário se aproxima da 2ª sessão
   const obs = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -1524,7 +1525,7 @@
         obs.disconnect();
       }
     });
-  }, { threshold: 0.02 });
+  }, { threshold: 0.01, rootMargin: isMobileCinema ? '140px 0px 140px 0px' : '0px' });
 
   obs.observe(cinema);
 })();
@@ -1591,9 +1592,10 @@
       el.style.strokeDashoffset = '0';
     });
 
+    const isMobileScene = window.innerWidth <= 960;
     const isScale = scene.id === 'sol-scale';
-    // Primeira visita: apresentação completa no centro; retorno ao subir: ritmo um pouco mais ágil
-    const settleDelay = st.playedOnce ? 1050 : (isScale ? 1800 : 1600);
+    // Mobile: revelação quase imediata (220ms) para evitar tela vazia; desktop mantém coreografia completa
+    const settleDelay = isMobileScene ? 220 : (st.playedOnce ? 1050 : (isScale ? 1800 : 1600));
     st.playedOnce = true;
 
     st.timers.push(setTimeout(() => {
@@ -1602,10 +1604,11 @@
 
     st.timers.push(setTimeout(() => {
       scene.classList.add('is-alive');
-    }, settleDelay + 520));
+    }, settleDelay + (isMobileScene ? 260 : 520)));
   };
 
   const resetScene = (scene) => {
+    if (window.innerWidth <= 960) return; // Mobile: mantém visível após revelar
     const st = stateMap.get(scene);
     if (!st || !st.active) return;
     st.active = false;
@@ -1614,34 +1617,42 @@
     armStrokes(scene);
   };
 
+  const isMobileInit = window.innerWidth <= 960;
   if ('IntersectionObserver' in window) {
     const obs = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+        const minRatio = window.innerWidth <= 960 ? 0.01 : 0.2;
+        if (entry.isIntersecting && entry.intersectionRatio >= minRatio) {
           playScene(entry.target);
         } else if (!entry.isIntersecting) {
           resetScene(entry.target);
         }
       });
-    }, { threshold: [0, 0.2] });
+    }, {
+      threshold: isMobileInit ? [0, 0.01] : [0, 0.2],
+      rootMargin: isMobileInit ? '160px 0px 160px 0px' : '0px'
+    });
 
     scenes.forEach((scene) => obs.observe(scene));
   } else {
     scenes.forEach(playScene);
   }
 
-  // Micro-parallax contínuo na rolagem (sobe/desce) para manter a cena viva em sintonia com o usuário
+  // Micro-parallax contínuo na rolagem (desktop; no mobile apenas garante disparo imediato sem sobrecarga)
   let ticking = false;
   const updateParallax = () => {
     ticking = false;
     const vh = window.innerHeight || 900;
+    const isMobileScroll = window.innerWidth <= 960;
     scenes.forEach((scene) => {
       const r = scene.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < vh) {
-        const centerOffset = ((r.top + r.height * 0.5) - vh * 0.5) / vh;
-        const shift = Math.max(-18, Math.min(18, centerOffset * 26));
-        scene.style.setProperty('--scroll-parallax', `${shift.toFixed(1)}px`);
-        if (r.top < vh * 0.78 && r.bottom > vh * 0.22) {
+      if (r.bottom > -120 && r.top < vh + 120) {
+        if (!isMobileScroll) {
+          const centerOffset = ((r.top + r.height * 0.5) - vh * 0.5) / vh;
+          const shift = Math.max(-18, Math.min(18, centerOffset * 26));
+          scene.style.setProperty('--scroll-parallax', `${shift.toFixed(1)}px`);
+        }
+        if (r.top < vh * (isMobileScroll ? 1.08 : 0.78) && r.bottom > (isMobileScroll ? 0 : vh * 0.22)) {
           playScene(scene);
         }
       }
@@ -1738,17 +1749,20 @@
     if (stage.classList.contains('is-entered')) return;
     stage.classList.add('is-entered');
     clearTimeout(titleTimer);
+    const isMobileStage = window.innerWidth <= 960;
     titleTimer = setTimeout(() => {
       stage.classList.add('is-titled');
-    }, 680);
+    }, isMobileStage ? 180 : 680);
   };
 
   const resetStage = () => {
+    if (window.innerWidth <= 960) return; // Mobile: não oculta de volta ao rolar
     clearTimeout(titleTimer);
     stage.classList.remove('is-entered', 'is-titled');
   };
 
   if ('IntersectionObserver' in window) {
+    const isMobileStageInit = window.innerWidth <= 960;
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -1760,7 +1774,7 @@
           }
         }
       });
-    }, { threshold: 0.05 });
+    }, { threshold: 0.01, rootMargin: isMobileStageInit ? '160px 0px 160px 0px' : '0px' });
     io.observe(stage);
   } else {
     playStage();

@@ -9454,3 +9454,55 @@ p {
     align-items: flex-start;
   }
 }
+
+/* =========================================================================
+   42. PERFORMANCE & FLUIDEZ DE ANIMAÇÕES NO MOBILE (v73)
+   Elimina telas pretas (210vh sticky), filtro SVG pesado e atrasos no scroll
+   ========================================================================= */
+@media (max-width: 960px) {
+  /* 1. Up.INTELLIG3NCE: remove altura 210vh e sticky que geravam tela preta no mobile */
+  .mp-up-immersion {
+    height: auto !important;
+    min-height: clamp(460px, 72svh, 620px) !important;
+    padding: 72px 0 !important;
+  }
+
+  .mp-up-sticky {
+    position: relative !important;
+    top: auto !important;
+    height: auto !important;
+  }
+
+  .mp-up-video-mask,
+  .mp-up-caption {
+    opacity: 1 !important;
+  }
+
+  /* 2. Remove filtro SVG feTurbulence nas ilustrações no mobile (60fps reais sem engasgo de GPU) */
+  .mp-sketch-svg g[filter] {
+    filter: none !important;
+  }
+
+  /* 3. Transições mais rápidas e responsivas ao toque */
+  .reveal.animate {
+    transform: translate3d(0, 16px, 0);
+    transition-duration: 0.42s !important;
+  }
+
+  .mp-about-cinema.is-signing .mp-curtain-sig img {
+    animation-duration: 0.65s !important;
+  }
+
+  .mp-curtain-panel {
+    transition-duration: 0.52s !important;
+  }
+
+  .mp-prod-info {
+    transition-duration: 0.42s !important;
+    transition-delay: 0.04s !important;
+  }
+
+  .mp-spk-panel {
+    transition-duration: 0.42s !important;
+  }
+}
