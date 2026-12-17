@@ -1,0 +1,277 @@
+/* =========================================================================
+   MARINHO PONCI · SUBPAGES UNIFICATION LAYER (Home Design System Lock)
+   Enforces exact Home typography (Syne + Inter), obsidian #050505 palette,
+   #1CF28B emerald accent, sharp architectural cards (border-radius: 0),
+   and pill-rounded buttons (border-radius: 999px) across all inner pages.
+   ========================================================================= */
+
+html,
+body.mp-subpage {
+  background-color: #050505 !important;
+  color: #f4f4f0 !important;
+  font-family: var(--mp-font-sans, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif) !important;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Remove old study/redesign banners if present */
+body.mp-subpage .ws-notice {
+  display: none !important;
+}
+
+/* Ensure main content clears the fixed Home header cleanly */
+body.mp-subpage main {
+  padding-top: 84px;
+}
+
+body.mp-subpage .mp-subhero {
+  padding-top: clamp(72px, 9vw, 128px);
+}
+
+/* Active nav item highlight matching Home */
+.mp-nav a.is-active,
+.mp-nav a[aria-current="page"] {
+  color: #1CF28B !important;
+}
+
+/* =========================================================================
+   1. TYPOGRAPHY LOCK (EXACT HOME PROPORTIONS & FONT STACK)
+   ========================================================================= */
+body.mp-subpage h1,
+body.mp-subpage h2,
+body.mp-subpage h3,
+body.mp-subpage .ws-title,
+body.mp-subpage .ws-title-lg {
+  font-family: var(--mp-font-display, 'Syne', 'Space Grotesk', sans-serif) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.028em !important;
+  color: #ffffff;
+}
+
+body.mp-subpage h1,
+body.mp-subpage .ws-title {
+  font-size: clamp(2.15rem, 4.8vw, 4.1rem) !important;
+  line-height: 1.04 !important;
+  text-transform: uppercase;
+}
+
+body.mp-subpage h2,
+body.mp-subpage .ws-title-lg {
+  font-size: clamp(1.55rem, 3vw, 2.55rem) !important;
+  line-height: 1.08 !important;
+  text-transform: uppercase;
+}
+
+body.mp-subpage h3 {
+  font-size: clamp(1.08rem, 1.5vw, 1.38rem) !important;
+  line-height: 1.2 !important;
+}
+
+/* Blog article reader H1/H2 stay natural case for comfortable long-form reading */
+body.mp-subpage.is-blog-page #reader-title,
+body.mp-subpage.is-blog-page #reader-body h2,
+body.mp-subpage.is-blog-page #reader-body h3,
+body.mp-subpage.is-blog-page article h2,
+body.mp-subpage.is-blog-page article h3 {
+  text-transform: none !important;
+}
+
+body.mp-subpage.is-blog-page #reader-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.85rem) !important;
+  line-height: 1.12 !important;
+}
+
+/* Emerald highlight spans */
+body.mp-subpage .text-emeraldNeon,
+body.mp-subpage .ws-title-green,
+body.mp-subpage .mp-highlight,
+body.mp-subpage .mp-highlight-inline {
+  color: #1CF28B !important;
+}
+
+/* =========================================================================
+   2. OBSIDIAN SURFACES & SHARP ARCHITECTURAL CARDS (border-radius: 0)
+   ========================================================================= */
+body.mp-subpage section {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.mp-subpage main [class*="rounded-xl"],
+body.mp-subpage main [class*="rounded-2xl"],
+body.mp-subpage main [class*="rounded-3xl"],
+body.mp-subpage .system-modal-card,
+body.mp-subpage .safe-surface,
+body.mp-subpage .glass-card,
+body.mp-subpage .bento-card,
+body.mp-subpage .ws-card,
+body.mp-subpage .ws-module-card,
+body.mp-subpage .ws-faq-item,
+body.mp-subpage .ws-offer-box,
+body.mp-subpage .mp-dossier-card,
+body.mp-subpage .mp-dossier-panel,
+body.mp-subpage .mp-faq-item,
+body.mp-subpage dialog .rounded-2xl,
+body.mp-subpage dialog .rounded-3xl,
+body.mp-subpage [role="dialog"] [class*="rounded-2xl"],
+body.mp-subpage [role="dialog"] [class*="rounded-3xl"] {
+  border-radius: 0 !important;
+}
+
+/* Neutralize green-tinted dark cards into Home's obsidian #0A0A0C */
+body.mp-subpage .system-modal-card,
+body.mp-subpage .safe-surface,
+body.mp-subpage .glass-card,
+body.mp-subpage .bento-card,
+body.mp-subpage .ws-card,
+body.mp-subpage .ws-module-card,
+body.mp-subpage .ws-faq-item,
+body.mp-subpage .ws-offer-box,
+body.mp-subpage main [class*="bg-[#070"],
+body.mp-subpage main [class*="bg-[#060"],
+body.mp-subpage main [class*="bg-[#050"],
+body.mp-subpage main [class*="bg-[#030"],
+body.mp-subpage main [class*="bg-[#081"],
+body.mp-subpage main [class*="bg-[#0A1"] {
+  background-color: #0A0A0C !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+body.mp-subpage .ws-card:hover,
+body.mp-subpage .ws-module-card:hover,
+body.mp-subpage .bento-card:hover,
+body.mp-subpage .glass-card:hover,
+body.mp-subpage .mp-dossier-card:hover,
+body.mp-subpage .mp-faq-item:hover {
+  border-color: rgba(28, 242, 139, 0.45) !important;
+}
+
+/* Form inputs sharp & clean */
+body.mp-subpage input,
+body.mp-subpage select,
+body.mp-subpage textarea {
+  border-radius: 0 !important;
+  background-color: #08080A !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #f4f4f0 !important;
+}
+
+body.mp-subpage input:focus,
+body.mp-subpage select:focus,
+body.mp-subpage textarea:focus {
+  border-color: #1CF28B !important;
+  outline: none !important;
+}
+
+/* =========================================================================
+   3. PILL-ROUNDED BUTTONS & BADGES (border-radius: 999px)
+   ========================================================================= */
+body.mp-subpage button,
+body.mp-subpage .mp-btn,
+body.mp-subpage .ws-btn,
+body.mp-subpage .ws-btn-primary,
+body.mp-subpage .ws-btn-outline,
+body.mp-subpage .ws-badge,
+body.mp-subpage .mp-header-pill,
+body.mp-subpage .mp-prod-link,
+body.mp-subpage .mp-cta-final-btn,
+body.mp-subpage main a[class*="bg-emerald"],
+body.mp-subpage main a[class*="border-emerald"],
+body.mp-subpage main a[class*="px-6"][class*="py-"],
+body.mp-subpage main a[class*="px-7"][class*="py-"],
+body.mp-subpage main a[class*="px-8"][class*="py-"] {
+  border-radius: 999px !important;
+}
+
+/* Keep card-like buttons (e.g. FAQ accordions or full cards) sharp */
+body.mp-subpage .ws-faq-trigger,
+body.mp-subpage .mp-faq-q,
+body.mp-subpage button[aria-expanded].w-full,
+body.mp-subpage button.mp-testimonial,
+body.mp-subpage button.mp-yt-card {
+  border-radius: 0 !important;
+}
+
+/* Primary emerald button styling matching Home */
+body.mp-subpage .ws-btn-primary,
+body.mp-subpage main a[class*="bg-emeraldNeon"],
+body.mp-subpage main button[class*="bg-emeraldNeon"] {
+  background-color: #1CF28B !important;
+  color: #050505 !important;
+  font-weight: 700 !important;
+  border: 1px solid #1CF28B !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease !important;
+}
+
+body.mp-subpage .ws-btn-primary:hover,
+body.mp-subpage main a[class*="bg-emeraldNeon"]:hover,
+body.mp-subpage main button[class*="bg-emeraldNeon"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(28, 242, 139, 0.28) !important;
+}
+
+/* Official subpage product logo lockup */
+.mp-subpage-brand-logo {
+  display: block;
+  height: clamp(44px, 5vw, 66px);
+  width: auto;
+  max-width: min(360px, 82vw);
+  object-fit: contain;
+  margin-bottom: 24px;
+}
+
+/* =========================================================================
+   4. SHARED HOME FOOTER & HEADER OVERRIDES AGAINST TAILWIND PREFLIGHT
+   ========================================================================= */
+.mp-header {
+  z-index: 90 !important;
+}
+
+.mp-header img,
+.mp-footer-logo img {
+  display: block;
+}
+
+.ws-side-drawer {
+  z-index: 120 !important;
+}
+
+.ws-side-backdrop {
+  z-index: 110 !important;
+}
+
+.mp-footer {
+  position: relative;
+  z-index: 10;
+  background: #050505 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.mp-footer ul {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.mp-footer h3 {
+  font-family: var(--mp-font-sans, 'Inter', sans-serif) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: rgba(245, 245, 240, 0.45) !important;
+}
+
+/* =========================================================================
+   5. MOBILE POLISH & CONSISTENT SIDE PADDING
+   ========================================================================= */
+@media (max-width: 960px) {
+  body.mp-subpage main {
+    padding-top: 72px;
+  }
+
+  .mp-subpage-brand-logo {
+    margin-left: auto;
+    margin-right: auto;
+    height: clamp(38px, 10vw, 54px);
+  }
+}

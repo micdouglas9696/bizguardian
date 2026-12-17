@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
+  <meta name="robots" content="index, follow">
   <title>Blog &amp; Artigos | Marinho Ponci · HUb.INTELLIG3NCE</title>
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
@@ -314,8 +314,13 @@
       display: none;
     }
   </style>
+  <link rel="icon" type="image/jpeg" href="/assinatura marinho  favcon.jpg">
+  <link rel="stylesheet" href="/novo/fonts.css">
+  <link rel="stylesheet" href="/novo/marinho-ds.css?v=77">
+  <link rel="stylesheet" href="/novo/marinho-subpages.css?v=77">
+  <script src="/novo/marinho.js?v=77" defer></script>
 </head>
-<body class="bg-obsidian text-crispWhite antialiased selection:bg-emeraldNeon/30 selection:text-emeraldNeon">
+<body class="bg-obsidian text-crispWhite antialiased selection:bg-emeraldNeon/30 selection:text-emeraldNeon mp-subpage is-blog-page" id="top">
   <!-- Subtle Atmospheric Lighting & Architectural Grid -->
   <div class="ambient-emerald-glow"></div>
   <div class="architectural-grid"></div>
@@ -323,63 +328,27 @@
   <!-- ===================================================================== -->
   <!-- 01. BARRA DE NAVEGAÇÃO FIXA (IDENTIDADE OBSIDIAN-EMERALD)             -->
   <!-- ===================================================================== -->
-  <header id="site-header" class="site-header fixed top-0 left-0 right-0 z-50 h-[72px] lg:h-[84px]">
-    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-10 flex items-center justify-between relative">
-      <a href="index.html" class="group flex items-center shrink-0 z-10 focus:outline-none" aria-label="Marinho Ponci — início">
-        <img
-          src="/marinho-signature-header.png"
-          alt="Marinho Ponci"
-          class="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-          onerror="this.onerror=null; this.src='/marinho-signature.png';"
-        />
+    <!-- HEADER EDITORIAL UNIFICADO (HOME DESIGN SYSTEM) -->
+  <header class="mp-header" id="mp-header">
+    <div class="mp-header-inner">
+      <a class="mp-brand mp-brand-signature" href="/" aria-label="Marinho Ponci, início">
+        <img src="/marinho-ponci-logo.webp" alt="Marinho Ponci">
       </a>
 
-      <nav
-        aria-label="Navegação principal"
-        class="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-full bg-[#070C0A]/90 border border-white/[0.09] backdrop-blur-xl shadow-[0_12px_36px_rgba(0,0,0,0.65)] lg:absolute lg:left-1/2 lg:-translate-x-1/2 z-10 whitespace-nowrap"
-      >
-        <a href="index.html" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide">Início</a>
-        <a href="up-intelligence.html" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide">HUb.intellig3nce</a>
-        <a href="organize.html" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide">Org4nize.up</a>
-        <a href="scale.html" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide">Sc4le.up</a>
-        <a href="dossies.html" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide">Dossiês</a>
-        <a href="blog.html" class="nav-pill active px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide">Blog</a>
+      <nav class="mp-nav" aria-label="Navegação principal">
+        <a href="/#sobre">Trajetória</a>
+        <a href="/novo/up-intelligence.html">HUb.INTELLIG3NCE</a>
+        <a href="/novo/organize.html">ORG4NIZ.Up</a>
+        <a href="/novo/scale.html">SC4LE.UP</a>
+        <a href="/novo/dossies.html" class="mp-nav-dossies-pulse">Dossiês</a>
+        <a href="/#youtube">YouTube</a>
+        <a href="/#palestrante">Palestras</a>
+        <a href="/novo/blog.html" class="is-active" aria-current="page">Blog</a>
       </nav>
 
-      <div class="flex items-center gap-2.5 sm:gap-3 z-10 shrink-0">
-        <a
-          href="index.html#contato"
-          class="btn-emerald px-4 sm:px-6 min-h-[42px] sm:min-h-[44px] rounded-full text-xs sm:text-sm font-extrabold tracking-tight cursor-pointer inline-flex items-center justify-center whitespace-nowrap"
-        >
-          Vamos conversar
-        </a>
-
-        <button
-          id="mobile-menu-btn"
-          type="button"
-          aria-label="Abrir Menu Lateral"
-          aria-expanded="false"
-          class="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#070C0A]/90 border border-white/15 text-crispWhite hover:border-emeraldNeon/60 transition-colors"
-        >
-          <svg id="ham-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-          <svg id="x-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Dropdown -->
-    <div id="mobile-menu" class="lg:hidden hidden mx-4 mt-2 rounded-3xl system-modal-card p-4 shadow-2xl">
-      <div class="flex flex-col gap-1">
-        <a href="index.html" class="mobile-link min-h-[44px] flex items-center px-4 py-2.5 rounded-2xl text-sm font-semibold text-crispWhite/80 hover:text-crispWhite hover:bg-white/5">Início</a>
-        <a href="up-intelligence.html" class="mobile-link min-h-[44px] flex items-center px-4 py-2.5 rounded-2xl text-sm font-semibold text-crispWhite/80 hover:text-crispWhite hover:bg-white/5">HUb.intellig3nce</a>
-        <a href="organize.html" class="mobile-link min-h-[44px] flex items-center px-4 py-2.5 rounded-2xl text-sm font-semibold text-crispWhite/80 hover:text-crispWhite hover:bg-white/5">Org4nize.up</a>
-        <a href="scale.html" class="mobile-link min-h-[44px] flex items-center px-4 py-2.5 rounded-2xl text-sm font-semibold text-crispWhite/80 hover:text-crispWhite hover:bg-white/5">Sc4le.up</a>
-        <a href="dossies.html" class="mobile-link min-h-[44px] flex items-center px-4 py-2.5 rounded-2xl text-sm font-semibold text-crispWhite/80 hover:text-crispWhite hover:bg-white/5">Dossiês</a>
-        <a href="blog.html" class="mobile-link min-h-[44px] flex items-center px-4 py-2.5 rounded-2xl text-sm font-semibold text-emeraldNeon bg-emeraldNeon/10 border border-emeraldNeon/25">Blog</a>
+      <div class="mp-header-right">
+        <a class="mp-header-pill" href="/#contato">Fale conosco</a>
+        <button class="mp-menu-btn ws-menu-toggle-btn" type="button" aria-label="Abrir menu">MENU</button>
       </div>
     </div>
   </header>
@@ -524,34 +493,94 @@
   <!-- ===================================================================== -->
   <!-- UNIFIED FOOTER (CLEAN OBSIDIAN-EMERALD)                               -->
   <!-- ===================================================================== -->
-  <footer class="border-t border-white/[0.08] py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto relative z-10">
-    <div class="flex flex-col lg:flex-row items-center justify-between gap-5 lg:gap-6 text-center lg:text-left">
-      <div class="flex items-center justify-center lg:justify-start gap-2.5 shrink-0">
-        <span class="w-2 h-2 rounded-full bg-emeraldNeon shadow-[0_0_10px_#10E88A] shrink-0"></span>
-        <span class="font-mono text-[11px] tracking-[0.16em] uppercase text-crispWhite/90 font-semibold whitespace-nowrap">
-          MARINHO PONCI · HUB.INTELLIG3NCE
-        </span>
+    <!-- RODAPÉ EDITORIAL UNIFICADO (HOME DESIGN SYSTEM) -->
+  <footer class="mp-footer">
+    <div class="mp-wrap mp-footer-stack">
+      <div class="mp-footer-grid">
+        <div class="mp-footer-brand-col">
+          <a class="mp-footer-logo" href="/" aria-label="Marinho Ponci, início">
+            <img src="/marinho-ponci-logo.webp" alt="Marinho Ponci">
+          </a>
+          <p class="mp-footer-tagline">Estratégia empresarial, branding, franchising e expansão de negócios.</p>
+        </div>
+
+        <div class="mp-footer-col">
+          <h3 class="mp-footer-col-title">Ecossistema</h3>
+          <ul class="mp-footer-list">
+            <li><a href="/novo/up-intelligence.html">HUb.INTELLIG3NCE</a></li>
+            <li><a href="/novo/organize.html">ORG4NIZ.Up</a></li>
+            <li><a href="/novo/scale.html">SC4LE.UP</a></li>
+            <li><a href="/novo/dossies.html">Dossiês</a></li>
+          </ul>
+        </div>
+
+        <div class="mp-footer-col">
+          <h3 class="mp-footer-col-title">Navegação</h3>
+          <ul class="mp-footer-list">
+            <li><a href="/#sobre">Trajetória</a></li>
+            <li><a href="/#youtube">YouTube</a></li>
+            <li><a href="/#palestrante">Palestras</a></li>
+            <li><a href="/novo/blog.html">Blog</a></li>
+            <li><a href="https://marinhoponci.com/membro/login">Área de membros</a></li>
+          </ul>
+        </div>
+
+        <div class="mp-footer-col">
+          <h3 class="mp-footer-col-title">Contato &amp; Redes</h3>
+          <ul class="mp-footer-list">
+            <li><a href="mailto:info@marinhoponci.com">info@marinhoponci.com</a></li>
+            <li><a data-whatsapp-cta href="/#contato">WhatsApp</a></li>
+            <li><a href="https://www.linkedin.com/in/marinhoponci/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://www.youtube.com/@MarinhoPonci" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://www.instagram.com/marinhoponci/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          </ul>
+        </div>
       </div>
 
-      <nav class="flex flex-wrap lg:flex-nowrap items-center justify-center gap-x-2.5 sm:gap-x-3 gap-y-2 text-xs font-medium text-slateMuted" aria-label="Rodapé">
-        <a href="index.html" class="hover:text-emeraldNeon transition-colors whitespace-nowrap">Início</a>
-        <span class="text-white/20">·</span>
-        <a href="up-intelligence.html" class="hover:text-emeraldNeon transition-colors whitespace-nowrap">HUb.intellig3nce</a>
-        <span class="text-white/20">·</span>
-        <a href="organize.html" class="hover:text-emeraldNeon transition-colors whitespace-nowrap">Org4nize.up</a>
-        <span class="text-white/20">·</span>
-        <a href="scale.html" class="hover:text-emeraldNeon transition-colors whitespace-nowrap">Sc4le.up</a>
-        <span class="text-white/20">·</span>
-        <a href="dossies.html" class="hover:text-emeraldNeon transition-colors whitespace-nowrap">Dossiês</a>
-        <span class="text-white/20">·</span>
-        <a href="blog.html" class="text-emeraldNeon font-semibold whitespace-nowrap">Blog</a>
-      </nav>
-
-      <p class="text-[11px] sm:text-xs text-slateMuted lg:whitespace-nowrap leading-relaxed max-w-full">
-        &copy; 2026 Marinho Ponci &amp; HUB.INTELLIG3NCE. Todos os direitos reservados.
-      </p>
+      <div class="mp-footer-bottom">
+        <p class="mp-footer-copy">© 2026 Marinho Ponci · HUb.INTELLIG3NCE</p>
+        <a class="mp-footer-top-link" href="#top">Voltar ao topo <span aria-hidden="true">↑</span></a>
+      </div>
     </div>
   </footer>
+
+  <!-- DRAWER LATERAL OFF-CANVAS (HOME DESIGN SYSTEM) -->
+  <div class="ws-side-backdrop" aria-hidden="true"></div>
+  <aside class="ws-side-drawer" aria-label="Navegação Lateral">
+    <div class="ws-drawer-header">
+      <span class="ws-drawer-brand">MARINHO PONCI</span>
+      <button class="ws-drawer-close" type="button" aria-label="Fechar menu">✕</button>
+    </div>
+    <nav class="ws-drawer-nav">
+      <a class="ws-drawer-link" href="/">
+        <span>Início</span>
+        <span>→</span>
+      </a>
+      <a class="ws-drawer-link" href="/novo/up-intelligence.html">
+        <span>HUb.INTELLIG3NCE</span>
+        <span>→</span>
+      </a>
+      <a class="ws-drawer-link" href="/novo/organize.html">
+        <span>ORG4NIZ.Up</span>
+        <span>→</span>
+      </a>
+      <a class="ws-drawer-link" href="/novo/scale.html">
+        <span>SC4LE.UP</span>
+        <span>→</span>
+      </a>
+      <a class="ws-drawer-link" href="/novo/dossies.html">
+        <span>Dossiês</span>
+        <span>→</span>
+      </a>
+      <a class="ws-drawer-link" href="/novo/blog.html">
+        <span>Blog</span>
+        <span>→</span>
+      </a>
+    </nav>
+    <div class="ws-drawer-footer">
+      <a class="mp-btn" style="width:100%;" href="/#contato">Vamos Conversar</a>
+    </div>
+  </aside>
 
   <!-- ===================================================================== -->
   <!-- BLOG LOGIC: RENDERING, FILTERING, INLINE PORTABLE TEXT & SANITY SYNC  -->
@@ -910,7 +939,7 @@
                 <h3 class="text-xl sm:text-2xl font-extrabold text-crispWhite mb-2">Quer analisar uma franquia ou estruturar a sua marca com critério?</h3>
                 <p class="text-sm text-slateMuted leading-relaxed">Acesse os Dossiês completos de Marinho Ponci com checklists de auditoria, videoaulas e planilhas práticas.</p>
               </div>
-              <a href="dossies.html" class="btn-emerald min-h-[48px] px-7 py-3.5 rounded-full text-sm font-extrabold whitespace-nowrap inline-flex items-center justify-center shrink-0">
+              <a href="/novo/dossies.html" class="btn-emerald min-h-[48px] px-7 py-3.5 rounded-full text-sm font-extrabold whitespace-nowrap inline-flex items-center justify-center shrink-0">
                 Conhecer os Dossiês →
               </a>
             </div>
@@ -922,7 +951,7 @@
                 <h3 class="text-xl sm:text-2xl font-extrabold text-crispWhite mb-2">Pronto para organizar finanças, processos e governança na sua empresa?</h3>
                 <p class="text-sm text-slateMuted leading-relaxed">Conheça como Marinho Ponci e a HUb.INTELLIG3NCE estruturam negócios para crescer sem depender do improviso.</p>
               </div>
-              <a href="organize.html" class="btn-emerald min-h-[48px] px-7 py-3.5 rounded-full text-sm font-extrabold whitespace-nowrap inline-flex items-center justify-center shrink-0">
+              <a href="/novo/organize.html" class="btn-emerald min-h-[48px] px-7 py-3.5 rounded-full text-sm font-extrabold whitespace-nowrap inline-flex items-center justify-center shrink-0">
                 Conhecer ORG4NIZE.Up →
               </a>
             </div>
