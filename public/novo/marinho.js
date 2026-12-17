@@ -962,10 +962,10 @@
 
 
 /* =========================================================================
-   3.13 PORTAL UP.INTELLIG3NCE & DOSSIÊS NO MOUSE
+   3.13 PORTAL HUB.INTELLIG3NCE & DOSSIÊS NO MOUSE
    ========================================================================= */
 (() => {
-  // 1. Movimento do mundo dentro das letras de UP.INTELLIG3NCE conforme o mouse
+  // 1. Movimento do mundo dentro das letras de HUB.INTELLIG3NCE conforme o mouse
   const portalLink = document.getElementById('mp-up-portal-link');
   const maskedWord = document.getElementById('mp-up-masked-word');
   if (portalLink && maskedWord) {
@@ -998,7 +998,7 @@
 
 
 /* =========================================================================
-   3.14 SOLUÇÕES CROSSFADE & PORTAL SCROLL UP.INTELLIG3NCE
+   3.14 SOLUÇÕES CROSSFADE & PORTAL SCROLL HUB.INTELLIG3NCE
    ========================================================================= */
 (() => {
   // 1. Soluções: hover troca o item expandido + fundo cinematográfico full-bleed
@@ -1016,7 +1016,7 @@
     });
   }
 
-  // 2. Portal Imersivo UP.INTELLIG3NCE controlado pelo scroll (abre -> domina a tela -> encolhe revelando Dossiês)
+  // 2. Portal Imersivo HUB.INTELLIG3NCE controlado pelo scroll (abre -> domina a tela -> encolhe revelando Dossiês)
   const immersion = document.getElementById('up-intelligence');
   const giant = document.getElementById('mp-up-giant');
   const caption = document.getElementById('mp-up-caption');
@@ -1104,7 +1104,7 @@
 
 
 /* =========================================================================
-   3.15 PORTAL 3D UP -> LOGO OFICIAL UP.INTELLIG3NCE (SCROLL SCRUB)
+   3.15 PORTAL 3D UP -> LOGO OFICIAL HUB.INTELLIG3NCE (SCROLL SCRUB)
    ========================================================================= */
 (() => {
   const immersion = document.getElementById('up-intelligence');
@@ -1147,7 +1147,7 @@
       const p = Math.min(Math.max(-rect.top / runnable, 0), 1);
 
       // Fase 1 (0.00 -> 0.34): Ícone Up 3D abre girando no centro
-      // Fase 2 (0.28 -> 0.72): Up 3D cede espaço para a Logo Oficial Up.INTELLIG3NCE nítida
+      // Fase 2 (0.28 -> 0.72): Up 3D cede espaço para a Logo Oficial HUb.INTELLIG3NCE nítida
       // Fase 3 (0.72 -> 1.00): Logo Oficial encolhe e recua abrindo para os Dossiês
       let upOp = 0;
       let upScale = 1;

@@ -5169,14 +5169,14 @@ button:focus-visible {
   100% { opacity: 1; transform: scale(1.08); }
 }
 
-/* Silhueta oficial exata de Up.INTELLIG3NCE mascarando o vídeo real (zero borda, zero contorno) */
+/* Silhueta oficial exata de HUb.INTELLIG3NCE mascarando o globo/vídeo real (zero borda, zero contorno) */
 .mp-up-video-mask {
   position: relative;
-  width: min(980px, 88vw);
-  aspect-ratio: 4.35 / 1;
+  width: min(1040px, 92vw);
+  aspect-ratio: 8.25 / 1;
   overflow: hidden;
-  -webkit-mask-image: url('up-logo-mask.png');
-  mask-image: url('up-logo-mask.png');
+  -webkit-mask-image: url('/novo/hub-logo-mask.png?v=75');
+  mask-image: url('/novo/hub-logo-mask.png?v=75');
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;
@@ -8531,7 +8531,7 @@ p {
 }
 
 .mp-up-video-mask {
-  width: min(860px, 82vw);
+  width: min(1040px, 92vw);
   max-width: 100%;
   transform-origin: center center;
 }
