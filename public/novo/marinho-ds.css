@@ -9456,53 +9456,57 @@ p {
 }
 
 /* =========================================================================
-   42. PERFORMANCE & FLUIDEZ DE ANIMAÇÕES NO MOBILE (v73)
-   Elimina telas pretas (210vh sticky), filtro SVG pesado e atrasos no scroll
+   42. PERFORMANCE & FLUIDEZ BIDIRECIONAL NO MOBILE (v74)
+   Animações ativas indo e voltando, Up.INTELLIG3NCE compacto sem espaço preto
    ========================================================================= */
 @media (max-width: 960px) {
-  /* 1. Up.INTELLIG3NCE: remove altura 210vh e sticky que geravam tela preta no mobile */
+  /* 1. Up.INTELLIG3NCE: faixa sticky compacta (118svh) com transição rápida e zero buraco preto */
   .mp-up-immersion {
-    height: auto !important;
-    min-height: clamp(460px, 72svh, 620px) !important;
-    padding: 72px 0 !important;
+    height: 118svh !important;
+    min-height: 0 !important;
+    padding: 0 !important;
   }
 
   .mp-up-sticky {
-    position: relative !important;
-    top: auto !important;
-    height: auto !important;
+    position: sticky !important;
+    top: 12svh !important;
+    height: 76svh !important;
   }
 
-  .mp-up-video-mask,
-  .mp-up-caption {
-    opacity: 1 !important;
+  /* 2. Ritmo vertical justo entre Produtos -> Up.INTELLIG3NCE -> YouTube */
+  .mp-prod-scene {
+    padding: 56px 0 !important;
   }
 
-  /* 2. Remove filtro SVG feTurbulence nas ilustrações no mobile (60fps reais sem engasgo de GPU) */
+  .mp-yt-section {
+    padding: 56px 0 72px !important;
+  }
+
+  /* 3. Remove filtro SVG feTurbulence no mobile para manter 60fps reais durante as animações */
   .mp-sketch-svg g[filter] {
     filter: none !important;
   }
 
-  /* 3. Transições mais rápidas e responsivas ao toque */
+  /* 4. Transições fluidas e responsivas (sem atrasar nem sumir) */
   .reveal.animate {
-    transform: translate3d(0, 16px, 0);
-    transition-duration: 0.42s !important;
-  }
-
-  .mp-about-cinema.is-signing .mp-curtain-sig img {
-    animation-duration: 0.65s !important;
-  }
-
-  .mp-curtain-panel {
+    transform: translate3d(0, 22px, 0);
     transition-duration: 0.52s !important;
   }
 
+  .mp-about-cinema.is-signing .mp-curtain-sig img {
+    animation-duration: 0.9s !important;
+  }
+
+  .mp-curtain-panel {
+    transition-duration: 0.62s !important;
+  }
+
   .mp-prod-info {
-    transition-duration: 0.42s !important;
-    transition-delay: 0.04s !important;
+    transition-duration: 0.52s !important;
+    transition-delay: 0.06s !important;
   }
 
   .mp-spk-panel {
-    transition-duration: 0.42s !important;
+    transition-duration: 0.52s !important;
   }
 }
