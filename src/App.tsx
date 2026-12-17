@@ -37,7 +37,8 @@ export default function App() {
       <ScrollToTop />
       <Suspense fallback={<div className="bg-black min-h-screen" />}>
       <Routes>
-        <Route path="/" element={<LandingPage />} />
+        <Route path="/" element={<RedirectToStaticPreview target="/novo/index.html" />} />
+        <Route path="/legado" element={<LandingPage />} />
         <Route path="/workshop" element={<WorkshopPage />} />
         <Route path="/workshop-brasil-europa" element={<WorkshopPage />} />
         <Route path="/empresarial" element={<EmpresarialPage />} />

@@ -42,6 +42,10 @@
   ],
   "rewrites": [
     {
+      "source": "/",
+      "destination": "/novo/index.html"
+    },
+    {
       "source": "/blog",
       "destination": "https://biz-guardian-blog.vercel.app/blog"
     },
