@@ -9,10 +9,10 @@
   <meta name="author" content="Marinho Ponci">
   <meta name="robots" content="index, follow">
   <link rel="stylesheet" href="/novo/fonts.css">
-  <link rel="stylesheet" href="/novo/marinho-ds.css?v=82">
-  <link rel="stylesheet" href="/novo/marinho-editorial-pages.css?v=82">
-  <script src="/novo/marinho.js?v=82" defer></script>
-  <script src="/novo/market-intelligence.js?v=82" defer></script>
+  <link rel="stylesheet" href="/novo/marinho-ds.css?v=83">
+  <link rel="stylesheet" href="/novo/marinho-editorial-pages.css?v=83">
+  <script src="/novo/marinho.js?v=83" defer></script>
+  <script src="/novo/market-intelligence.js?v=83" defer></script>
 </head>
 <body class="mp-subpage mp-mi-page">
   <header class="mp-header" id="mp-header">
@@ -33,8 +33,8 @@
       </nav>
 
       <div class="mp-header-right">
-        <a class="mp-header-pill" href="#newsletter">Receber por e-mail</a>
-        <a class="mp-nav-mobile-link" href="#newsletter">Receber</a>
+        <button class="mp-header-pill" type="button" data-mi-open-subscribe>Receber por e-mail</button>
+        <button class="mp-nav-mobile-link" type="button" data-mi-open-subscribe>Receber</button>
         <button class="mp-menu-btn ws-menu-toggle-btn" type="button" aria-label="Abrir menu">MENU</button>
       </div>
     </div>
@@ -62,7 +62,6 @@
       <div class="mp-wrap mp-mi-hero-wrap">
         <div class="mp-mi-hero-top">
           <div class="mp-mi-hero-copy">
-            <span class="mp-ed-eyebrow">Inteligência de Grandes Empresas · Mercado Português</span>
             <h1 class="mp-mi-title">
               MARKET<br>
               <span class="mp-accent-word">INTELLIGENCE</span>
@@ -164,6 +163,7 @@
               <div class="mp-mi-cd-item"><strong id="mi-cd-days">--</strong><span>dias</span></div>
               <div class="mp-mi-cd-item"><strong id="mi-cd-hours">--</strong><span>horas</span></div>
               <div class="mp-mi-cd-item"><strong id="mi-cd-mins">--</strong><span>min</span></div>
+              <div class="mp-mi-cd-item is-seconds"><strong id="mi-cd-secs">--</strong><span>seg</span></div>
             </div>
 
             <div class="mp-mi-featured-actions" id="mi-featured-actions">
@@ -193,7 +193,7 @@
             <span id="mi-quick-first-sub">Estreia em 10/01/2027</span>
           </a>
 
-          <a class="mp-mi-quickitem" href="#newsletter">
+          <button class="mp-mi-quickitem" type="button" data-mi-open-subscribe>
             <span class="mp-mi-quickicon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="4" width="20" height="16" rx="2"/>
@@ -202,9 +202,9 @@
             </span>
             <strong>Receber por e-mail</strong>
             <span>Envio automático no lançamento</span>
-          </a>
+          </button>
 
-          <a class="mp-mi-quickitem" id="mi-quick-whatsapp" href="#canal-whatsapp">
+          <a class="mp-mi-quickitem" id="mi-quick-whatsapp" href="#mi-subscribe-dialog" data-mi-open-whatsapp>
             <span class="mp-mi-quickicon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="currentColor">
                 <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zm-8.46 18.32h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88z"/>
@@ -213,61 +213,6 @@
             <strong>Canal de WhatsApp</strong>
             <span>Alertas rápidos de mercado</span>
           </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04. NEWSLETTER + CANAL DE WHATSAPP (BLOCO PRINCIPAL DE CADASTRO) -->
-    <section class="mp-ed-section is-alt" id="newsletter">
-      <div class="mp-wrap">
-        <div class="mp-mi-subscribe-grid reveal">
-          <div class="mp-mi-subscribe-copy">
-            <span class="mp-ed-eyebrow">1ª Edição Oficial · 10/01/2027</span>
-            <h2>RECEBA A EDIÇÃO <span class="mp-accent-word">NO SEU E-MAIL.</span></h2>
-            <p>Cadastre seu e-mail para receber o PDF completo de <strong>Portugal 2026/2027</strong> assim que for lançado — junto com as próximas edições periódicas sobre consumo, varejo e oportunidades para pequenos negócios.</p>
-
-            <ul class="mp-mi-perks">
-              <li><strong>Disparo automático no lançamento:</strong> o PDF chega direto na sua caixa de entrada em 10/01/2027.</li>
-              <li><strong>100% gratuito:</strong> relatórios e análises do mercado português sem custo.</li>
-              <li><strong>Leitura direta ao ponto:</strong> dados práticos para decisões reais de pequenos empresários.</li>
-            </ul>
-
-            <div class="mp-mi-whatsapp-box" id="canal-whatsapp">
-              <div>
-                <span class="mp-mi-wa-label">Canal Oficial</span>
-                <h3>Acompanhe também pelo WhatsApp</h3>
-                <p>Avisos de novas edições e sínteses rápidas direto no seu celular.</p>
-              </div>
-              <a class="mp-ed-btn is-ghost" id="mi-whatsapp-channel-btn" data-whatsapp-cta href="#contato">
-                Entrar no Canal de WhatsApp →
-              </a>
-            </div>
-          </div>
-
-          <form class="mp-mi-form" id="mi-newsletter-form" novalidate>
-            <div class="mp-mi-form-head">
-              <span class="mp-mi-form-badge">Cadastro Gratuito</span>
-              <h3>Garanta sua edição de 10/01/2027</h3>
-              <p>Preencha abaixo para receber a confirmação agora e o PDF automático no dia do lançamento.</p>
-            </div>
-            <div class="mp-mi-field">
-              <label for="mi-sub-name">Seu nome</label>
-              <input id="mi-sub-name" name="name" type="text" placeholder="Como podemos te chamar?" autocomplete="name">
-            </div>
-            <div class="mp-mi-field">
-              <label for="mi-sub-email">Seu melhor e-mail *</label>
-              <input id="mi-sub-email" name="email" type="email" required placeholder="voce@suaempresa.pt" autocomplete="email">
-            </div>
-            <div class="mp-mi-field">
-              <label for="mi-sub-company">Empresa ou setor (opcional)</label>
-              <input id="mi-sub-company" name="company" type="text" placeholder="Ex.: Comércio, alimentação, serviços...">
-            </div>
-            <button class="mp-ed-btn mp-mi-submit-btn" id="mi-sub-btn" type="submit">
-              Quero receber no lançamento →
-            </button>
-            <p class="mp-mi-form-status" id="mi-sub-status" role="status" aria-live="polite"></p>
-            <p class="mp-mi-form-note">Gratuito e sem spam. Você pode cancelar quando quiser.</p>
-          </form>
         </div>
       </div>
     </section>
@@ -318,6 +263,46 @@
       </div>
     </section>
   </main>
+
+  <!-- MODAL SIMPLIFICADO: RECEBER POR E-MAIL + CANAL DE WHATSAPP -->
+  <dialog class="mp-modal mp-mi-sub-dialog" id="mi-subscribe-dialog" aria-labelledby="mi-sub-modal-title">
+    <div class="mp-modal-head">
+      <strong>Market Intelligence · Acesso Gratuito</strong>
+      <button class="mp-modal-close" type="button" id="mi-sub-close" aria-label="Fechar">×</button>
+    </div>
+    <div class="mp-modal-body mp-mi-sub-modal-body">
+      <div class="mp-mi-sub-modal-head">
+        <span class="mp-mi-form-badge">1ª Edição · 10/01/2027</span>
+        <h3 id="mi-sub-modal-title">Receba o lançamento gratuito</h3>
+        <p>Cadastre seu e-mail para receber o PDF automaticamente ou entre direto no Canal de WhatsApp.</p>
+      </div>
+
+      <form class="mp-mi-modal-form" id="mi-newsletter-form" novalidate>
+        <div class="mp-mi-field">
+          <label for="mi-sub-name">Nome</label>
+          <input id="mi-sub-name" name="name" type="text" placeholder="Seu nome" autocomplete="name">
+        </div>
+        <div class="mp-mi-field">
+          <label for="mi-sub-email">E-mail *</label>
+          <input id="mi-sub-email" name="email" type="email" required placeholder="voce@suaempresa.pt" autocomplete="email">
+        </div>
+        <button class="mp-ed-btn mp-mi-submit-btn" id="mi-sub-btn" type="submit">
+          Quero receber por e-mail →
+        </button>
+        <p class="mp-mi-form-status" id="mi-sub-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="mp-mi-modal-divider"><span>ou</span></div>
+
+      <a class="mp-mi-wa-modal-btn" id="mi-whatsapp-channel-btn" data-whatsapp-cta href="#contato">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zm-8.46 18.32h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88z"/>
+        </svg>
+        <span>Entrar no Canal de WhatsApp</span>
+      </a>
+      <p class="mp-mi-form-note" style="text-align:center;">Gratuito e sem spam. Cancele quando quiser.</p>
+    </div>
+  </dialog>
 
   <!-- MODAL EDITORIAL DE LEITURA DE ANÁLISE / PRÉVIA -->
   <dialog class="mp-modal mp-mi-reader-dialog" id="mi-reader-dialog" aria-labelledby="mi-reader-title">
@@ -401,7 +386,7 @@
       <a class="ws-drawer-link" href="/novo/blog.html"><span>Blog</span><span>→</span></a>
     </nav>
     <div class="ws-drawer-footer">
-      <a class="mp-btn" style="width:100%;" href="#newsletter">Receber por e-mail</a>
+      <button class="mp-btn" style="width:100%;" type="button" data-mi-open-subscribe>Receber por e-mail</button>
     </div>
   </aside>
 </body>

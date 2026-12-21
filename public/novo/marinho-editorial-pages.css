@@ -1130,7 +1130,13 @@ a.mp-ed-row:hover .mp-ed-row-arrow {
   font-size: 1.25rem;
   font-weight: 800;
   line-height: 1.05;
+  font-variant-numeric: tabular-nums;
   color: var(--mp-accent);
+}
+
+.mp-mi-cd-item.is-seconds {
+  border-color: rgba(28, 242, 139, 0.48);
+  background: rgba(28, 242, 139, 0.13);
 }
 
 .mp-mi-cd-item span {
@@ -1193,8 +1199,13 @@ a.mp-ed-row:hover .mp-ed-row-arrow {
   text-align: center;
   gap: 8px;
   padding: 12px 18px;
+  background: transparent;
+  border: 0;
+  width: 100%;
+  font: inherit;
   text-decoration: none;
   color: var(--mp-ink);
+  cursor: pointer;
   position: relative;
   transition: transform 0.25s var(--mp-ease);
 }
@@ -1636,6 +1647,106 @@ a.mp-ed-row:hover .mp-ed-row-arrow {
   color: var(--mp-ink-dim);
 }
 
+.mp-mi-sub-dialog {
+  width: min(460px, 92vw);
+  max-height: 92vh;
+  padding: 0;
+  border: 1px solid rgba(28, 242, 139, 0.34);
+  border-radius: 18px;
+  background: linear-gradient(165deg, #0b130f 0%, #060807 100%);
+  color: var(--mp-ink);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+
+.mp-mi-sub-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.mp-mi-sub-modal-body {
+  padding: clamp(20px, 3vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  max-height: calc(92vh - 58px);
+}
+
+.mp-mi-sub-modal-head h3 {
+  margin: 0 0 6px;
+  font-family: var(--mp-font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--mp-ink);
+}
+
+.mp-mi-sub-modal-head p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--mp-ink-muted);
+}
+
+.mp-mi-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mp-mi-modal-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mp-ink-dim);
+}
+
+.mp-mi-modal-divider::before,
+.mp-mi-modal-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--mp-line);
+}
+
+.mp-mi-wa-modal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(28, 242, 139, 0.36);
+  background: rgba(28, 242, 139, 0.08);
+  color: var(--mp-ink);
+  font-family: var(--mp-font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s var(--mp-ease), border-color 0.2s var(--mp-ease), transform 0.2s var(--mp-ease);
+}
+
+.mp-mi-wa-modal-btn svg {
+  width: 18px;
+  height: 18px;
+  color: var(--mp-accent);
+  flex-shrink: 0;
+}
+
+.mp-mi-wa-modal-btn:hover {
+  background: rgba(28, 242, 139, 0.16);
+  border-color: var(--mp-accent);
+  transform: translateY(-1px);
+}
+
 .mp-mi-reader-dialog {
   width: min(760px, 94vw);
   max-height: 88vh;
@@ -1814,7 +1925,7 @@ a.mp-ed-row:hover .mp-ed-row-arrow {
 
   .mp-mi-countdown {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
   }
 

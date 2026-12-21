@@ -118,11 +118,13 @@
       if (item.status === 'published' && item.pdf_url) {
         footerEl.innerHTML = `<a class="mp-ed-btn" href="${API_BASE}/api/market-intelligence/reports/${encodeURIComponent(item.slug)}/download" target="_blank" rel="noopener noreferrer">Baixar Relatório Completo (PDF) ↓</a>`;
       } else {
-        footerEl.innerHTML = `<a class="mp-ed-btn" href="#newsletter" id="mi-modal-notify-link">Receber o PDF completo no lançamento →</a>`;
+        footerEl.innerHTML = `<button class="mp-ed-btn" type="button" id="mi-modal-notify-link">Receber o PDF completo no lançamento →</button>`;
         const link = document.getElementById('mi-modal-notify-link');
         if (link) {
           link.addEventListener('click', () => {
             if (typeof dialog.close === 'function') dialog.close();
+            else dialog.removeAttribute('open');
+            openSubscribeModal();
           });
         }
       }
@@ -169,11 +171,16 @@
         cta.href = `${API_BASE}/api/market-intelligence/reports/${encodeURIComponent(item.slug)}/download`;
         cta.target = '_blank';
         cta.rel = 'noopener noreferrer';
+        cta.onclick = null;
         ctaLabel.textContent = 'Aceder ao relatório (PDF)';
       } else {
-        cta.href = '#newsletter';
+        cta.href = '#mi-subscribe-dialog';
         cta.removeAttribute('target');
         cta.removeAttribute('rel');
+        cta.onclick = (e) => {
+          e.preventDefault();
+          openSubscribeModal();
+        };
         ctaLabel.textContent = 'Receber no lançamento (PDF gratuito)';
       }
     }
@@ -297,9 +304,13 @@
       }
       if (boxWa) {
         boxWa.href = settings.whatsapp_channel_url;
+        boxWa.target = '_blank';
+        boxWa.rel = 'noopener noreferrer';
       }
     }
   }
+
+  let countdownTimer = null;
 
   function startCountdown() {
     function tick() {
@@ -308,22 +319,51 @@
       const dEl = document.getElementById('mi-cd-days');
       const hEl = document.getElementById('mi-cd-hours');
       const mEl = document.getElementById('mi-cd-mins');
+      const sEl = document.getElementById('mi-cd-secs');
       if (!dEl || !hEl || !mEl) return;
 
       if (diff <= 0) {
         const cd = document.getElementById('mi-countdown');
         if (cd) cd.style.display = 'none';
+        if (countdownTimer) clearInterval(countdownTimer);
         return;
       }
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
       dEl.textContent = String(days).padStart(2, '0');
       hEl.textContent = String(hours).padStart(2, '0');
       mEl.textContent = String(mins).padStart(2, '0');
+      if (sEl) sEl.textContent = String(secs).padStart(2, '0');
     }
     tick();
-    setInterval(tick, 30_000);
+    if (countdownTimer) clearInterval(countdownTimer);
+    countdownTimer = setInterval(tick, 1000);
+  }
+
+  function openSubscribeModal() {
+    const dialog = document.getElementById('mi-subscribe-dialog');
+    if (!dialog) return;
+    const statusEl = document.getElementById('mi-sub-status');
+    if (statusEl) {
+      statusEl.textContent = '';
+      statusEl.className = 'mp-mi-form-status';
+    }
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute('open', 'true');
+    }
+    const emailInput = document.getElementById('mi-sub-email');
+    if (emailInput) setTimeout(() => emailInput.focus(), 60);
+  }
+
+  function closeSubscribeModal() {
+    const dialog = document.getElementById('mi-subscribe-dialog');
+    if (!dialog) return;
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
   }
 
   async function loadPublicData() {
@@ -365,6 +405,36 @@
       });
     }
 
+    document.querySelectorAll('[data-mi-open-subscribe]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const drawerClose = document.querySelector('.ws-drawer-close');
+        if (drawerClose && document.body.classList.contains('ws-drawer-open')) {
+          drawerClose.click();
+        }
+        openSubscribeModal();
+      });
+    });
+
+    const quickWa = document.getElementById('mi-quick-whatsapp');
+    if (quickWa) {
+      quickWa.addEventListener('click', (e) => {
+        if (!state.whatsappUrl) {
+          e.preventDefault();
+          openSubscribeModal();
+        }
+      });
+    }
+
+    const subDialog = document.getElementById('mi-subscribe-dialog');
+    const subClose = document.getElementById('mi-sub-close');
+    if (subClose && subDialog) {
+      subClose.addEventListener('click', closeSubscribeModal);
+      subDialog.addEventListener('click', (e) => {
+        if (e.target === subDialog) closeSubscribeModal();
+      });
+    }
+
     const readerDialog = document.getElementById('mi-reader-dialog');
     const readerClose = document.getElementById('mi-reader-close');
     if (readerClose && readerDialog) {
@@ -388,7 +458,6 @@
         e.preventDefault();
         const email = document.getElementById('mi-sub-email')?.value?.trim() || '';
         const name = document.getElementById('mi-sub-name')?.value?.trim() || '';
-        const company = document.getElementById('mi-sub-company')?.value?.trim() || '';
 
         if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
           statusEl.textContent = 'Por favor, informe um endereço de e-mail válido.';
@@ -404,7 +473,7 @@
           const res = await fetch(`${API_BASE}/api/market-intelligence/newsletter`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, email, company }),
+            body: JSON.stringify({ name, email }),
           });
           const data = await res.json();
           if (!res.ok) throw new Error(data.error || 'Erro ao inscrever.');
@@ -416,7 +485,7 @@
           statusEl.className = 'mp-mi-form-status is-error';
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Quero receber no lançamento →';
+          submitBtn.textContent = 'Quero receber por e-mail →';
         }
       });
     }
