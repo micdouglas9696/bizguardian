@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:3001' : 'https://api.marinhoponci.com');
 
 export interface MarketReport {
     id: string;
@@ -21,6 +21,7 @@ export interface MarketReport {
     source: 'admin' | 'chatgpt_api';
     ai_notes: string;
     download_count: number;
+    notified_subscribers_at?: string | null;
     created_at: string;
     updated_at: string;
 }
@@ -543,6 +544,28 @@ export default function AdminMarketIntelligence({ onCountChange }: Props) {
                                                 className="px-3.5 py-2 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-[10px] font-black uppercase tracking-[0.15em] rounded-lg transition-all"
                                             >
                                                 Publicar Agora
+                                            </button>
+                                        )}
+                                        {r.status === 'published' && (
+                                            <button
+                                                onClick={async () => {
+                                                    if (!window.confirm(`Disparar e-mail da edição "${r.title}" para todos os inscritos ativos da newsletter?`)) return;
+                                                    try {
+                                                        const res = await fetch(`${API_URL}/api/admin/market-intelligence/reports/${r.id}/notify-subscribers`, {
+                                                            method: 'POST',
+                                                            headers: authHeader(),
+                                                        });
+                                                        const data = await res.json();
+                                                        if (!res.ok) throw new Error(data.error || 'Falha no disparo');
+                                                        flash('ok', `Newsletter disparada: ${data.sent} enviado(s)${data.failed ? `, ${data.failed} falha(s)` : ''}.`);
+                                                        loadOverview();
+                                                    } catch (err: any) {
+                                                        flash('err', err.message || 'Erro ao disparar newsletter');
+                                                    }
+                                                }}
+                                                className="px-3.5 py-2 bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 text-[10px] font-black uppercase tracking-[0.15em] rounded-lg transition-all"
+                                            >
+                                                {r.notified_subscribers_at ? 'Reenviar Newsletter' : 'Disparar Newsletter'}
                                             </button>
                                         )}
                                         <button

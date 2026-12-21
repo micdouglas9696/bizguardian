@@ -90,9 +90,12 @@ export function installMarketIntelligence(app: Express, opts: MarketIntelligence
                 source TEXT NOT NULL DEFAULT 'admin',
                 ai_notes TEXT NOT NULL DEFAULT '',
                 download_count INTEGER NOT NULL DEFAULT 0,
+                notified_subscribers_at TIMESTAMPTZ,
                 created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
                 updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
             );
+            ALTER TABLE market_intelligence_reports
+                ADD COLUMN IF NOT EXISTS notified_subscribers_at TIMESTAMPTZ;
             CREATE INDEX IF NOT EXISTS idx_mi_reports_status_sched
                 ON market_intelligence_reports (status, scheduled_for DESC, published_at DESC);
 
@@ -162,9 +165,107 @@ export function installMarketIntelligence(app: Express, opts: MarketIntelligence
     ensureSchema().catch((err) => console.error('[market-intelligence] schema init error:', err));
 
     // =========================================================================
-    // 2. SCHEDULER — PROMOVE AUTOMATICAMENTE ITENS APROVADOS NA DATA PREVISTA
+    // 2. AUTOMAÇÃO DE E-MAIL (CONFIRMAÇÃO + DISPARO NO LANÇAMENTO) & SCHEDULER
     //    (Nunca publica itens em pending_approval ou draft!)
     // =========================================================================
+    function buildNewsletterEmailHtml(optsMail: {
+        eyebrow: string;
+        heading: string;
+        bodyHtml: string;
+        ctaLabel: string;
+        ctaUrl: string;
+        footerNote?: string;
+    }): string {
+        return `<!doctype html>
+<html><head><meta charset="utf-8"></head>
+<body style="margin:0;padding:0;background:#050505;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#f5f5f3;">
+  <div style="max-width:600px;margin:0 auto;background:#080c0a;border:1px solid rgba(28,242,139,0.22);">
+    <div style="padding:32px 28px 24px;border-bottom:1px solid rgba(255,255,255,0.08);">
+      <p style="margin:0 0 8px;color:#1CF28B;font-size:11px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;">${optsMail.eyebrow}</p>
+      <h1 style="margin:0;color:#ffffff;font-size:26px;font-weight:800;line-height:1.15;">${optsMail.heading}</h1>
+    </div>
+    <div style="padding:28px;color:rgba(255,255,255,0.82);font-size:15px;line-height:1.68;">
+      ${optsMail.bodyHtml}
+      <div style="margin:28px 0 8px;">
+        <a href="${optsMail.ctaUrl}" style="display:inline-block;padding:14px 26px;background:#1CF28B;color:#04110a;text-decoration:none;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;">${optsMail.ctaLabel}</a>
+      </div>
+    </div>
+    <div style="padding:20px 28px;border-top:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.45);font-size:12px;line-height:1.5;">
+      <p style="margin:0 0 6px;color:#1CF28B;font-weight:700;">Inteligência de grandes empresas. Ao alcance de pequenos negócios.</p>
+      <p style="margin:0;">${optsMail.footerNote || 'Market Intelligence · HUb.INTELLIG3NCE · Marinho Ponci'}</p>
+    </div>
+  </div>
+</body></html>`;
+    }
+
+    async function notifySubscribersOfPublishedReport(reportId: string, force = false): Promise<{ sent: number; failed: number; total: number; skipped?: boolean }> {
+        const transporter = getTransporter?.();
+        if (!transporter || !process.env.SMTP_USER) {
+            console.warn('[market-intelligence] SMTP não configurado — disparo da newsletter ignorado.');
+            return { sent: 0, failed: 0, total: 0, skipped: true };
+        }
+
+        const claimQuery = force
+            ? `UPDATE market_intelligence_reports SET notified_subscribers_at = now(), updated_at = now() WHERE id = $1 AND status = 'published' RETURNING *`
+            : `UPDATE market_intelligence_reports SET notified_subscribers_at = now(), updated_at = now() WHERE id = $1 AND status = 'published' AND notified_subscribers_at IS NULL RETURNING *`;
+
+        const claimed = await pool.query(claimQuery, [reportId]);
+        if (!claimed.rowCount) return { sent: 0, failed: 0, total: 0, skipped: true };
+
+        const report = claimed.rows[0];
+        const subsRes = await pool.query(
+            `SELECT name, email FROM market_intelligence_subscribers WHERE is_active = true ORDER BY created_at ASC`
+        );
+        const subscribers = subsRes.rows;
+        if (!subscribers.length) return { sent: 0, failed: 0, total: 0 };
+
+        const baseSite = publicUrl.replace(/\/$/, '');
+        const pageUrl = `${baseSite}/market-intelligence`;
+        const ctaUrl = report.pdf_url && report.pdf_url.startsWith('http') ? report.pdf_url : pageUrl;
+        const fromAddr = `"Market Intelligence · Marinho Ponci" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`;
+
+        let sent = 0;
+        let failed = 0;
+
+        for (const sub of subscribers) {
+            const firstName = (sub.name || '').trim().split(' ')[0];
+            const greeting = firstName ? `Olá ${firstName},` : 'Olá,';
+            const bodyHtml = `
+              <p style="margin:0 0 14px;">${greeting}</p>
+              <p style="margin:0 0 14px;">Acabou de sair uma nova edição do <strong>Market Intelligence</strong>:</p>
+              <p style="margin:0 0 8px;color:#ffffff;font-size:18px;font-weight:800;">${report.title}</p>
+              ${report.subtitle ? `<p style="margin:0 0 14px;color:#1CF28B;font-weight:600;">${report.subtitle}</p>` : ''}
+              ${report.summary ? `<p style="margin:0 0 14px;">${report.summary}</p>` : ''}
+              <p style="margin:0;">O acesso é gratuito. Clique abaixo para ler e baixar o relatório completo.</p>
+            `;
+            const html = buildNewsletterEmailHtml({
+                eyebrow: report.edition_label || 'Nova Edição · Market Intelligence',
+                heading: report.title,
+                bodyHtml,
+                ctaLabel: report.pdf_url ? 'Acessar Relatório (PDF)' : 'Ler Edição Completa',
+                ctaUrl,
+            });
+            const text = `${greeting}\n\nAcabou de sair uma nova edição do Market Intelligence:\n${report.title}${report.subtitle ? ` — ${report.subtitle}` : ''}\n\n${report.summary || ''}\n\nAcesse gratuitamente em: ${ctaUrl}\n\nInteligência de grandes empresas. Ao alcance de pequenos negócios.`;
+
+            try {
+                await transporter.sendMail({
+                    from: fromAddr,
+                    to: sub.email,
+                    subject: `Market Intelligence: ${report.title}`,
+                    text,
+                    html,
+                });
+                sent += 1;
+            } catch (err: unknown) {
+                failed += 1;
+                console.error(`[market-intelligence] Falha ao enviar newsletter para ${sub.email}:`, err);
+            }
+        }
+
+        console.log(`[market-intelligence] Newsletter "${report.title}" disparada: ${sent}/${subscribers.length} enviados, ${failed} falhas.`);
+        return { sent, failed, total: subscribers.length };
+    }
+
     async function promoteDueReports(): Promise<number> {
         try {
             const res = await pool.query(
@@ -179,6 +280,11 @@ export function installMarketIntelligence(app: Express, opts: MarketIntelligence
             );
             if ((res.rowCount ?? 0) > 0) {
                 console.log(`[market-intelligence] Publicadas automaticamente ${res.rowCount} edição(ões) agendada(s).`);
+                for (const row of res.rows) {
+                    notifySubscribersOfPublishedReport(row.id, false).catch((err: unknown) =>
+                        console.error('[market-intelligence] auto-notify error:', err)
+                    );
+                }
             }
             return res.rowCount ?? 0;
         } catch (err) {
@@ -394,14 +500,29 @@ export function installMarketIntelligence(app: Express, opts: MarketIntelligence
                 [cleanName, cleanEmail, cleanCompany, cleanWa]
             );
 
-            // E-mail de confirmação não-bloqueante se SMTP real estiver ativo
+            // E-mail de confirmação HTML + texto usando o SMTP já conectado ao site
             const transporter = getTransporter?.();
             if (transporter && process.env.SMTP_USER) {
+                const firstName = cleanName.split(' ')[0];
+                const greeting = firstName ? `Olá ${firstName},` : 'Olá,';
+                const pageUrl = `${publicUrl.replace(/\/$/, '')}/market-intelligence`;
+                const html = buildNewsletterEmailHtml({
+                    eyebrow: 'Inscrição Confirmada · Market Intelligence',
+                    heading: 'Você está na lista da 1ª edição oficial.',
+                    bodyHtml: `
+                      <p style="margin:0 0 14px;">${greeting}</p>
+                      <p style="margin:0 0 14px;">Sua inscrição gratuita na newsletter <strong>Market Intelligence</strong> está confirmada.</p>
+                      <p style="margin:0 0 14px;">Assim que o relatório inaugural <strong>Portugal 2026/2027 — Balanço de 2026 e previsões para 2027</strong> for lançado em <strong>10 de janeiro de 2027</strong>, enviaremos o PDF completo automaticamente para este e-mail, junto com todas as próximas edições e análises sobre o mercado português.</p>
+                    `,
+                    ctaLabel: 'Acessar Market Intelligence',
+                    ctaUrl: pageUrl,
+                });
                 transporter.sendMail({
-                    from: `"Marinho Ponci · HUb.INTELLIG3NCE" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
+                    from: `"Market Intelligence · Marinho Ponci" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
                     to: cleanEmail,
-                    subject: 'Inscrição confirmada · Market Intelligence',
-                    text: `Olá${cleanName ? ` ${cleanName}` : ''},\n\nSua inscrição na newsletter Market Intelligence (HUb.INTELLIG3NCE) está confirmada.\n\nVocê receberá gratuitamente os relatórios sobre o mercado português, tendências de consumo e oportunidades para pequenos negócios assim que cada edição for publicada.\n\nPrimeira edição oficial: 10 de janeiro de 2027.\n\nInteligência de grandes empresas. Ao alcance de pequenos negócios.\n${publicUrl}/market-intelligence`,
+                    subject: 'Inscrição confirmada · Market Intelligence (1ª edição em 10/01/2027)',
+                    text: `${greeting}\n\nSua inscrição gratuita na newsletter Market Intelligence (HUb.INTELLIG3NCE) está confirmada.\n\nAssim que a 1ª edição oficial (Portugal 2026/2027 — 10 de janeiro de 2027) for lançada, você receberá o PDF completo automaticamente neste e-mail.\n\nInteligência de grandes empresas. Ao alcance de pequenos negócios.\n${pageUrl}`,
+                    html,
                 }).catch((err: unknown) => console.error('[market-intelligence] newsletter welcome email error:', err));
             }
 
@@ -663,10 +784,28 @@ export function installMarketIntelligence(app: Express, opts: MarketIntelligence
                     id,
                 ]
             );
+            if (shouldPublishNow) {
+                notifySubscribersOfPublishedReport(String(id), false).catch((err: unknown) =>
+                    console.error('[market-intelligence] approve-notify error:', err)
+                );
+            }
             res.json(updated.rows[0]);
         } catch (err: any) {
             console.error('[market-intelligence] approve error:', err);
             res.status(500).json({ error: err.message || 'Erro ao aprovar publicação.' });
+        }
+    });
+
+    app.post('/api/admin/market-intelligence/reports/:id/notify-subscribers', requireAuth, async (req: Request, res: Response) => {
+        try {
+            const result = await notifySubscribersOfPublishedReport(String(req.params.id), true);
+            if (result.skipped) {
+                return res.status(400).json({ error: 'Publicação precisa estar publicada e o servidor SMTP configurado.' });
+            }
+            res.json({ ok: true, ...result });
+        } catch (err: any) {
+            console.error('[market-intelligence] manual notify error:', err);
+            res.status(500).json({ error: err.message || 'Erro ao disparar newsletter.' });
         }
     });
 

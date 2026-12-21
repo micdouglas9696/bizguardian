@@ -4,6 +4,11 @@
    até 10/01/2027, leitor editorial em modal e inscrição na newsletter.
    ========================================================================== */
 (function () {
+  const API_BASE =
+    window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+      ? ''
+      : 'https://api.marinhoponci.com';
+
   const CATEGORY_LABELS = {
     relatorio: 'Relatório PDF',
     analise: 'Análise de Mercado',
@@ -111,7 +116,7 @@
     }
     if (footerEl) {
       if (item.status === 'published' && item.pdf_url) {
-        footerEl.innerHTML = `<a class="mp-ed-btn" href="/api/market-intelligence/reports/${encodeURIComponent(item.slug)}/download" target="_blank" rel="noopener noreferrer">Baixar Relatório Completo (PDF) ↓</a>`;
+        footerEl.innerHTML = `<a class="mp-ed-btn" href="${API_BASE}/api/market-intelligence/reports/${encodeURIComponent(item.slug)}/download" target="_blank" rel="noopener noreferrer">Baixar Relatório Completo (PDF) ↓</a>`;
       } else {
         footerEl.innerHTML = `<a class="mp-ed-btn" href="#newsletter" id="mi-modal-notify-link">Receber o PDF completo no lançamento →</a>`;
         const link = document.getElementById('mi-modal-notify-link');
@@ -161,7 +166,7 @@
 
     if (cta && ctaLabel) {
       if (!isUpcoming && item.pdf_url) {
-        cta.href = `/api/market-intelligence/reports/${encodeURIComponent(item.slug)}/download`;
+        cta.href = `${API_BASE}/api/market-intelligence/reports/${encodeURIComponent(item.slug)}/download`;
         cta.target = '_blank';
         cta.rel = 'noopener noreferrer';
         ctaLabel.textContent = 'Aceder ao relatório (PDF)';
@@ -180,8 +185,27 @@
   }
 
   function renderLibrary() {
+    const librarySection = document.getElementById('biblioteca');
+    const quickFirst = document.getElementById('mi-quick-first');
+    const quickFirstTitle = document.getElementById('mi-quick-first-title');
+    const quickFirstSub = document.getElementById('mi-quick-first-sub');
     const container = document.getElementById('mi-library-list');
     if (!container) return;
+
+    // Enquanto não houver edições anteriores arquivadas, mantém a biblioteca oculta
+    if (state.archive.length === 0) {
+      if (librarySection) librarySection.hidden = true;
+      if (quickFirst) quickFirst.href = '#mi-featured-card';
+      if (quickFirstTitle) quickFirstTitle.textContent = '1ª Edição Oficial';
+      if (quickFirstSub) quickFirstSub.textContent = 'Estreia em 10/01/2027';
+      container.innerHTML = '';
+      return;
+    }
+
+    if (librarySection) librarySection.hidden = false;
+    if (quickFirst) quickFirst.href = '#biblioteca';
+    if (quickFirstTitle) quickFirstTitle.textContent = 'Relatórios anteriores';
+    if (quickFirstSub) quickFirstSub.textContent = 'Biblioteca gratuita em PDF';
 
     let items = state.archive.slice();
     if (state.activeCategory !== 'todos') {
@@ -195,21 +219,12 @@
     }
 
     if (items.length === 0) {
-      const hasFilter = state.activeCategory !== 'todos' || Boolean(state.searchQuery);
       container.innerHTML = `
         <div class="mp-mi-empty">
-          <span class="mp-mi-empty-kicker">${hasFilter ? 'Nenhum resultado encontrado' : 'Biblioteca em preparação · Estreia em 10/01/2027'}</span>
-          <h3>${hasFilter ? 'Tente outro filtro ou termo de busca.' : 'As edições anteriores aparecerão automaticamente aqui.'}</h3>
-          <p>${
-            hasFilter
-              ? 'Limpe o filtro para visualizar todas as publicações disponíveis.'
-              : 'A edição inaugural <strong>Portugal 2026/2027</strong> estreia em <strong>10 de janeiro de 2027</strong>. A cada novo relatório publicado, as edições anteriores ficam arquivadas nesta biblioteca gratuita para consulta e download em PDF.'
-          }</p>
-          ${
-            hasFilter
-              ? '<button class="mp-ed-btn is-ghost" type="button" id="mi-clear-filters">Limpar filtros</button>'
-              : '<a class="mp-ed-btn" href="#newsletter">Quero receber a 1ª edição por e-mail</a>'
-          }
+          <span class="mp-mi-empty-kicker">Nenhum resultado encontrado</span>
+          <h3>Tente outro filtro ou termo de busca.</h3>
+          <p>Limpe o filtro para visualizar todas as publicações disponíveis.</p>
+          <button class="mp-ed-btn is-ghost" type="button" id="mi-clear-filters">Limpar filtros</button>
         </div>
       `;
       const clearBtn = document.getElementById('mi-clear-filters');
@@ -241,7 +256,7 @@
         <div class="mp-mi-lib-actions">
           ${
             item.pdf_url
-              ? `<a class="mp-mi-lib-link is-pdf" href="/api/market-intelligence/reports/${encodeURIComponent(item.slug)}/download" target="_blank" rel="noopener noreferrer">Baixar PDF ↓</a>`
+              ? `<a class="mp-mi-lib-link is-pdf" href="${API_BASE}/api/market-intelligence/reports/${encodeURIComponent(item.slug)}/download" target="_blank" rel="noopener noreferrer">Baixar PDF ↓</a>`
               : ''
           }
           <button class="mp-mi-lib-link" type="button" data-mi-read-idx="${idx}">Ler análise →</button>
@@ -313,7 +328,7 @@
 
   async function loadPublicData() {
     try {
-      const res = await fetch('/api/market-intelligence/public');
+      const res = await fetch(`${API_BASE}/api/market-intelligence/public`);
       if (!res.ok) throw new Error('API indisponível');
       const data = await res.json();
       if (data.featured) {
@@ -386,7 +401,7 @@
         statusEl.textContent = '';
 
         try {
-          const res = await fetch('/api/market-intelligence/newsletter', {
+          const res = await fetch(`${API_BASE}/api/market-intelligence/newsletter`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ name, email, company }),
@@ -401,7 +416,7 @@
           statusEl.className = 'mp-mi-form-status is-error';
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Inscrever gratuitamente na Newsletter';
+          submitBtn.textContent = 'Quero receber no lançamento →';
         }
       });
     }
