@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { QUESTIONS } from '../components/FranchiseQuizModal';
+import AdminMarketIntelligence from '../components/AdminMarketIntelligence';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
@@ -121,7 +122,7 @@ interface Member {
 
 interface WorkshopLead extends EbookLead { payment_status: 'pending' | 'paid'; marketing_consent: boolean; }
 
-type TabType = 'workshop' | 'quiz' | 'priority' | 'contact' | 'ebook-leads' | 'members' | 'link-commerce';
+type TabType = 'market-intelligence' | 'workshop' | 'quiz' | 'priority' | 'contact' | 'ebook-leads' | 'members' | 'link-commerce';
 
 export default function AdminDashboard() {
     const navigate = useNavigate();
@@ -141,6 +142,7 @@ export default function AdminDashboard() {
     const [selectedLead, setSelectedLead] = useState<QuizLead | null>(null);
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const [selectedLinkLead, setSelectedLinkLead] = useState<any>(null);
+    const [miPendingCount, setMiPendingCount] = useState<number>(0);
 
     // Novo membro
     const [showNewMember, setShowNewMember] = useState(false);
@@ -295,6 +297,7 @@ export default function AdminDashboard() {
     }
 
     const tabTitle: Record<TabType, string> = {
+        'market-intelligence': 'Market Intelligence · Central Editorial & IA',
         workshop: 'Leads: Workshop Brasil → Europa',
         quiz: 'Leads: Diagnóstico',
         priority: 'Leads: Internacionalização',
@@ -305,6 +308,7 @@ export default function AdminDashboard() {
     };
 
     const tabSub: Record<TabType, string> = {
+        'market-intelligence': 'Publique relatórios PDF, aprove conteúdos enviados pelo ChatGPT, agende edições e gerencie a newsletter',
         workshop: 'Inscrições iniciadas e pagamentos confirmados',
         quiz: 'Respostas do questionário avançado',
         priority: 'Lista de espera VIP Internacional',
@@ -365,6 +369,7 @@ export default function AdminDashboard() {
                     </div>
                     <div className="flex overflow-x-auto scrollbar-hide bg-[#050505] p-1.5 rounded-xl border border-white/5 shadow-inner shrink-0 w-full xl:w-auto">
                         {([
+                            ['market-intelligence', miPendingCount > 0 ? `Market Intelligence (${miPendingCount} pendente${miPendingCount > 1 ? 's' : ''})` : 'Market Intelligence'],
                             ['workshop', `Workshop (${workshopLeads.length})`],
                             ['quiz', `Diagnóstico (${quizLeads.length})`],
                             ['priority', `Internacionalizar (${priorityLeads.length})`],
@@ -376,13 +381,17 @@ export default function AdminDashboard() {
                             <button
                                 key={type}
                                 onClick={() => { setLeadType(type); setView('table'); }}
-                                className={`px-4 md:px-5 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] rounded-lg transition-all whitespace-nowrap ${leadType === type ? 'bg-white/10 text-white shadow-md' : 'text-white/40 hover:text-white/70'}`}
+                                className={`px-4 md:px-5 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] rounded-lg transition-all whitespace-nowrap ${leadType === type ? (type === 'market-intelligence' ? 'bg-[#1CF28B] text-black shadow-md' : 'bg-white/10 text-white shadow-md') : (type === 'market-intelligence' ? 'text-[#1CF28B]/80 hover:text-[#1CF28B]' : 'text-white/40 hover:text-white/70')}`}
                             >
                                 {label}
                             </button>
                         ))}
                     </div>
                 </div>
+
+                {leadType === 'market-intelligence' && (
+                    <AdminMarketIntelligence onCountChange={(pending) => setMiPendingCount(pending)} />
+                )}
 
                 {leadType === 'workshop' && (
                     <div className="overflow-x-auto bg-[#050505] border border-white/5 rounded-2xl p-5">

@@ -11,6 +11,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { createAutomationRouter, createAutomationSendRouter, renderAutomationTemplate, triggerN8nAsync } from './automation';
 import { installWorkshopEmail } from './workshop-email';
+import { installMarketIntelligence } from './market-intelligence';
 
 // Carrega backend/.env primeiro; se não existir, cai para o .env da raiz do projeto.
 dotenv.config();
@@ -1671,6 +1672,15 @@ app.get('/api/ebook/me', requireMember, async (req: MemberRequest, res: Response
 // =====================================================================
 const PUBLIC_MEDIA_DIR = path.resolve(__dirname, '../public_media');
 app.use('/api/media', express.static(PUBLIC_MEDIA_DIR));
+
+// 📊 MARKET INTELLIGENCE (relatórios, biblioteca, newsletter e API segura ChatGPT)
+installMarketIntelligence(app, {
+    pool,
+    requireAuth,
+    publicMediaDir: PUBLIC_MEDIA_DIR,
+    publicUrl: PUBLIC_URL,
+    getTransporter: () => transporter,
+});
 
 // 🤖 AUTOMATION ROUTER (templates, campaigns, runs, stats)
 app.use('/api/admin/automacoes', createAutomationRouter(pool, requireAuth));

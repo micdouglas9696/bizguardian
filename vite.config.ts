@@ -13,6 +13,7 @@ const CLEAN_ROUTES: Record<string, string> = {
   '/dossies': 'public/novo/dossies.html',
   '/dossie-franqueado': 'public/novo/dossie-franqueado.html',
   '/dossie-franqueador': 'public/novo/dossie-franqueador.html',
+  '/market-intelligence': 'public/novo/market-intelligence.html',
 }
 
 function marinhoRootHomePlugin(): Plugin {

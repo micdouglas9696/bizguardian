@@ -75,6 +75,10 @@
       "destination": "/novo/dossie-franqueador.html"
     },
     {
+      "source": "/market-intelligence",
+      "destination": "/novo/market-intelligence.html"
+    },
+    {
       "source": "/blog",
       "destination": "https://biz-guardian-blog.vercel.app/blog"
     },
